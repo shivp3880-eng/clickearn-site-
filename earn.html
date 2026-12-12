@@ -46,7 +46,8 @@
 <div id="adov" hidden><div class="ovbar"><span class="chip"><span class="mi">smart_display</span>Ad</span><button class="ib" id="ovX" title="Close"><span class="mi">close</span></button></div>
 <div class="ovbody">
 <!-- Monetag ka Banner/Native code yahan paste karo (div ke andar) -->
-<div class="slot" id="ovSlot"></div>
+<video id="adVideo" src="promo.mp4" playsinline muted loop hidden style="width:100%;max-height:60vh;border-radius:12px;background:#000"></video>
+<div id="ovSlot"></div>
 <p class="mut" id="ovMsg"></p></div></div>
 
 <script type="module">
@@ -86,8 +87,8 @@ $("tabs").onclick = e => { const t = e.target.closest("button")?.dataset.t; if (
 if (document.getElementById(location.hash.slice(1))?.classList.contains("pane")) show(location.hash.slice(1));
 
 // Ads (in-page ad overlay, popunder nahi). Points ad khatam hone par apne aap milte hain.
-const AD_SRC = "";   // 👈 OnClickA Banner script ka src yahan daalo
-const AD_ID = "";    // 👈 OnClickA Banner spot ka data-admpid number yahan daalo
+const AD_SRC = "https://js.onclckmn.com/static/onclicka.js";   // 👈 OnClickA Video/in-stream script ka src yahan daalo
+const AD_ID = "476012";    // 👈 OnClickA Video spot ka data-admpid number yahan daalo
 const AD_COOLDOWN = 60, AD_DAILY = 30; // ads ke beech 60 second, roz max 30
 const AD_VIEW_SECONDS = 5; // ad itni der dekhne ke baad points milte hain
 let adTimer, adBusy = false;
@@ -110,6 +111,7 @@ $("adStart").onclick = () => {
   if (wait > 0) return toast(wait + " second baad dobara ad dekho");
   adBusy = true; $("adStart").disabled = true;
   $("ovSlot").innerHTML = ""; $("adov").hidden = false;
+  $("adVideo").hidden = !(AD_SRC && AD_ID);
   if (!AD_SRC || !AD_ID) { $("ovMsg").textContent = "Abhi koi ad available nahi hai. Thodi der baad try karo."; return; }
   $("ovX").disabled = true; let left = AD_VIEW_SECONDS;
   $("ovMsg").textContent = "Ad dekho... " + left + " second";
@@ -120,12 +122,13 @@ $("adStart").onclick = () => {
     if (left > 0) $("ovMsg").textContent = "Ad dekho... " + left + " second";
     else { clearInterval(adTimer); $("ovMsg").textContent = "Points add ho rahe hain..."; finishAd(); }
   }, 1000);
+  $("adVideo").currentTime = 0; $("adVideo").play().catch(() => {});
   const sc = document.createElement("script"); sc.async = true; sc.src = AD_SRC; sc.dataset.admpid = AD_ID;
   $("ovSlot").appendChild(sc);
 };
 $("ovX").onclick = () => {
   if ($("ovX").disabled) return;
-  $("adov").hidden = true; $("ovSlot").innerHTML = "";
+  $("adov").hidden = true; $("ovSlot").innerHTML = ""; $("adVideo").pause();
   adBusy = false; $("adStart").disabled = false;
 };
 
