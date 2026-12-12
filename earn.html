@@ -14,9 +14,9 @@
 
 <section class="pane on card" id="ads">
  <div class="rw" style="align-items:flex-start"><div class="ico" style="background:#4B1DA8"><span class="mi">videocam</span></div><h3 style="flex:1;margin:0 10px">Ad dekho, points kamao</h3><span class="chip g" id="adRw">+0 pts</span></div>
- <div class="info" style="margin-top:14px"><b style="color:var(--ink)">Start Ad</b> dabao, ad dekho, phir close karke <b style="color:var(--y)">Claim</b> dabao. Points turant mil jaayenge.</div>
+ <div class="info" style="margin-top:14px"><b style="color:var(--ink)">Start Ad</b> dabao aur ad dekho. Ad khatam hote hi points apne aap mil jaayenge.</div>
  <div style="height:14px"></div>
- <div style="display:flex;gap:10px"><button class="btn v" id="adStart" style="flex:1"><span class="mi">play_arrow</span>Start Ad</button><button class="btn y" id="adClaim" style="flex:1" disabled><span class="mi">task_alt</span>Claim</button></div>
+ <div style="display:flex;gap:10px"><button class="btn v" id="adStart" style="flex:1"><span class="mi">play_arrow</span>Start Ad</button></div>
 </section>
 
 <section class="pane card" id="spin" style="text-align:center">
@@ -85,21 +85,48 @@ function show(t) {
 $("tabs").onclick = e => { const t = e.target.closest("button")?.dataset.t; if (t) { show(t); history.replaceState(null, "", "#" + t); } };
 if (document.getElementById(location.hash.slice(1))?.classList.contains("pane")) show(location.hash.slice(1));
 
-// Ads
-$("adStart").onclick = () => {
-  $("adStart").disabled = true; $("adClaim").disabled = true;
-  $("ovMsg").textContent = "Ad dekho, phir close karo aur Claim dabao.";
-  $("adov").hidden = false;
-};
-$("ovX").onclick = () => { $("adov").hidden = true; $("adClaim").disabled = false; };
-$("adClaim").onclick = async () => {
-  $("adClaim").disabled = true;
+// Ads (in-page ad overlay, popunder nahi). Points ad khatam hone par apne aap milte hain.
+const AD_SRC = "";   // 👈 OnClickA Banner script ka src yahan daalo
+const AD_ID = "";    // 👈 OnClickA Banner spot ka data-admpid number yahan daalo
+const AD_COOLDOWN = 60, AD_DAILY = 30; // ads ke beech 60 second, roz max 30
+const AD_VIEW_SECONDS = 5; // ad itni der dekhne ke baad points milte hain
+let adTimer, adBusy = false;
+const adKey = () => "ce_ad_" + uid;
+const adState = () => { try { const s = JSON.parse(localStorage.getItem(adKey())); return s && s.d === today() ? s : { d: today(), n: 0, t: 0 }; } catch (e) { return { d: today(), n: 0, t: 0 }; } };
+async function finishAd() {
   try {
     await credit(S.adReward, { tasks: increment(1) });
     setDoc(doc(db, "stats", "global"), { totalTasks: increment(1) }, { merge: true }).catch(() => {});
+    const s = adState(); localStorage.setItem(adKey(), JSON.stringify({ d: today(), n: s.n + 1, t: Date.now() }));
+    $("ovMsg").textContent = "Ad khatam! +" + S.adReward + " points mil gaye. Ab close karo.";
     toast("+" + S.adReward + " points mil gaye!");
-  } catch (e) { toast("Error: " + e.code); }
-  $("adStart").disabled = false;
+  } catch (e) { $("ovMsg").textContent = "Error: " + e.code; }
+  $("ovX").disabled = false;
+}
+$("adStart").onclick = () => {
+  if (adBusy) return;
+  const s = adState(), wait = Math.ceil((s.t + AD_COOLDOWN * 1000 - Date.now()) / 1000);
+  if (s.n >= AD_DAILY) return toast("Aaj ki ad limit poori ho gayi. Kal phir aao!");
+  if (wait > 0) return toast(wait + " second baad dobara ad dekho");
+  adBusy = true; $("adStart").disabled = true;
+  $("ovSlot").innerHTML = ""; $("adov").hidden = false;
+  if (!AD_SRC || !AD_ID) { $("ovMsg").textContent = "Abhi koi ad available nahi hai. Thodi der baad try karo."; return; }
+  $("ovX").disabled = true; let left = AD_VIEW_SECONDS;
+  $("ovMsg").textContent = "Ad dekho... " + left + " second";
+  clearInterval(adTimer);
+  adTimer = setInterval(() => {
+    if (document.hidden) return;
+    left--;
+    if (left > 0) $("ovMsg").textContent = "Ad dekho... " + left + " second";
+    else { clearInterval(adTimer); $("ovMsg").textContent = "Points add ho rahe hain..."; finishAd(); }
+  }, 1000);
+  const sc = document.createElement("script"); sc.async = true; sc.src = AD_SRC; sc.dataset.admpid = AD_ID;
+  $("ovSlot").appendChild(sc);
+};
+$("ovX").onclick = () => {
+  if ($("ovX").disabled) return;
+  $("adov").hidden = true; $("ovSlot").innerHTML = "";
+  adBusy = false; $("adStart").disabled = false;
 };
 
 // Spin
@@ -169,6 +196,4 @@ async function answer(k) {
   } catch (e) { toast("Error: " + e.code); }
   $("quizBox").innerHTML = `<div class="big">${score} / ${QS.length} sahi</div>`; $("quizInfo").textContent = "Kal phir aana!";
 }
-</script><!-- OnClickA popunder: Start Ad (#adStart) dabane par hi khulta hai -->
-<script async src="https://js.onclckmn.com/static/onclicka.js" data-admpid="475407"></script>
-</body></html>
+</script></body></html>
