@@ -98,7 +98,7 @@ import { db, SETTINGS as S } from "./firebase-config.js";
 import { esc } from "./common.js";
 import { doc, onSnapshot, collection, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const $ = id => document.getElementById(id);
-const SUPPORT_EMAIL = ""; // 👈 apna support email yahan daalo (jaise "naam@gmail.com"); khaali ho to Contact section chhupa rahega
+const SUPPORT_EMAIL = "dookai79@gmail.com"; // 👈 apna support email yahan daalo (jaise "naam@gmail.com"); khaali ho to Contact section chhupa rahega
 const STATS_MIN_USERS = 25; // itne users hone par hi Live stats dikhenge
 
 if (SUPPORT_EMAIL) { $("contact").hidden = false; $("mail").href = "mailto:" + SUPPORT_EMAIL; $("mail").textContent = SUPPORT_EMAIL; }
