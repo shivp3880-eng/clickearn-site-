@@ -132,7 +132,17 @@ const D = {
   a_phem: ["apna email daalo", "enter your email", "अपना ईमेल डालो", "তোমার ইমেল দাও"],
   a_phpw: ["password", "password", "पासवर्ड", "পাসওয়ার্ড"],
   a_phpw2: ["password banao (kam se kam 6 akshar)", "create a password (min 6 characters)", "पासवर्ड बनाओ (कम से कम 6 अक्षर)", "পাসওয়ার্ড বানাও (কমপক্ষে ৬ অক্ষর)"],
-  a_phname: ["apna naam", "your name", "अपना नाम", "তোমার নাম"]
+  a_phname: ["apna naam", "your name", "अपना नाम", "তোমার নাম"],
+  a_e_cred: ["Email ya password galat hai", "Wrong email or password", "ईमेल या पासवर्ड गलत है", "ইমেল বা পাসওয়ার্ড ভুল"],
+  a_e_exists: ["Is email se account pehle se hai, Login karo", "An account with this email already exists, please log in", "इस ईमेल से अकाउंट पहले से है, लॉगिन करो", "এই ইমেলে অ্যাকাউন্ট আছে, লগইন করো"],
+  a_e_weak: ["Password kam se kam 6 akshar ka rakho", "Use a password of at least 6 characters", "पासवर्ड कम से कम 6 अक्षर का रखो", "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দাও"],
+  a_e_net: ["Internet check karo aur dobara try karo", "Check your internet and try again", "इंटरनेट चेक करो और दोबारा कोशिश करो", "ইন্টারনেট দেখে আবার চেষ্টা করো"],
+  a_e_many: ["Bahut zyada koshish, thodi der baad try karo", "Too many attempts, try again later", "बहुत ज़्यादा कोशिशें, थोड़ी देर बाद करो", "অনেকবার চেষ্টা, একটু পরে করো"],
+  a_e_inapp: ["Google login ke liye is link ko Chrome ya Safari mein kholo", "Open this link in Chrome or Safari to use Google login", "Google लॉगिन के लिए इस लिंक को Chrome या Safari में खोलो", "Google লগইনের জন্য লিংকটি Chrome বা Safari-তে খোলো"],
+  a_forgot: ["Password bhool gaye?", "Forgot password?", "पासवर्ड भूल गए?", "পাসওয়ার্ড ভুলে গেছ?"],
+  a_resetsent: ["Reset link aapke email par bhej diya", "Password reset link sent to your email", "रीसेट लिंक आपके ईमेल पर भेज दिया", "রিসেট লিংক তোমার ইমেলে পাঠানো হয়েছে"],
+  a_needemail: ["Pehle upar email daalo", "Enter your email above first", "पहले ऊपर ईमेल डालो", "আগে ওপরে ইমেল দাও"],
+  w_int: ["Amount poora number daalo (jaise 150)", "Enter a whole number amount (e.g. 150)", "राशि पूरी संख्या में डालो (जैसे 150)", "পরিমাণ পূর্ণ সংখ্যায় দাও (যেমন 150)"]
 };
 
 export const getLang = () => { const l = localStorage.getItem("lang"); return ORDER.includes(l) ? l : "hg"; };

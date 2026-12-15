@@ -63,6 +63,7 @@ $("form").onsubmit = async e => {
   e.preventDefault();
   const upi = e.target.upi.value.trim(), amt = Number(e.target.amount.value), pts = Math.round(amt * S.pointsPerRupee);
   if (!/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(upi)) return toast(tx("w_badupi"));
+  if (!Number.isInteger(amt)) return toast(tx("w_int"));
   if (amt < S.minWithdraw) return toast(tx("w_minerr", { v: S.minWithdraw }));
   if (pts > (d.points || 0)) return toast(tx("w_lowbal"));
   try {

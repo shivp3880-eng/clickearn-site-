@@ -68,7 +68,7 @@ function render() {
 setInterval(() => d.points !== undefined && render(), 60000);
 async function credit(pts, extra = {}) {
   const t = today(), tp = (d.todayDate === t ? d.todayPoints : 0) + pts, earned = (d.earned || 0) + pts;
-  await updateDoc(doc(db, "users", uid), { points: increment(pts), todayPoints: tp, todayDate: t, earned, ...extra });
+  await updateDoc(doc(db, "users", uid), { points: increment(pts), todayPoints: tp, todayDate: t, earned: increment(pts), ...extra });
   setDoc(doc(db, "leaderboard", uid), { name: (d.name || "User").split(" ")[0], earned }).catch(() => {});
 }
 $("chkBtn").onclick = async () => {

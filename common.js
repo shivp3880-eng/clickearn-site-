@@ -23,10 +23,10 @@ export async function ensureUserDoc(user, name) {
   const ref = doc(db, "users", user.uid);
   if ((await getDoc(ref)).exists()) return;
   await setDoc(ref, {
-    name: name || user.displayName || user.email.split("@")[0],
+    name: String(name || user.displayName || user.email.split("@")[0]).trim().slice(0, 60),
     email: user.email,
     refCode: "CEI" + Math.random().toString(36).slice(2, 8).toUpperCase(),
-    referredBy: localStorage.getItem("ref") || "",
+    referredBy: String(localStorage.getItem("ref") || "").slice(0, 20),
     points: 0, todayPoints: 0, todayDate: today(), lastCheckin: 0, spinDate: "", spinCount: 0, quizDate: "", earned: 0, tasks: 0,
     createdAt: serverTimestamp()
   });
