@@ -15,31 +15,32 @@
 
     <div style="max-width: 420px; margin: 50px auto;">
       <div class="card">
-        <h2 style="margin-bottom: 20px;">Free account banao</h2>
+        <h2 style="margin-bottom: 20px;" data-i18n="a_make">Free account banao</h2>
 
         <form id="form">
-          <label>Naam</label>
-          <input type="text" name="name" placeholder="apna naam" required>
+          <label data-i18n="a_name">Naam</label>
+          <input type="text" name="name" placeholder="apna naam" data-i18n-ph="a_phname" required>
 
           <label>Email</label>
-          <input type="email" name="email" placeholder="apna email daalo" required>
+          <input type="email" name="email" placeholder="apna email daalo" data-i18n-ph="a_phem" required>
 
-          <label>Password</label>
-          <input type="password" name="password" placeholder="password banao (kam se kam 6 akshar)" minlength="6" required>
+          <label data-i18n="a_pw">Password</label>
+          <input type="password" name="password" placeholder="password banao (kam se kam 6 akshar)" data-i18n-ph="a_phpw2" minlength="6" required>
 
-          <button class="btn" style="width: 100%; margin-top: 8px;">Join Free</button>
+          <button class="btn" style="width: 100%; margin-top: 8px;" data-i18n="a_join">Join Free</button>
         </form>
 
-        <p style="text-align: center; margin: 16px 0; color: var(--mut);">ya</p>
+        <p style="text-align: center; margin: 16px 0; color: var(--mut);" data-i18n="a_or">ya</p>
 
-        <button class="btn alt" id="google" style="width: 100%;">Continue with Google</button>
+        <button class="btn alt" id="google" style="width: 100%;" data-i18n="a_google">Continue with Google</button>
 
         <p style="text-align: center; margin-top: 20px; font-size: 0.9rem;">
-          Pehle se account hai? <a href="login.html">Login</a>
+          <span data-i18n="a_have">Pehle se account hai?</span> <a href="login.html" data-i18n="a_login">Login</a>
         </p>
       </div>
     </div>
   </div>
   <script type="module" src="auth.js"></script>
+<script type="module">import { applyLang } from "./i18n.js"; applyLang();</script>
 </body>
 </html>

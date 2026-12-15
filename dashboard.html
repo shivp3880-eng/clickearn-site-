@@ -2,45 +2,47 @@
 <title>Home - ClickEarnIndia</title>
 <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
 <body class="app"><div class="wrap">
-<div class="hd"><div class="lg"><span class="mi">paid</span></div><div class="t"><b>ClickEarn<span style="color:var(--y)">India</span></b><small>Home</small></div><span class="chip"><span class="mi">monetization_on</span><span id="hp">0</span> pts</span><button class="ib" id="out" title="Logout"><span class="mi">logout</span></button></div>
-<div class="hi" id="hi" style="font-size:1.6rem;margin-bottom:2px">Namaste 👋</div><p class="mut" style="margin-bottom:14px">Aaj ka task poora karo, cash nikalo!</p>
+<div class="hd"><div class="lg"><span class="mi">paid</span></div><div class="t"><b>ClickEarn<span style="color:var(--y)">India</span></b><small data-i18n="nav_home">Home</small></div><span class="chip"><span class="mi">monetization_on</span><span id="hp">0</span> pts</span><a class="av" id="av" href="settings.html" title="Settings"></a></div>
+<div class="hi" id="hi" style="font-size:1.6rem;margin-bottom:2px">Namaste 👋</div><p class="mut" style="margin-bottom:14px" data-i18n="d_sub">Aaj ka task poora karo, cash nikalo!</p>
 
-<div class="card bal"><a class="btn y sm cash" href="withdraw.html"><span class="mi" style="font-size:16px">account_balance</span> Paise Nikalo</a>
-<div class="cap">Available wallet balance</div><div class="big" id="pts">0 pts</div>
+<div class="card bal"><a class="btn y sm cash" href="withdraw.html"><span class="mi" style="font-size:16px">account_balance</span> <span data-i18n="d_cash">Paise Nikalo</span></a>
+<div class="cap" data-i18n="d_bal">Available wallet balance</div><div class="big" id="pts">0 pts</div>
 <span class="chip" style="background:rgba(0,0,0,.3)" id="inr">≈ ₹0.00</span>
-<div class="sub"><div class="rw"><b>Min. Payout ₹150</b><b id="pct" style="color:var(--y)">0%</b></div><div class="bar"><i id="bar"></i></div><div class="rw"><small id="cur">Current: ₹0.00</small><b id="left" style="color:var(--y)"></b></div></div>
-<small style="display:block;margin-top:12px">UPI se payment: Google Pay, PhonePe, Paytm</small></div>
+<div class="sub"><div class="rw"><b><span data-i18n="d_min">Min. Payout</span> ₹150</b><b id="pct" style="color:var(--y)">0%</b></div><div class="bar"><i id="bar"></i></div><div class="rw"><small id="cur">Current: ₹0.00</small><b id="left" style="color:var(--y)"></b></div></div>
+<small style="display:block;margin-top:12px" data-i18n="d_upi">UPI se payment: Google Pay, PhonePe, Paytm</small></div>
 
 <div class="row2">
- <div class="card"><div class="rw"><span class="cap">Aaj ki kamaai</span><span class="ico" style="width:36px;height:36px;margin:0"><span class="mi">savings</span></span></div><div class="big" id="today" style="margin-top:8px">0 pts</div><small id="todayInr" style="color:var(--ok)">₹0.00 aaj</small></div>
- <div class="card"><span class="cap">Daily check-in</span><div class="big" style="margin:8px 0 10px">+<span id="chkPts">50</span> pts</div><button class="btn alt sm" id="chkBtn" style="width:100%">Check-in karo</button></div>
+ <div class="card"><div class="rw"><span class="cap" data-i18n="d_today">Aaj ki kamaai</span><span class="ico" style="width:36px;height:36px;margin:0"><span class="mi">savings</span></span></div><div class="big" id="today" style="margin-top:8px">0 pts</div><small id="todayInr" style="color:var(--ok)">₹0.00 aaj</small></div>
+ <div class="card"><span class="cap" data-i18n="d_chk">Daily check-in</span><div class="big" style="margin:8px 0 10px">+<span id="chkPts">50</span> pts</div><button class="btn alt sm" id="chkBtn" style="width:100%">Check-in karo</button></div>
 </div>
 
-<div class="sec"><span class="mi" style="color:var(--y)">bolt</span> Kamaana shuru karo</div>
+<div class="sec"><span class="mi" style="color:var(--y)">bolt</span> <span data-i18n="d_start">Kamaana shuru karo</span></div>
 <div class="row2" style="margin-top:0">
- <a class="card qa act" href="earn.html#ads"><span class="badge" id="bAd"></span><div class="ico"><span class="mi">smart_display</span></div>Ad dekho<small>15 sec, points lo</small></a>
- <a class="card qa act" href="earn.html#spin"><span class="badge ok" id="bSp"></span><div class="ico"><span class="mi">casino</span></div>Lucky Spin<small>Roz 2 baar ghumao</small></a>
- <a class="card qa act" href="earn.html#quiz"><span class="badge" id="bQz"></span><div class="ico"><span class="mi">quiz</span></div>Daily Quiz<small>5 aasan sawal</small></a>
- <a class="card qa act" href="earn.html#sv"><div class="ico"><span class="mi">fact_check</span></div>Surveys<small>Zyada points kamao</small></a>
+ <a class="card qa act" href="earn.html#ads"><span class="badge" id="bAd"></span><div class="ico"><span class="mi">smart_display</span></div><span data-i18n="q_ad">Ad dekho</span><small data-i18n="q_ad2">Ad dekho, points lo</small></a>
+ <a class="card qa act" href="earn.html#spin"><span class="badge ok" id="bSp"></span><div class="ico"><span class="mi">casino</span></div><span data-i18n="q_spin">Lucky Spin</span><small data-i18n="q_spin2">Roz 2 baar ghumao</small></a>
+ <a class="card qa act" href="earn.html#quiz"><span class="badge" id="bQz"></span><div class="ico"><span class="mi">quiz</span></div><span data-i18n="q_quiz">Daily Quiz</span><small data-i18n="q_quiz2">5 aasan sawal</small></a>
+ <a class="card qa act" href="earn.html#sv"><div class="ico"><span class="mi">fact_check</span></div><span data-i18n="q_sv">Surveys</span><small data-i18n="q_sv2">Zyada points kamao</small></a>
 </div>
 
-<div class="card" style="margin-top:14px"><div class="ico"><span class="mi">group_add</span></div><h3>Dost bulao</h3><p class="mut" style="margin:6px 0 12px">Apna link share karo. Dost us link se join kare to aapka referral code uske account se jud jaata hai.</p>
-<div class="fld"><input id="ref" readonly style="padding-right:96px"><button class="btn alt sm go" id="copy">Copy Link</button></div>
-<a class="btn g2" id="wa" style="width:100%" target="_blank" rel="noopener"><span class="mi">share</span> WhatsApp par share karein</a></div>
+<div class="card" style="margin-top:14px"><div class="ico"><span class="mi">group_add</span></div><h3 data-i18n="d_inv">Dost bulao</h3><p class="mut" style="margin:6px 0 12px" data-i18n="d_invp">Apna link share karo. Dost us link se join kare to aapka referral code uske account se jud jaata hai.</p>
+<div class="fld"><input id="ref" readonly style="padding-right:96px"><button class="btn alt sm go" id="copy" data-i18n="d_copy">Copy Link</button></div>
+<a class="btn g2" id="wa" style="width:100%" target="_blank" rel="noopener"><span class="mi">share</span> <span data-i18n="d_wa">WhatsApp par share karein</span></a></div>
 
-<div class="sec"><span class="mi" style="color:var(--y)">leaderboard</span> Top earners <small style="float:right;font-weight:400"><span class="dot"></span>Live Ranks</small></div>
-<div class="card" id="lbRows"><p class="mut">Abhi koi ranking nahi.</p></div>
+<div class="sec"><span class="mi" style="color:var(--y)">leaderboard</span> <span data-i18n="d_top">Top earners</span> <small style="float:right;font-weight:400"><span class="dot"></span><span data-i18n="d_live">Live Ranks</span></small></div>
+<div class="card" id="lbRows"><p class="mut" data-i18n="d_norank">Abhi koi ranking nahi.</p></div>
 </div>
-<nav class="bnav"><a class="on" href="dashboard.html"><span class="mi">home</span>Home</a><a href="earn.html"><span class="mi">stars</span>Earn</a><a href="withdraw.html"><span class="mi">account_balance_wallet</span>Wallet</a></nav>
+<nav class="bnav"><a class="on" href="dashboard.html"><span class="mi">home</span><span data-i18n="nav_home">Home</span></a><a href="earn.html"><span class="mi">stars</span><span data-i18n="nav_earn">Earn</span></a><a href="withdraw.html"><span class="mi">account_balance_wallet</span><span data-i18n="nav_wallet">Wallet</span></a><a href="settings.html"><span class="mi">settings</span><span data-i18n="nav_settings">Settings</span></a></nav>
 
 <script type="module">
 import { db, SETTINGS as S } from "./firebase-config.js";
-import { requireUser, logout, toINR, today, toast, esc } from "./common.js";
+import { requireUser, logout, toINR, today, toast, esc, paintAvatar } from "./common.js";
+import { tx, applyLang } from "./i18n.js";
 import { doc, onSnapshot, updateDoc, setDoc, increment, collection, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const $ = id => document.getElementById(id);
+applyLang();
 let uid, d = {};
 requireUser(u => {
-  uid = u.uid;
+  uid = u.uid; paintAvatar($("av"), u);
   onSnapshot(doc(db, "users", uid), s => { d = s.data() || {}; render(); });
   onSnapshot(query(collection(db, "leaderboard"), orderBy("earned", "desc"), limit(10)), s => {
     if (s.empty) return;
@@ -50,18 +52,18 @@ requireUser(u => {
 const ready = () => Date.now() - (d.lastCheckin || 0) >= 864e5;
 function render() {
   const tp = d.todayDate === today() ? d.todayPoints : 0, p = d.points || 0, goal = S.minWithdraw * S.pointsPerRupee, pc = Math.min(100, p / goal * 100);
-  $("hi").textContent = "Namaste, " + (d.name || "").split(" ")[0] + " 👋"; $("hp").textContent = p;
+  $("hi").textContent = tx("d_hello", { n: (d.name || "").split(" ")[0] }); $("hp").textContent = p;
   $("pts").textContent = p + " pts"; $("inr").textContent = "≈ ₹" + toINR(p) + "  •  " + S.pointsPerRupee + " pts = ₹1";
   $("bar").style.width = pc + "%"; $("pct").textContent = pc.toFixed(2) + "%";
-  $("cur").textContent = "Current: ₹" + toINR(p); $("left").textContent = "₹" + Math.max(0, S.minWithdraw - p / S.pointsPerRupee).toFixed(2) + " aur kamao!";
-  $("today").textContent = (tp || 0) + " pts"; $("todayInr").textContent = "≈ ₹" + toINR(tp || 0) + " aaj";
-  $("bAd").textContent = "+" + S.adReward + " pts"; $("bQz").textContent = "+" + S.quizPerCorrect + "/sahi";
-  $("bSp").textContent = (S.spinsPerDay - (d.spinDate === today() ? d.spinCount : 0)) + " baar baki";
+  $("cur").textContent = tx("d_cur", { v: toINR(p) }); $("left").textContent = tx("d_more", { v: Math.max(0, S.minWithdraw - p / S.pointsPerRupee).toFixed(2) });
+  $("today").textContent = (tp || 0) + " pts"; $("todayInr").textContent = tx("d_todayinr", { v: toINR(tp || 0) });
+  $("bAd").textContent = "+" + S.adReward + " pts"; $("bQz").textContent = tx("d_perok", { n: S.quizPerCorrect });
+  $("bSp").textContent = tx("d_left", { n: S.spinsPerDay - (d.spinDate === today() ? d.spinCount : 0) });
   const link = d.refCode ? location.origin + location.pathname.replace("dashboard.html", "register.html") + "?ref=" + d.refCode : "";
-  $("ref").value = link; $("wa").href = "https://wa.me/?text=" + encodeURIComponent("ClickEarnIndia par join karo aur kamao: " + link);
+  $("ref").value = link; $("wa").href = "https://wa.me/?text=" + encodeURIComponent(tx("d_wamsg") + link);
   $("chkPts").textContent = S.dailyBonus;
-  if (ready()) { $("chkBtn").disabled = false; $("chkBtn").className = "btn y sm"; $("chkBtn").textContent = "Check-in karo"; }
-  else { const m = Math.ceil((864e5 - (Date.now() - d.lastCheckin)) / 6e4); $("chkBtn").disabled = true; $("chkBtn").textContent = "In " + Math.floor(m / 60) + "h " + (m % 60) + "m"; }
+  if (ready()) { $("chkBtn").disabled = false; $("chkBtn").className = "btn y sm"; $("chkBtn").textContent = tx("d_chkbtn"); }
+  else { const m = Math.ceil((864e5 - (Date.now() - d.lastCheckin)) / 6e4); $("chkBtn").disabled = true; $("chkBtn").textContent = tx("d_chkin", { h: Math.floor(m / 60), m: m % 60 }); }
 }
 setInterval(() => d.points !== undefined && render(), 60000);
 async function credit(pts, extra = {}) {
@@ -71,8 +73,8 @@ async function credit(pts, extra = {}) {
 }
 $("chkBtn").onclick = async () => {
   if (!ready()) return;
-  try { await credit(S.dailyBonus, { lastCheckin: Date.now() }); toast("Check-in ho gaya! +" + S.dailyBonus); } catch (e) { toast("Error: " + e.code); }
+  try { await credit(S.dailyBonus, { lastCheckin: Date.now() }); toast(tx("d_chkok", { p: S.dailyBonus })); } catch (e) { toast("Error: " + e.code); }
 };
-$("copy").onclick = () => { navigator.clipboard.writeText($("ref").value); toast("Link copy ho gaya"); };
-$("out").onclick = logout;
+$("copy").onclick = () => { navigator.clipboard.writeText($("ref").value); toast(tx("d_copied")); };
+
 </script></body></html>

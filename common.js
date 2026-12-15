@@ -32,3 +32,15 @@ export async function ensureUserDoc(user, name) {
   });
   setDoc(doc(db, "stats", "global"), { totalUsers: increment(1) }, { merge: true }).catch(() => {});
 }
+
+// Profile photo (Google) ya naam ke initials dikhata hai
+export function paintAvatar(el, u, name) {
+  if (!el) return;
+  const n = (name || u.displayName || u.email || "U").trim();
+  el.textContent = (n.split(/\s+/).map(w => w[0]).join("").slice(0, 2) || "U").toUpperCase();
+  if (u.photoURL) {
+    const im = new Image(); im.referrerPolicy = "no-referrer"; im.alt = "";
+    im.onload = () => { el.textContent = ""; el.appendChild(im); };
+    im.src = u.photoURL;
+  }
+}
