@@ -20,9 +20,11 @@
 </section>
 
 <section class="pane card" id="spin" style="text-align:center">
- <h3 data-i18n="q_spin">Lucky Spin</h3><p class="mut" id="spinInfo"></p>
+ <h3 data-i18n="q_spin">Lucky Spin</h3>
+ <p class="mut" id="spinInfo"></p>
+ <p class="mut" style="font-size:.85rem;margin-top:4px">Watch a short ad to unlock each spin</p>
  <div class="wheelbox"><div class="ptr"></div><canvas id="wheel" width="300" height="300"></canvas></div>
- <button class="btn y" id="spinBtn" style="width:100%" data-i18n="e_spinbtn">Spin karo</button>
+ <button class="btn y" id="spinBtn" style="width:100%"><span class="mi">smart_display</span> Watch Ad &amp; Spin</button>
 </section>
 
 <section class="pane card" id="quiz">
@@ -90,17 +92,19 @@ if (document.getElementById(location.hash.slice(1))?.classList.contains("pane"))
 // Ads: OnClickA ka ad overlay mein dikhta hai. Ad ke apne "Close ad" button se band karne par points milte hain.
 const AD_SRC = "https://js.onclckmn.com/static/onclicka.js";
 const AD_ID = "476012";
-const AD_COOLDOWN = 60, AD_DAILY = 30; // ads ke beech 60 second, roz max 30
-const AD_MIN_VIEW = 5;                 // itne second ad dikhne ke baad close karne par hi points
-let adBusy = false, adWatch;
+const AD_COOLDOWN = 45, AD_DAILY = 40;
+const AD_MIN_VIEW = 5;
+let adBusy = false, adWatch, adMode = "reward"; // "reward" | "spin"
+let pendingSpin = null;
 const adKey = () => "ce_ad_" + uid;
 const adState = () => { try { const s = JSON.parse(localStorage.getItem(adKey())); return s && s.d === today() ? s : { d: today(), n: 0, t: 0 }; } catch (e) { return { d: today(), n: 0, t: 0 }; } };
 const adVisible = () => Array.from($("ovSlot").children).some(c => c.tagName !== "SCRIPT" && c.offsetHeight > 60);
 function closeOverlay(msg) {
   clearInterval(adWatch); $("adov").hidden = true; $("ovSlot").innerHTML = "";
-  adBusy = false; $("adStart").disabled = false; if (msg) toast(msg);
+  adBusy = false; $("adStart").disabled = false; $("spinBtn").disabled = false;
+  if (msg) toast(msg);
 }
-async function finishAd() {
+async function finishAdReward() {
   try {
     await credit(S.adReward, { tasks: increment(1) });
     setDoc(doc(db, "stats", "global"), { totalTasks: increment(1) }, { merge: true }).catch(() => {});
@@ -108,29 +112,43 @@ async function finishAd() {
     closeOverlay(tx("e_adgot", { n: S.adReward }));
   } catch (e) { closeOverlay("Error: " + e.code); }
 }
-$("adStart").onclick = () => {
+function finishAdSpin() {
+  const s = adState(); localStorage.setItem(adKey(), JSON.stringify({ d: today(), n: s.n + 1, t: Date.now() }));
+  closeOverlay();
+  // run the actual spin
+  if (typeof pendingSpin === "function") { pendingSpin(); pendingSpin = null; }
+}
+function openAd(mode) {
   if (adBusy) return;
   const s = adState(), wait = Math.ceil((s.t + AD_COOLDOWN * 1000 - Date.now()) / 1000);
-  if (s.n >= AD_DAILY) return toast(tx("e_adlimit"));
-  if (wait > 0) return toast(tx("e_adwait", { n: wait }));
-  adBusy = true; $("adStart").disabled = true;
+  if (s.n >= AD_DAILY) return toast(tx("e_adlimit") || "Daily ad limit reached");
+  if (wait > 0) return toast(tx("e_adwait", { n: wait }) || ("Wait " + wait + "s"));
+  adMode = mode || "reward";
+  adBusy = true; $("adStart").disabled = true; $("spinBtn").disabled = true;
   $("ovSlot").innerHTML = ""; $("adov").hidden = false;
-  $("ovMsg").textContent = tx("e_adload");
+  $("ovMsg").textContent = tx("e_adload") || "Loading ad...";
   const t0 = Date.now(); let shownAt = 0;
   clearInterval(adWatch);
   adWatch = setInterval(() => {
     const vis = adVisible();
-    if (vis && !shownAt) { shownAt = Date.now(); $("ovMsg").textContent = tx("e_adwatch"); }
-    else if (!vis && shownAt) { clearInterval(adWatch); Date.now() - shownAt >= AD_MIN_VIEW * 1000 ? finishAd() : closeOverlay(tx("e_adearly")); }
-    else if (!vis && !shownAt && Date.now() - t0 > 12000) closeOverlay(tx("e_adnone"));
-    else if (vis && Date.now() - shownAt > 120000) closeOverlay(tx("e_adclosed"));
+    if (vis && !shownAt) { shownAt = Date.now(); $("ovMsg").textContent = tx("e_adwatch") || "Watch the ad..."; }
+    else if (!vis && shownAt) {
+      clearInterval(adWatch);
+      if (Date.now() - shownAt >= AD_MIN_VIEW * 1000) {
+        if (adMode === "spin") finishAdSpin();
+        else finishAdReward();
+      } else closeOverlay(tx("e_adearly") || "Watch a bit longer");
+    }
+    else if (!vis && !shownAt && Date.now() - t0 > 12000) closeOverlay(tx("e_adnone") || "No ad available");
+    else if (vis && Date.now() - shownAt > 120000) closeOverlay(tx("e_adclosed") || "Ad closed");
   }, 500);
   const sc = document.createElement("script"); sc.async = true; sc.src = AD_SRC; sc.dataset.admpid = AD_ID;
   $("ovSlot").appendChild(sc);
-};
+}
+$("adStart").onclick = () => openAd("reward");
 
-// Spin
-const SEG = [1, 2, 3, 5, 1, 2, 10, 3], N = SEG.length, A = 360 / N, cv = $("wheel"), cx = cv.getContext("2d");
+// Spin (requires ad first)
+const SEG = [2, 3, 5, 8, 2, 3, 12, 5], N = SEG.length, A = 360 / N, cv = $("wheel"), cx = cv.getContext("2d");
 SEG.forEach((v, i) => {
   const a0 = (i * A - 90) * Math.PI / 180, a1 = ((i + 1) * A - 90) * Math.PI / 180;
   cx.beginPath(); cx.moveTo(150, 150); cx.arc(150, 150, 150, a0, a1); cx.fillStyle = i % 2 ? "#FFB300" : "#7C3AED"; cx.fill();
@@ -138,17 +156,28 @@ SEG.forEach((v, i) => {
   cx.font = "700 20px Plus Jakarta Sans,sans-serif"; cx.textAlign = "right"; cx.fillText(v, 135, 7); cx.restore();
 });
 let rot = 0;
-$("spinBtn").onclick = () => {
+function doSpin() {
   const used = d.spinDate === today() ? d.spinCount : 0;
-  if (busy || used >= S.spinsPerDay) return toast(tx("e_spinout"));
+  if (used >= S.spinsPerDay) { busy = false; return toast(tx("e_spinout") || "No spins left today"); }
   busy = true; $("spinBtn").disabled = true;
   const i = Math.floor(Math.random() * N);
   rot = rot - (rot % 360) + 360 * 5 + ((360 - (i * A + A / 2)) % 360);
   cv.style.transform = `rotate(${rot}deg)`;
   setTimeout(async () => {
-    try { await credit(SEG[i], { spinDate: today(), spinCount: used + 1 }); toast(tx("e_spinwin", { n: SEG[i] })); } catch (e) { toast("Error: " + e.code); }
+    try {
+      await credit(SEG[i], { spinDate: today(), spinCount: used + 1, tasks: increment(1) });
+      setDoc(doc(db, "stats", "global"), { totalTasks: increment(1) }, { merge: true }).catch(() => {});
+      toast(tx("e_spinwin", { n: SEG[i] }) || ("You won " + SEG[i] + " pts"));
+    } catch (e) { toast("Error: " + e.code); }
     busy = false; render();
   }, 4200);
+}
+$("spinBtn").onclick = () => {
+  const used = d.spinDate === today() ? d.spinCount : 0;
+  if (busy || used >= S.spinsPerDay) return toast(tx("e_spinout") || "No spins left today");
+  // First watch ad, then spin
+  pendingSpin = doSpin;
+  openAd("spin");
 };
 
 // Quiz

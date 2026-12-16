@@ -2,7 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// 👇 Firebase Console > Project settings > Your apps > Web app se apna config yahan paste karo
+// Firebase Console > Project settings > Your apps > Web app
 export const firebaseConfig = {
   apiKey: "AIzaSyAj2F9C0ru9a0OzfQTa1KgwiBk-W88OMPM",
   authDomain: "click-earn-india-c9f0c.firebaseapp.com",
@@ -13,16 +13,19 @@ export const firebaseConfig = {
   measurementId: "G-20YEG0T7H2"
 };
 
-// 👇 Website ki settings
+// Balanced economy:
+// - Low enough so you don't lose money on low CPM days
+// - High enough so users still feel progress
+// 100 points = ₹1
 export const SETTINGS = {
   pointsPerRupee: 100,   // 100 points = ₹1
-  adReward: 5,           // ek ad ke points
-  adSeconds: 15,         // countdown seconds
-  dailyBonus: 50,        // daily check-in points
-  spinsPerDay: 2,        // roz kitne spin
-  quizPerCorrect: 2,     // quiz mein har sahi jawab ke points
-  minWithdraw: 150,      // minimum withdrawal ₹
-  adminEmail: "dookai79@gmail.com" // apna admin email (firestore.rules mein bhi yehi daalna)
+  adReward: 8,           // ~₹0.08 per ad (safe for low CPM)
+  adSeconds: 15,
+  dailyBonus: 40,        // daily check-in ~₹0.40
+  spinsPerDay: 5,        // more spins, but each needs an ad
+  quizPerCorrect: 6,     // 5 questions ≈ ₹0.30 if all correct
+  minWithdraw: 150,
+  adminEmail: "dookai79@gmail.com"
 };
 
 const app = initializeApp(firebaseConfig);
