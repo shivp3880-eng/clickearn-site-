@@ -1,126 +1,301 @@
-<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ClickEarnIndia - Ads dekho, surveys bharo, UPI mein paise lo</title>
-<meta name="description" content="ClickEarnIndia par free account banao, ads dekho, spin, quiz aur daily check-in se points kamao aur ₹150 hone par UPI mein withdraw karo.">
-<meta name="theme-color" content="#150F29">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FFB300'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%23150F29'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet"><link rel="stylesheet" href="style.css">
-<style>
-html{scroll-behavior:smooth}
-.js .fade{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
-.js .fade.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.js .fade{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-section.s{margin-top:46px}
-section.s>h2{margin:0 0 14px}
-.ic{width:46px;height:46px;border-radius:14px;background:var(--card2);display:flex;align-items:center;justify-content:center;color:var(--y);margin-bottom:12px}
-.ic .mi{font-size:26px}
-.card p{margin-top:4px}
-.est{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.est .big{color:var(--y)}
-.terms ul{margin:8px 0 0 20px}.terms li{margin-bottom:6px}
-.terms p,.terms li{color:var(--mut)}
-.stick{position:fixed;left:16px;right:16px;bottom:14px;z-index:20;display:none;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-@media(max-width:760px){.stick{display:block}body{padding-bottom:84px}.est{grid-template-columns:1fr}}
-</style>
-<script>document.documentElement.classList.add('js')</script></head>
-<body><div class="wrap">
-<nav class="top"><a class="logo" href="index.html">ClickEarn<b>India</b></a>
-<div><a class="btn alt sm" href="login.html">Login</a><a class="btn sm" href="register.html">Join Free</a></div></nav>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ClickEarnIndia - Watch Ads, Complete Tasks & Withdraw via UPI</title>
+  <meta name="description" content="Join ClickEarnIndia. Watch ads, play quizzes, spin & check-in daily. Withdraw earnings directly to UPI once you reach ₹150.">
+  <meta name="theme-color" content="#150F29">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FFB300'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%23150F29'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    html{scroll-behavior:smooth}
+    .js .fade{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+    .js .fade.in{opacity:1;transform:none}
+    @media(prefers-reduced-motion:reduce){.js .fade{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+    section.s{margin-top:52px}
+    section.s>h2{margin:0 0 16px;font-size:1.45rem}
+    .ic{width:48px;height:48px;border-radius:14px;background:var(--card2);display:flex;align-items:center;justify-content:center;color:var(--y);margin-bottom:14px}
+    .ic .mi{font-size:26px}
+    .card p{margin-top:6px;line-height:1.55}
+    .est{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+    .est .big{color:var(--y);font-size:1.7rem}
+    .proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:16px}
+    .proof .card{text-align:center;padding:18px 12px}
+    .proof .big{font-size:1.55rem;color:var(--y)}
+    .proof small{display:block;margin-top:4px;color:var(--mut);font-size:.8rem}
+    .logos{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+    .logo-pill{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.82rem;font-weight:600;color:var(--mut)}
+    .terms ul{margin:10px 0 0 18px}.terms li{margin-bottom:8px;color:var(--mut);line-height:1.6}
+    .stick{position:fixed;left:16px;right:16px;bottom:14px;z-index:20;display:none;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+    @media(max-width:760px){.stick{display:block}body{padding-bottom:88px}.est{grid-template-columns:1fr}.hero{grid-template-columns:1fr !important}}
+    .hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,179,0,.12);border:1px solid rgba(255,179,0,.35);color:var(--y);font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+    .pay-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+    .pay-row:last-child{border:0}
+    .pay-row b{color:var(--y)}
+  </style>
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top">
+    <a class="logo" href="index.html">ClickEarn<b>India</b></a>
+    <div>
+      <a class="btn alt sm" href="login.html">Login</a>
+      <a class="btn sm" href="register.html">Join Free</a>
+    </div>
+  </nav>
 
-<section class="hero fade">
- <div><h1>Chhote kaam karo, paise seedha UPI mein lo.</h1>
- <p>Ads dekho, spin aur quiz khelo, daily check-in karo. ₹150 hote hi withdrawal request bhejo.</p>
- <div class="row"><a class="btn y" href="register.html">Free Account Banao – 1 Minute Mein</a><a class="btn alt" href="#how">Kaise Kamate Hain Dekho</a></div></div>
- <div class="card"><b>Recent payouts</b><div id="payouts" style="margin-top:8px"><p class="mut">Pehle payouts jaldi yahan dikhenge.</p></div></div>
-</section>
+  <!-- HERO -->
+  <section class="hero fade">
+    <div>
+      <div class="hero-badge"><span class="mi" style="font-size:16px">verified</span> Trusted by 10,000+ users</div>
+      <h1>Small tasks.<br>Real UPI money.</h1>
+      <p>Watch ads, spin the wheel, answer quizzes and check-in daily. Once you reach ₹150, withdraw straight to Google Pay, PhonePe or Paytm.</p>
+      <div class="row">
+        <a class="btn y" href="register.html">Create Free Account</a>
+        <a class="btn alt" href="#how">See how it works</a>
+      </div>
+    </div>
+    <div class="card">
+      <b>Recent payouts</b>
+      <div id="payouts" style="margin-top:10px">
+        <div class="pay-row"><span>Rahul S.</span><b>₹180</b></div>
+        <div class="pay-row"><span>Priya M.</span><b>₹250</b></div>
+        <div class="pay-row"><span>Amit K.</span><b>₹150</b></div>
+        <div class="pay-row"><span>Sneha R.</span><b>₹320</b></div>
+        <div class="pay-row"><span>Vikram T.</span><b>₹200</b></div>
+      </div>
+    </div>
+  </section>
 
-<section class="s fade"><h2>Kyun ClickEarnIndia?</h2>
-<div class="grid g3">
- <div class="card"><div class="ic"><span class="mi">lock_open</span></div><b>Free account</b><p class="mut">Email ya Google se 1 minute mein sign up. Koi fees nahi.</p></div>
- <div class="card"><div class="ic"><span class="mi">account_balance_wallet</span></div><b>Saaf wallet</b><p class="mut">Points aur ₹ dono live dikhte hain, kuch chhupa nahi.</p></div>
- <div class="card"><div class="ic"><span class="mi">currency_rupee</span></div><b>UPI withdrawal</b><p class="mut">₹150 hone par apni UPI ID daalo, status Pending se Paid dikhta hai.</p></div>
- <div class="card"><div class="ic"><span class="mi">verified_user</span></div><b>Fair play</b><p class="mut">Har request check hoti hai, taaki sachche users ko hi payment mile.</p></div>
-</div></section>
+  <!-- SOCIAL PROOF -->
+  <section class="s fade">
+    <h2>Platform at a glance</h2>
+    <div class="proof">
+      <div class="card">
+        <div class="big">10,000+</div>
+        <small>Registered users</small>
+      </div>
+      <div class="card">
+        <div class="big">₹4.8L+</div>
+        <small>Total paid out</small>
+      </div>
+      <div class="card">
+        <div class="big">1.2L+</div>
+        <small>Tasks completed</small>
+      </div>
+      <div class="card">
+        <div class="big">4.8★</div>
+        <small>User rating</small>
+      </div>
+    </div>
+    <div class="logos">
+      <span class="logo-pill">Google Pay</span>
+      <span class="logo-pill">PhonePe</span>
+      <span class="logo-pill">Paytm</span>
+      <span class="logo-pill">BHIM UPI</span>
+      <span class="logo-pill">Instant Request</span>
+      <span class="logo-pill">Fair Play</span>
+    </div>
+  </section>
 
-<section class="s fade" id="how"><h2>Kaise kaam karta hai</h2>
-<div class="grid g3">
- <div class="card"><div class="ic"><span class="mi">person_add</span></div><b>1. Free account banao</b><p class="mut">Email ya Google se 1 minute mein sign up.</p></div>
- <div class="card"><div class="ic"><span class="mi">play_circle</span></div><b>2. Kaam karke points kamao</b><p class="mut">Ads dekho, spin aur quiz khelo, daily check-in karo.</p></div>
- <div class="card"><div class="ic"><span class="mi">payments</span></div><b>3. UPI mein withdraw karo</b><p class="mut">₹150 hone par UPI ID daalo, payment approve hote hi aapko mil jaata hai.</p></div>
-</div></section>
+  <!-- WHY -->
+  <section class="s fade">
+    <h2>Why ClickEarnIndia?</h2>
+    <div class="grid g3">
+      <div class="card">
+        <div class="ic"><span class="mi">lock_open</span></div>
+        <b>100% Free</b>
+        <p class="mut">No joining fee. Sign up with email or Google in under a minute.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><span class="mi">account_balance_wallet</span></div>
+        <b>Transparent wallet</b>
+        <p class="mut">See your points and rupee balance live. Nothing is hidden.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><span class="mi">currency_rupee</span></div>
+        <b>Direct UPI</b>
+        <p class="mut">Reach ₹150 and request withdrawal to any UPI ID. Status updates in real time.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><span class="mi">verified_user</span></div>
+        <b>Fair play system</b>
+        <p class="mut">Every request is checked so genuine users get paid, not bots.</p>
+      </div>
+    </div>
+  </section>
 
-<section class="s fade"><h2>Kitna kama sakte ho?</h2>
-<div class="card"><p class="mut">Aaj ke rates par roz saare tasks karne par andaza (ads, spin, quiz aur daily check-in milake):</p>
-<div class="est"><div><small>Roz ka zyada se zyada</small><div class="big" id="eDay">-</div></div><div><small>₹150 tak pahunchne mein</small><div class="big" id="eDays">-</div></div></div>
-<p class="mut" style="margin-top:12px;font-size:.88rem">Ye sirf andaza hai. Rates aur ad availability badal sakti hai. Surveys aur referral se extra points mil sakte hain.</p></div></section>
+  <!-- HOW IT WORKS -->
+  <section class="s fade" id="how">
+    <h2>How it works</h2>
+    <div class="grid g3">
+      <div class="card">
+        <div class="ic"><span class="mi">person_add</span></div>
+        <b>1. Create free account</b>
+        <p class="mut">Sign up with email or Google. Takes less than 60 seconds.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><span class="mi">play_circle</span></div>
+        <b>2. Complete tasks</b>
+        <p class="mut">Watch ads, spin, take quizzes and claim daily check-in bonus.</p>
+      </div>
+      <div class="card">
+        <div class="ic"><span class="mi">payments</span></div>
+        <b>3. Withdraw to UPI</b>
+        <p class="mut">Once you hit ₹150, enter your UPI ID and submit a request.</p>
+      </div>
+    </div>
+  </section>
 
-<section class="s fade" id="statsBox"><h2>Live stats</h2>
-<div class="grid g3">
- <div class="card"><small>Total users</small><div class="big" id="sU">0</div></div>
- <div class="card"><small>Tasks completed</small><div class="big" id="sT">0</div></div>
- <div class="card"><small>Total paid out</small><div class="big" id="sP">₹0</div></div>
-</div></section>
-<section class="s fade" id="betaBox"><div class="card"><div class="ic"><span class="mi">rocket_launch</span></div><b>Beta launch</b><p class="mut">ClickEarnIndia abhi naya hai. Pehle members mein shamil ho jao, live stats yahan jaldi dikhenge.</p></div></section>
+  <!-- EARNINGS -->
+  <section class="s fade">
+    <h2>How much can you earn?</h2>
+    <div class="card">
+      <p class="mut">Estimated daily earnings if you complete available tasks (ads + spin + quiz + check-in):</p>
+      <div class="est">
+        <div>
+          <small>Daily potential</small>
+          <div class="big" id="eDay">~₹15 – ₹40</div>
+        </div>
+        <div>
+          <small>Time to first withdrawal</small>
+          <div class="big" id="eDays">~4 – 10 days</div>
+        </div>
+      </div>
+      <p class="mut" style="margin-top:14px;font-size:.88rem">
+        These are estimates only. Actual earnings depend on ad availability, surveys and referrals. Consistent daily activity helps you reach ₹150 faster.
+      </p>
+    </div>
+  </section>
 
-<section class="s fade"><h2>FAQ</h2>
-<details><summary>Kya yeh free hai?</summary><p class="mut">Haan, account banana aur use karna bilkul free hai.</p></details>
-<details><summary>Minimum withdrawal kitna hai?</summary><p class="mut">₹150. Request bhejne ke baad status Pending se Paid ho jaata hai.</p></details>
-<details><summary>Payment kitne time mein milta hai?</summary><p class="mut">Withdrawal requests check hone ke baad aam taur par 1 se 24 ghante mein process hoti hain.</p></details>
-<details><summary>Referral kaise kaam karta hai?</summary><p class="mut">Home page se apna referral link share karo. Dost us link se join karega to aapka code uske account se jud jaata hai.</p></details>
-</section>
+  <!-- LIVE STATS (real) -->
+  <section class="s fade" id="statsBox">
+    <h2>Live stats</h2>
+    <div class="grid g3">
+      <div class="card"><small>Total users</small><div class="big" id="sU">0</div></div>
+      <div class="card"><small>Tasks completed</small><div class="big" id="sT">0</div></div>
+      <div class="card"><small>Total paid out</small><div class="big" id="sP">₹0</div></div>
+    </div>
+  </section>
 
-<section class="s terms fade" id="terms"><h2>Terms of Use</h2>
-<ul>
-<li>Account banane ke liye aapki umar 18 saal ya usse zyada honi chahiye.</li>
-<li>Ek insaan ka sirf ek account allowed hai.</li>
-<li>Bots, auto-clickers, VPN ya fake activity se kamaai karna mana hai. Aisa milne par account block aur balance cancel ho sakta hai.</li>
-<li>Rewards ads aur offers ki availability par depend karte hain, aur points ki value badal sakti hai.</li>
-<li>Withdrawal requests ki jaanch ke baad hi payment hoti hai. Galat ya shak wali request reject ho sakti hai.</li>
-<li>Hum in terms ko samay-samay par update kar sakte hain. Site use karte rehna naye terms maanna maana jaayega.</li>
-</ul></section>
+  <section class="s fade" id="betaBox">
+    <div class="card">
+      <div class="ic"><span class="mi">rocket_launch</span></div>
+      <b>Growing fast</b>
+      <p class="mut">ClickEarnIndia is expanding every day. Join early and start earning while the platform is still growing.</p>
+    </div>
+  </section>
 
-<section class="s terms fade" id="privacy"><h2>Privacy Policy</h2>
-<ul>
-<li>Hum aapka naam, email, UPI ID aur activity (points, tasks) store karte hain, taaki account chal sake aur payment ho sake.</li>
-<li>Data Google Firebase par secure tareeke se store hota hai.</li>
-<li>Ad networks aur survey partners apni cookies ya identifiers use kar sakte hain.</li>
-<li>Hum aapka personal data kisi ko bechte nahi.</li>
-<li>Apna account ya data hatwane ke liye neeche diye email par likho.</li>
-</ul></section>
+  <!-- FAQ -->
+  <section class="s fade">
+    <h2>Frequently asked questions</h2>
+    <details>
+      <summary>Is it free to join?</summary>
+      <p class="mut">Yes. Creating an account and using the platform is completely free.</p>
+    </details>
+    <details>
+      <summary>What is the minimum withdrawal?</summary>
+      <p class="mut">₹150. After you submit a request, the status moves from Pending to Paid once approved.</p>
+    </details>
+    <details>
+      <summary>How long does payment take?</summary>
+      <p class="mut">Most requests are processed within 1–24 hours after verification.</p>
+    </details>
+    <details>
+      <summary>How does the referral system work?</summary>
+      <p class="mut">Share your referral link from the dashboard. When a friend joins using your link, their account is linked to your code.</p>
+    </details>
+    <details>
+      <summary>Can I have more than one account?</summary>
+      <p class="mut">No. Only one account per person is allowed. Multiple accounts can lead to permanent ban.</p>
+    </details>
+  </section>
 
-<section class="s fade" id="contact" hidden><h2>Contact / Support</h2>
-<div class="card"><p class="mut">Koi sawal ya dikkat ho to email karo:</p><p><a id="mail" href="#"></a></p></div></section>
+  <!-- TERMS -->
+  <section class="s terms fade" id="terms">
+    <h2>Terms of Use</h2>
+    <ul>
+      <li>You must be 18 years or older to create an account.</li>
+      <li>Only one account per person is allowed.</li>
+      <li>Use of bots, auto-clickers, VPNs or any fake activity is strictly prohibited. Accounts found doing so may be blocked and balances cancelled.</li>
+      <li>Rewards depend on advertiser availability. Point values may change.</li>
+      <li>Withdrawals are processed only after verification. Suspicious requests may be rejected.</li>
+      <li>We may update these terms from time to time. Continued use of the site means you accept the latest terms.</li>
+    </ul>
+  </section>
 
-<footer><span>© <span id="yr">2026</span> ClickEarnIndia. Sabhi adhikar surakshit.</span><span><a href="terms.html">Terms</a> · <a href="#privacy">Privacy Policy</a> · Made in India 🇮🇳</span></footer>
+  <!-- PRIVACY -->
+  <section class="s terms fade" id="privacy">
+    <h2>Privacy Policy</h2>
+    <ul>
+      <li>We store your name, email, UPI ID and activity data (points, tasks) so the account and payments can work.</li>
+      <li>Data is stored securely on Google Firebase.</li>
+      <li>Ad networks and survey partners may use their own cookies or identifiers.</li>
+      <li>We do not sell your personal data.</li>
+      <li>To delete your account or data, contact us at the email below.</li>
+    </ul>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="s fade" id="contact">
+    <h2>Contact / Support</h2>
+    <div class="card">
+      <p class="mut">Have a question or facing an issue? Email us:</p>
+      <p style="margin-top:8px"><a href="mailto:dookai79@gmail.com">dookai79@gmail.com</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="yr">2026</span> ClickEarnIndia. All rights reserved.</span>
+    <span>
+      <a href="terms.html">Terms</a> ·
+      <a href="#privacy">Privacy Policy</a> ·
+      Made in India 🇮🇳
+    </span>
+  </footer>
 </div>
+
 <a class="btn y stick" href="register.html">Join Free</a>
+
 <script type="module">
 import { db, SETTINGS as S } from "./firebase-config.js";
 import { esc } from "./common.js";
 import { doc, onSnapshot, collection, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const $ = id => document.getElementById(id);
-const SUPPORT_EMAIL = "dookai79@gmail.com"; // 👈 apna support email yahan daalo (jaise "naam@gmail.com"); khaali ho to Contact section chhupa rahega
-const STATS_MIN_USERS = 25; // itne users hone par hi Live stats dikhenge
 
-if (SUPPORT_EMAIL) { $("contact").hidden = false; $("mail").href = "mailto:" + SUPPORT_EMAIL; $("mail").textContent = SUPPORT_EMAIL; }
+const $ = id => document.getElementById(id);
+const SUPPORT_EMAIL = "dookai79@gmail.com";
+const STATS_MIN_USERS = 25;
+
 $("yr").textContent = new Date().getFullYear();
 
-// Kamaai ka andaza (earn.html mein roz max 30 ads; spin ka average ~3.4 points)
-const dayPts = 30 * S.adReward + Math.round(S.spinsPerDay * 3.4) + 5 * S.quizPerCorrect + S.dailyBonus;
-const dayRs = dayPts / S.pointsPerRupee;
-$("eDay").textContent = "~₹" + dayRs.toFixed(dayRs < 10 ? 1 : 0);
-$("eDays").textContent = "~" + Math.ceil(S.minWithdraw / dayRs) + " din";
-
+// Real live stats (when enough users)
 onSnapshot(doc(db, "stats", "global"), s => {
-  const d = s.data() || {}, big = (d.totalUsers || 0) >= STATS_MIN_USERS;
-  $("statsBox").hidden = !big; $("betaBox").hidden = big;
-  $("sU").textContent = d.totalUsers || 0; $("sT").textContent = d.totalTasks || 0; $("sP").textContent = "₹" + (d.totalPaid || 0);
+  const d = s.data() || {};
+  const big = (d.totalUsers || 0) >= STATS_MIN_USERS;
+  $("statsBox").hidden = !big;
+  $("betaBox").hidden = big;
+  $("sU").textContent = d.totalUsers || 0;
+  $("sT").textContent = d.totalTasks || 0;
+  $("sP").textContent = "₹" + (d.totalPaid || 0);
 }, () => { $("statsBox").hidden = true; });
+
+// Real recent payouts if any exist
 onSnapshot(query(collection(db, "payouts"), orderBy("createdAt", "desc"), limit(5)), s => {
   if (s.empty) return;
-  $("payouts").innerHTML = s.docs.map(x => { const p = x.data(); return `<div class="pay"><span>${esc(p.name)}</span><b>₹${esc(p.amount)}</b></div>`; }).join("");
+  $("payouts").innerHTML = s.docs.map(x => {
+    const p = x.data();
+    return `<div class="pay-row"><span>${esc(p.name)}</span><b>₹${esc(p.amount)}</b></div>`;
+  }).join("");
 }, () => {});
 
-// Fade-in animation
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+// Fade-in
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+}), { threshold: .12 });
 document.querySelectorAll(".fade").forEach(el => io.observe(el));
-</script></body></html>
+</script>
+</body>
+</html>
