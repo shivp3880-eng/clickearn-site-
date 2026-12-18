@@ -1,82 +1,317 @@
-<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><title>Admin - ClickEarnIndia</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
-<body><div class="wrap">
-<nav class="top"><span class="logo">Admin <b>Panel</b></span><button class="btn alt sm" id="out" hidden>Logout</button></nav>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin - ClickEarnIndia</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body.app .wrap{max-width:900px}
+    .admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+    .admin-tabs .btn{border-radius:999px}
+    .tbl{width:100%;border-collapse:collapse;font-size:.85rem}
+    .tbl th,.tbl td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+    .tbl th{color:var(--mut);font-weight:600;font-size:.78rem;text-transform:uppercase}
+    .tbl .actions{display:flex;gap:6px;flex-wrap:wrap}
+    .tbl .actions .btn{padding:5px 10px;font-size:.75rem}
+    .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
+    .stat-grid .card{text-align:center;padding:16px}
+    .stat-grid .big{font-size:1.5rem;color:var(--y)}
+    .warn{background:rgba(255,107,107,.12);border:1px solid var(--red);border-radius:12px;padding:12px 14px;font-size:.88rem;color:var(--mut);margin-bottom:14px}
+    .search{width:100%;margin:0 0 12px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+    .empty{text-align:center;padding:30px;color:var(--mut)}
+    #panelUsers,#panelWithdraw,#panelPayouts{display:none}
+    #panelUsers.on,#panelWithdraw.on,#panelPayouts.on{display:block}
+  </style>
+</head>
+<body class="app">
+<div class="wrap">
+  <div class="hd">
+    <div class="lg"><span class="mi">admin_panel_settings</span></div>
+    <div class="t"><b>ClickEarn<span style="color:var(--y)">India</span></b><small>Admin Panel</small></div>
+    <a class="btn alt sm" href="dashboard.html">App</a>
+  </div>
 
-<div class="card auth" id="gate"><h3>Admin login</h3>
-<form id="form" style="margin-top:12px"><label>Email</label><input type="email" name="email" required><label>Password</label><input type="password" name="password" required><button class="btn" style="width:100%">Login</button></form></div>
+  <div class="warn" id="gate">
+    Checking admin access...
+  </div>
 
-<div id="panel" hidden>
- <div class="grid g3"><div class="card"><small>Total users</small><div class="big" id="nU">0</div></div>
- <div class="card"><small>Pending requests</small><div class="big" id="nP">0</div></div>
- <div class="card"><small>Total paid</small><div class="big" id="nPaid">₹0</div></div></div>
+  <div id="adminRoot" hidden>
+    <div class="stat-grid">
+      <div class="card"><div class="big" id="stUsers">-</div><small>Users</small></div>
+      <div class="card"><div class="big" id="stPending">-</div><small>Pending withdrawals</small></div>
+      <div class="card"><div class="big" id="stPaid">-</div><small>Paid requests</small></div>
+      <div class="card"><div class="big" id="stPoints">-</div><small>Total points held</small></div>
+    </div>
 
- <h2>Withdrawal requests</h2>
- <div class="card tw"><table class="tbl"><thead><tr><th>Date</th><th>User</th><th>UPI</th><th>Amount</th><th>Status</th><th></th></tr></thead><tbody id="wRows"></tbody></table></div>
+    <div class="admin-tabs">
+      <button class="btn on" data-p="Users">Users</button>
+      <button class="btn" data-p="Withdraw">Withdrawals</button>
+      <button class="btn" data-p="Payouts">Public Payouts</button>
+    </div>
 
- <h2>Users</h2>
- <input id="search" placeholder="Naam ya email se dhundo">
- <div class="card tw"><table class="tbl"><thead><tr><th>Naam</th><th>Email</th><th>Points</th><th>Code</th><th></th></tr></thead><tbody id="uRows"></tbody></table></div>
-</div></div>
+    <!-- USERS -->
+    <div id="panelUsers" class="on card">
+      <input class="search" id="userSearch" placeholder="Search by name or email...">
+      <div style="overflow-x:auto">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Points</th>
+              <th>Earned</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="userRows"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="userEmpty" hidden>No users found</div>
+    </div>
+
+    <!-- WITHDRAWALS -->
+    <div id="panelWithdraw" class="card">
+      <div class="tabs" id="wFilter" style="margin-bottom:12px">
+        <button class="btn on" data-f="">All</button>
+        <button class="btn" data-f="Pending">Pending</button>
+        <button class="btn" data-f="Paid">Paid</button>
+        <button class="btn" data-f="Rejected">Rejected</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>User</th>
+              <th>UPI</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="wRows"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="wEmpty" hidden>No withdrawal requests</div>
+    </div>
+
+    <!-- PUBLIC PAYOUTS (homepage list) -->
+    <div id="panelPayouts" class="card">
+      <p class="mut" style="margin-bottom:12px">These show on the homepage as recent payouts.</p>
+      <form id="payForm" style="display:grid;gap:10px;margin-bottom:16px">
+        <input name="name" placeholder="Name (e.g. Rahul S.)" required>
+        <input name="amount" type="number" min="1" placeholder="Amount (₹)" required>
+        <button class="btn y" type="submit">Add public payout</button>
+      </form>
+      <div id="payList"></div>
+    </div>
+  </div>
+</div>
 
 <script type="module">
 import { auth, db, SETTINGS as S } from "./firebase-config.js";
-import { esc, toast, fmtDate, toINR } from "./common.js";
-import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { doc, collection, onSnapshot, updateDoc, writeBatch, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  collection, doc, getDocs, onSnapshot, updateDoc, deleteDoc, setDoc,
+  query, orderBy, serverTimestamp, increment
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { esc, fmtDate, toast } from "./common.js";
+
 const $ = id => document.getElementById(id);
-let users = [], wds = [], started = false;
+let users = [], withdrawals = [], wFilter = "";
 
-onAuthStateChanged(auth, u => {
-  const ok = u && u.email === S.adminEmail;
-  $("gate").hidden = ok; $("panel").hidden = !ok; $("out").hidden = !u;
-  if (u && !ok) { toast("Yeh account admin nahi hai"); signOut(auth); }
-  if (ok && !started) { started = true; load(); }
+function showPanel(name) {
+  document.querySelectorAll(".admin-tabs .btn").forEach(b => b.classList.toggle("on", b.dataset.p === name));
+  ["Users","Withdraw","Payouts"].forEach(p => {
+    const el = $("panel" + p);
+    if (el) el.classList.toggle("on", p === name);
+  });
+}
+document.querySelector(".admin-tabs").onclick = e => {
+  const b = e.target.closest("button[data-p]");
+  if (b) showPanel(b.dataset.p);
+};
+
+onAuthStateChanged(auth, async u => {
+  if (!u) {
+    $("gate").innerHTML = 'Please <a href="login.html">login</a> first with admin account.';
+    return;
+  }
+  if (u.email !== S.adminEmail) {
+    $("gate").innerHTML = `Access denied. Logged in as <b>${esc(u.email)}</b>. Only admin can open this page.`;
+    return;
+  }
+  $("gate").hidden = true;
+  $("adminRoot").hidden = false;
+  startListeners();
 });
-$("form").onsubmit = async e => { e.preventDefault(); try { await signInWithEmailAndPassword(auth, e.target.email.value, e.target.password.value); } catch (x) { toast("Login fail"); } };
-$("out").onclick = () => signOut(auth).then(() => location.reload());
 
-function load() {
-  onSnapshot(collection(db, "users"), s => { users = s.docs.map(x => ({ id: x.id, ...x.data() })); $("nU").textContent = users.length; drawUsers(); });
-  onSnapshot(collection(db, "withdrawals"), s => { wds = s.docs.map(x => ({ id: x.id, ...x.data() })).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0)); drawW(); });
-}
-function drawUsers() {
-  const q = $("search").value.toLowerCase();
-  $("uRows").innerHTML = users.filter(u => (u.name + u.email).toLowerCase().includes(q)).map(u =>
-    `<tr><td>${esc(u.name)}</td><td>${esc(u.email)}</td><td>${u.points || 0} (₹${toINR(u.points || 0)})</td><td>${esc(u.refCode)}</td>
-    <td><button class="btn sm" data-a="pts" data-id="${u.id}">+ / − Points</button></td></tr>`).join("");
-}
-function drawW() {
-  $("nP").textContent = wds.filter(w => w.status === "Pending").length;
-  $("nPaid").textContent = "₹" + wds.filter(w => w.status === "Paid").reduce((a, w) => a + w.amount, 0);
-  $("wRows").innerHTML = wds.map(w => `<tr><td>${fmtDate(w.createdAt)}</td><td>${esc(w.name)}<br><small>${esc(w.email)}</small></td><td>${esc(w.upi)}</td><td>₹${esc(w.amount)}</td>
-    <td><span class="b ${esc(w.status)}">${esc(w.status)}</span></td>
-    <td>${w.status === "Pending" ? `<button class="btn sm" data-a="paid" data-id="${w.id}">Paid</button> <button class="btn alt sm" data-a="rej" data-id="${w.id}">Reject</button>` : ""}</td></tr>`).join("");
-}
-$("search").oninput = drawUsers;
+function startListeners() {
+  // Users
+  onSnapshot(collection(db, "users"), snap => {
+    users = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderUsers();
+    $("stUsers").textContent = users.length;
+    $("stPoints").textContent = users.reduce((s, u) => s + (u.points || 0), 0);
+  });
 
-document.addEventListener("click", async e => {
-  const { a, id } = e.target.dataset; if (!a) return;
+  // Withdrawals
+  onSnapshot(query(collection(db, "withdrawals"), orderBy("createdAt", "desc")), snap => {
+    withdrawals = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderWithdrawals();
+    $("stPending").textContent = withdrawals.filter(w => w.status === "Pending").length;
+    $("stPaid").textContent = withdrawals.filter(w => w.status === "Paid").length;
+  });
+
+  // Public payouts
+  onSnapshot(query(collection(db, "payouts"), orderBy("createdAt", "desc")), snap => {
+    $("payList").innerHTML = snap.empty
+      ? '<p class="mut">No public payouts yet</p>'
+      : snap.docs.map(d => {
+          const p = d.data();
+          return `<div class="rw" style="padding:10px 0;border-bottom:1px solid var(--line)">
+            <span>${esc(p.name)} — <b style="color:var(--y)">₹${esc(p.amount)}</b></span>
+            <button class="btn alt sm" data-delpay="${d.id}">Delete</button>
+          </div>`;
+        }).join("");
+  });
+}
+
+function renderUsers() {
+  const q = ($("userSearch").value || "").toLowerCase().trim();
+  const list = q
+    ? users.filter(u => (u.name || "").toLowerCase().includes(q) || (u.email || "").toLowerCase().includes(q))
+    : users;
+  $("userEmpty").hidden = list.length > 0;
+  $("userRows").innerHTML = list.map(u => `
+    <tr>
+      <td>${esc(u.name || "-")}</td>
+      <td style="font-size:.8rem">${esc(u.email || "-")}</td>
+      <td><b>${u.points || 0}</b></td>
+      <td>${u.earned || 0}</td>
+      <td class="actions">
+        <button class="btn alt sm" data-zero="${u.id}">Zero pts</button>
+        <button class="btn alt sm" data-add="${u.id}">+50 pts</button>
+        <button class="btn sm" style="background:var(--red);border-color:var(--red)" data-del="${u.id}">Delete</button>
+      </td>
+    </tr>
+  `).join("");
+}
+$("userSearch").oninput = renderUsers;
+
+$("userRows").onclick = async e => {
+  const zero = e.target.closest("[data-zero]");
+  const add = e.target.closest("[data-add]");
+  const del = e.target.closest("[data-del]");
   try {
-    if (a === "pts") {
-      const v = Number(prompt("Kitne points? (+ add karne ke liye, - cut karne ke liye)")); if (!v) return;
-      await updateDoc(doc(db, "users", id), { points: increment(v) }); toast("Wallet update ho gaya");
+    if (zero) {
+      if (!confirm("Set this user's points to 0?")) return;
+      await updateDoc(doc(db, "users", zero.dataset.zero), { points: 0 });
+      toast("Points set to 0");
     }
-    const w = wds.find(x => x.id === id);
-    if (a === "paid" && w && confirm("₹" + w.amount + " " + w.upi + " ko bhej diye? Paid mark karein?")) {
-      const b = writeBatch(db), name = (w.name || "User").slice(0, 2) + "***";
-      b.update(doc(db, "withdrawals", id), { status: "Paid", paidAt: serverTimestamp() });
-      b.set(doc(collection(db, "payouts")), { name, amount: w.amount, createdAt: serverTimestamp() });
-      b.set(doc(db, "stats", "global"), { totalPaid: increment(w.amount) }, { merge: true });
-      await b.commit(); toast("Paid mark ho gaya");
+    if (add) {
+      await updateDoc(doc(db, "users", add.dataset.add), { points: increment(50), earned: increment(50) });
+      toast("+50 points added");
     }
-    if (a === "rej" && w && confirm("Reject karke points wapas karein?")) {
-      const b = writeBatch(db);
-      b.update(doc(db, "withdrawals", id), { status: "Rejected" });
-      b.update(doc(db, "users", w.uid), { points: increment(w.points) });
-      await b.commit(); toast("Reject hua, points wapas");
+    if (del) {
+      if (!confirm("Delete this user document permanently?")) return;
+      await deleteDoc(doc(db, "users", del.dataset.del));
+      toast("User deleted");
     }
-  } catch (err) { toast("Error: " + err.code); }
-});
-</script></body></html>
+  } catch (err) {
+    toast("Error: " + (err.code || err.message));
+  }
+};
+
+function renderWithdrawals() {
+  const list = wFilter ? withdrawals.filter(w => w.status === wFilter) : withdrawals;
+  $("wEmpty").hidden = list.length > 0;
+  $("wRows").innerHTML = list.map(w => `
+    <tr>
+      <td>${fmtDate(w.createdAt)}</td>
+      <td>${esc(w.name)}<br><small style="color:var(--mut)">${esc(w.email)}</small></td>
+      <td style="font-size:.8rem">${esc(w.upi)}</td>
+      <td><b>₹${esc(w.amount)}</b></td>
+      <td><span class="b ${esc(w.status)}">${esc(w.status)}</span></td>
+      <td class="actions">
+        ${w.status === "Pending" ? `
+          <button class="btn sm" style="background:var(--ok);border-color:var(--ok);color:#00241a" data-paid="${w.id}">Mark Paid</button>
+          <button class="btn alt sm" data-rej="${w.id}">Reject</button>
+        ` : `<small class="mut">—</small>`}
+      </td>
+    </tr>
+  `).join("");
+}
+
+$("wFilter").onclick = e => {
+  const b = e.target.closest("button[data-f]");
+  if (!b) return;
+  wFilter = b.dataset.f;
+  document.querySelectorAll("#wFilter .btn").forEach(x => x.classList.toggle("on", x === b));
+  renderWithdrawals();
+};
+
+$("wRows").onclick = async e => {
+  const paid = e.target.closest("[data-paid]");
+  const rej = e.target.closest("[data-rej]");
+  try {
+    if (paid) {
+      const w = withdrawals.find(x => x.id === paid.dataset.paid);
+      if (!w) return;
+      if (!confirm(`Mark ₹${w.amount} as PAID for ${w.name}?\\nUPI: ${w.upi}`)) return;
+      await updateDoc(doc(db, "withdrawals", paid.dataset.paid), { status: "Paid" });
+      // Also add to public payouts feed
+      await setDoc(doc(collection(db, "payouts")), {
+        name: w.name,
+        amount: w.amount,
+        createdAt: serverTimestamp()
+      });
+      // Update global paid stats
+      await setDoc(doc(db, "stats", "global"), { totalPaid: increment(w.amount) }, { merge: true });
+      toast("Marked as Paid + added to public list");
+    }
+    if (rej) {
+      const w = withdrawals.find(x => x.id === rej.dataset.rej);
+      if (!w) return;
+      if (!confirm(`Reject and refund ${w.points} points to user?`)) return;
+      await updateDoc(doc(db, "withdrawals", rej.dataset.rej), { status: "Rejected" });
+      if (w.uid && w.points) {
+        await updateDoc(doc(db, "users", w.uid), { points: increment(w.points) });
+      }
+      toast("Rejected + points refunded");
+    }
+  } catch (err) {
+    toast("Error: " + (err.code || err.message));
+  }
+};
+
+$("payForm").onsubmit = async e => {
+  e.preventDefault();
+  const name = e.target.name.value.trim();
+  const amount = Number(e.target.amount.value);
+  if (!name || !amount) return;
+  try {
+    await setDoc(doc(collection(db, "payouts")), { name, amount, createdAt: serverTimestamp() });
+    e.target.reset();
+    toast("Public payout added");
+  } catch (err) {
+    toast("Error: " + (err.code || err.message));
+  }
+};
+
+$("payList").onclick = async e => {
+  const b = e.target.closest("[data-delpay]");
+  if (!b) return;
+  if (!confirm("Delete this public payout?")) return;
+  try {
+    await deleteDoc(doc(db, "payouts", b.dataset.delpay));
+    toast("Deleted");
+  } catch (err) {
+    toast("Error: " + (err.code || err.message));
+  }
+};
+</script>
+</body>
+</html>

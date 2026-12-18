@@ -45,11 +45,17 @@
 </div>
 <nav class="bnav"><a href="dashboard.html"><span class="mi">home</span><span data-i18n="nav_home">Home</span></a><a class="on" href="earn.html"><span class="mi">stars</span><span data-i18n="nav_earn">Earn</span></a><a href="withdraw.html"><span class="mi">account_balance_wallet</span><span data-i18n="nav_wallet">Wallet</span></a><a href="settings.html"><span class="mi">settings</span><span data-i18n="nav_settings">Settings</span></a></nav>
 
-<div id="adov" hidden><div class="ovbar"><span class="chip"><span class="mi">smart_display</span>Ad</span></div>
-<div class="ovbody">
-<!-- Monetag ka Banner/Native code yahan paste karo (div ke andar) -->
-<div id="ovSlot" style="width:100%;min-height:62vh;display:flex;align-items:center;justify-content:center"></div>
-<p class="mut" id="ovMsg"></p></div></div>
+<div id="adov" hidden>
+  <div class="ovbar">
+    <span class="chip"><span class="mi">smart_display</span> Full Screen Ad</span>
+    <span class="chip" id="ovTimer" style="display:none"></span>
+  </div>
+  <div class="ovbody">
+    <!-- Adsterra / OnClickA ad loads inside ovSlot -->
+    <div id="ovSlot"></div>
+    <p class="mut" id="ovMsg">Loading full screen ad...</p>
+  </div>
+</div>
 
 <script type="module">
 import { db, SETTINGS as S } from "./firebase-config.js";

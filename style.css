@@ -131,14 +131,15 @@ body.app .wrap{padding-bottom:96px;max-width:640px}
 .empty{text-align:center;padding:22px 8px}.empty .mi{font-size:38px;color:var(--mut)}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px}
 
-/* ad overlay with close button */
-#adov{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column}
+/* FULL SCREEN ad overlay */
+#adov{position:fixed;inset:0;z-index:40;background:#0b0718;display:flex;flex-direction:column}
 #adov[hidden]{display:none}
-.ovbar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
-.ovbar .chip{font-size:1rem}
+.ovbar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(0,0,0,.55);border-bottom:1px solid var(--line);flex:none}
+.ovbar .chip{font-size:.95rem}
 #ovX:disabled{opacity:.35;cursor:not-allowed}
-.ovbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center;overflow:auto}
-.ovbody .slot{width:100%;max-width:360px;min-height:250px}
+.ovbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;overflow:auto;min-height:0}
+#ovSlot{width:100%;max-width:100%;min-height:70vh;flex:1;display:flex;align-items:center;justify-content:center;background:#110c22;border-radius:16px;overflow:hidden}
+#ovMsg{margin-top:12px;color:var(--mut);font-size:.9rem}
 /* Avatar, settings, language */
 .av{width:40px;height:40px;border-radius:50%;flex:none;background:var(--p);color:#fff;font-weight:800;font-size:.95rem;display:flex;align-items:center;justify-content:center;overflow:hidden;border:2px solid var(--y);text-decoration:none}
 .av img{width:100%;height:100%;object-fit:cover;display:block}
