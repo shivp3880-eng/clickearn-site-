@@ -51,7 +51,7 @@
     <span class="chip" id="ovTimer" style="display:none"></span>
   </div>
   <div class="ovbody">
-    <!-- Adsterra Smartlink opens in a new tab; this overlay just counts the wait -->
+    <!-- Adsterra / OnClickA ad loads inside ovSlot -->
     <div id="ovSlot"></div>
     <p class="mut" id="ovMsg">Loading full screen ad...</p>
   </div>
@@ -95,12 +95,13 @@ function show(t) {
 $("tabs").onclick = e => { const t = e.target.closest("button")?.dataset.t; if (t) { show(t); history.replaceState(null, "", "#" + t); } };
 if (document.getElementById(location.hash.slice(1))?.classList.contains("pane")) show(location.hash.slice(1));
 
-// Ads: Adsterra Smartlink naye tab mein khulta hai; wapas aakar wait poora hone par points milte hain.
-// Banner ads sirf login.html + settings.html par hain. Social Bar is page ke neeche load hota hai.
-const AD_LINK = "https://araplhn.org/4/df8f68b891dcb917084b7e53fa75b811";
-const AD_WAIT = S.adSeconds || 15;
+// Ads: OnClickA ka ad overlay mein dikhta hai. Ad ke apne "Close ad" button se band karne par points milte hain.
+// Ads: OnClickA fullscreen. Banner ads are only on login.html + settings.html
+const AD_SRC = "https://js.onclckmn.com/static/onclicka.js";
+const AD_ID = "476012";
 const AD_COOLDOWN = 20;      // faster retry (was 45)
 const AD_DAILY = 80;         // more ads allowed per day
+const AD_MIN_VIEW = 4;       // slightly faster credit
 const SPIN_AD_EVERY = 2;     // show ad after every 2 spins
 let adBusy = false, adWatch, adMode = "reward";
 let pendingSpin = null;
@@ -109,8 +110,9 @@ const spinKey = () => "ce_spin_" + uid;
 const adState = () => { try { const s = JSON.parse(localStorage.getItem(adKey())); return s && s.d === today() ? s : { d: today(), n: 0, t: 0 }; } catch (e) { return { d: today(), n: 0, t: 0 }; } };
 const spinState = () => { try { const s = JSON.parse(localStorage.getItem(spinKey())); return s && s.d === today() ? s : { d: today(), n: 0 }; } catch (e) { return { d: today(), n: 0 }; } };
 const saveSpin = (n) => localStorage.setItem(spinKey(), JSON.stringify({ d: today(), n }));
+const adVisible = () => Array.from($("ovSlot").children).some(c => c.tagName !== "SCRIPT" && c.offsetHeight > 40);
 function closeOverlay(msg) {
-  clearInterval(adWatch); $("adov").hidden = true; $("ovSlot").innerHTML = ""; $("ovTimer").style.display = "none";
+  clearInterval(adWatch); $("adov").hidden = true; $("ovSlot").innerHTML = "";
   adBusy = false; $("adStart").disabled = false; $("spinBtn").disabled = false;
   if (msg) toast(msg);
 }
@@ -133,26 +135,26 @@ function openAd(mode) {
   if (s.n >= AD_DAILY) return toast(tx("e_adlimit") || "Daily ad limit reached");
   if (wait > 0) return toast(tx("e_adwait", { n: wait }) || ("Wait " + wait + "s"));
   adMode = mode || "reward";
-  // Smartlink seedha tap se khulna chahiye, warna browser popup block kar deta hai
-  const w = window.open(AD_LINK, "_blank");
-  if (!w) return toast(tx("e_adnone") || "Popup block hai. Popups allow karke dobara try karo");
   adBusy = true; $("adStart").disabled = true; $("spinBtn").disabled = true;
   $("ovSlot").innerHTML = ""; $("adov").hidden = false;
-  $("ovMsg").textContent = "Ad khul gaya. " + AD_WAIT + " sec ad dekho, phir wapas aao";
-  $("ovTimer").style.display = "";
-  const t0 = Date.now(); let wasHidden = false;
+  $("ovMsg").textContent = "Loading ad...";
+  const t0 = Date.now(); let shownAt = 0;
   clearInterval(adWatch);
+  // Preload script immediately
+  const sc = document.createElement("script"); sc.async = true; sc.src = AD_SRC; sc.dataset.admpid = AD_ID;
+  $("ovSlot").appendChild(sc);
   adWatch = setInterval(() => {
-    if (document.hidden) wasHidden = true;
-    const left = Math.max(0, AD_WAIT - Math.floor((Date.now() - t0) / 1000));
-    $("ovTimer").textContent = left + "s";
-    if (Date.now() - t0 >= AD_WAIT * 1000 && !document.hidden) {
+    const vis = adVisible();
+    if (vis && !shownAt) { shownAt = Date.now(); $("ovMsg").textContent = "Watch the ad..."; }
+    else if (!vis && shownAt) {
       clearInterval(adWatch);
-      if (!wasHidden) return closeOverlay(tx("e_adnone") || "Ad nahi khula, dobara try karo");
-      if (adMode === "spin") finishAdSpin();
-      else finishAdReward();
+      if (Date.now() - shownAt >= AD_MIN_VIEW * 1000) {
+        if (adMode === "spin") finishAdSpin();
+        else finishAdReward();
+      } else closeOverlay(tx("e_adearly") || "Watch a bit longer");
     }
-    else if (Date.now() - t0 > 120000) closeOverlay(tx("e_adclosed") || "Ad closed");
+    else if (!vis && !shownAt && Date.now() - t0 > 8000) closeOverlay(tx("e_adnone") || "No ad available, try again");
+    else if (vis && Date.now() - shownAt > 90000) closeOverlay(tx("e_adclosed") || "Ad closed");
   }, 400);
 }
 $("adStart").onclick = () => openAd("reward");
