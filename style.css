@@ -131,15 +131,27 @@ body.app .wrap{padding-bottom:96px;max-width:640px}
 .empty{text-align:center;padding:22px 8px}.empty .mi{font-size:38px;color:var(--mut)}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px}
 
-/* FULL SCREEN ad overlay */
-#adov{position:fixed;inset:0;z-index:40;background:#0b0718;display:flex;flex-direction:column}
-#adov[hidden]{display:none}
-.ovbar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgba(0,0,0,.55);border-bottom:1px solid var(--line);flex:none}
-.ovbar .chip{font-size:.95rem}
-#ovX:disabled{opacity:.35;cursor:not-allowed}
-.ovbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;overflow:auto;min-height:0}
-#ovSlot{width:100%;max-width:100%;min-height:70vh;flex:1;display:flex;align-items:center;justify-content:center;background:#110c22;border-radius:16px;overflow:hidden}
-#ovMsg{margin-top:12px;color:var(--mut);font-size:.9rem}
+/* FULL SCREEN ad overlay — nearly entire viewport */
+#adov{position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column}
+#adov[hidden]{display:none!important}
+.ovbar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(0,0,0,.85);border-bottom:1px solid rgba(255,255,255,.12);flex:none;z-index:2}
+.ovbar .chip{font-size:.9rem}
+.ovbody{flex:1;display:flex;flex-direction:column;padding:0;margin:0;min-height:0;overflow:hidden;position:relative}
+#ovSlot{
+  position:absolute;inset:0;width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  background:#000;overflow:hidden;border-radius:0;min-height:100%;
+}
+#ovSlot>*{max-width:100%!important;max-height:100%!important}
+#ovSlot iframe,#ovSlot video,#ovSlot img,#ovSlot div{
+  width:100%!important;max-width:100vw!important;
+  min-height:60vh!important;height:auto!important;
+}
+#ovMsg{
+  position:absolute;left:0;right:0;bottom:12px;z-index:3;
+  margin:0;padding:8px;color:#ccc;font-size:.9rem;text-align:center;
+  pointer-events:none;text-shadow:0 1px 4px #000;
+}
 /* Avatar, settings, language */
 .av{width:40px;height:40px;border-radius:50%;flex:none;background:var(--p);color:#fff;font-weight:800;font-size:.95rem;display:flex;align-items:center;justify-content:center;overflow:hidden;border:2px solid var(--y);text-decoration:none}
 .av img{width:100%;height:100%;object-fit:cover;display:block}
