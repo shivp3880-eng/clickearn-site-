@@ -22,7 +22,7 @@ export const SETTINGS = {
   adReward: 8,           // ~₹0.08 per ad (safe for low CPM)
   adSeconds: 15,
   dailyBonus: 40,        // daily check-in ~₹0.40
-  spinsPerDay: 5,        // more spins, but each needs an ad
+  spinsPerDay: 9999,  // unlimited (ad every 2 spins in earn.html)        // more spins, but each needs an ad
   quizPerCorrect: 6,     // 5 questions ≈ ₹0.30 if all correct
   minWithdraw: 150,
   adminEmail: "dookai79@gmail.com"
