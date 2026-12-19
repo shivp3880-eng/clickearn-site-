@@ -3,6 +3,7 @@
 <link rel="preconnect" href="https://bauval.org" crossorigin>
 <link rel="dns-prefetch" href="https://bauval.org">
 <link rel="dns-prefetch" href="https://araplhn.org">
+<style>iframe:not([data-src]){background:transparent!important;border-radius:0!important;box-shadow:none!important}</style>
 <link rel="preconnect" href="https://js.onclckmn.com" crossorigin>
 <link rel="preload" href="https://js.onclckmn.com/static/onclicka.js" as="script">
 <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
@@ -84,10 +85,22 @@ import { tx, applyLang } from "./i18n.js";
 import { doc, onSnapshot, updateDoc, setDoc, increment, arrayUnion } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const $ = id => document.getElementById(id);
 applyLang();
- $("adRw").textContent = "+" + S.adReward + " pts";
+const RATE = { adReward: S.adReward, spinScale: 1, quizPerCorrect: S.quizPerCorrect };
+const clampN = (v, a, b, f) => { v = Number(v); return isFinite(v) ? Math.min(b, Math.max(a, v)) : f; };
+$("adRw").textContent = "+" + RATE.adReward + " pts";
+// Admin panel se set kiye gaye live rates (CPM ke hisaab se). Doc na ho to config ki default values chalti hain.
+function startRates() { onSnapshot(doc(db, "config", "rates"), s => {
+  const r = s.data(); if (!r) return;
+  RATE.adReward = Math.round(clampN(r.adReward, 1, 30, S.adReward));
+  RATE.spinScale = clampN(r.spinScale, 0.25, 2.5, 1);
+  RATE.quizPerCorrect = Math.round(clampN(r.quizPerCorrect, 1, 6, S.quizPerCorrect));
+  $("adRw").textContent = "+" + RATE.adReward + " pts";
+  try { setWheel(); } catch (e) {}
+  try { render(); } catch (e) {}
+}, () => {}); }
 let uid, d = {}, busy = false, quizRunning = false;
 requireUser(u => {
-  uid = u.uid; paintAvatar($("av"), u);
+  uid = u.uid; paintAvatar($("av"), u); startRates();
   document.querySelectorAll("iframe[data-src]").forEach(f => {
     if (f.dataset.src) { f.src = f.dataset.src.replace("{uid}", uid); f.hidden = false; f.nextElementSibling?.remove(); }
   });
@@ -99,7 +112,7 @@ function render() {
   $("spinInfo").textContent = "Unlimited spins · Today: " + todaySpins;
   $("spinBtn").disabled = busy; if (typeof updateSpinHint === "function") updateSpinHint();
   if (d.quizDate === today()) { $("quizInfo").textContent = tx("e_qdone"); $("quizBox").innerHTML = ""; }
-  else if (!quizRunning) { $("quizInfo").textContent = tx("e_qinfo", { n: S.quizPerCorrect }); $("quizBox").innerHTML = '<button class="btn" id="qStart" style="width:100%">' + tx("e_qstart") + '</button>'; $("qStart").onclick = startQuiz; }
+  else if (!quizRunning) { $("quizInfo").textContent = tx("e_qinfo", { n: RATE.quizPerCorrect }); $("quizBox").innerHTML = '<button class="btn" id="qStart" style="width:100%">' + tx("e_qstart") + '</button>'; $("qStart").onclick = startQuiz; }
 }
 async function credit(pts, extra = {}) {
   const t = today(), tp = (d.todayDate === t ? d.todayPoints : 0) + pts, earned = (d.earned || 0) + pts;
@@ -129,7 +142,8 @@ const adKey = () => "ce_ad_" + uid;
 const spinKey = () => "ce_spin_" + uid;
 const adState = () => { try { const s = JSON.parse(localStorage.getItem(adKey())); return s && s.d === today() ? s : { d: today(), n: 0, t: 0 }; } catch (e) { return { d: today(), n: 0, t: 0 }; } };
 const spinState = () => { try { const s = JSON.parse(localStorage.getItem(spinKey())); return s && s.d === today() ? s : { d: today(), n: 0 }; } catch (e) { return { d: today(), n: 0 }; } };
-const saveSpin = (n) => localStorage.setItem(spinKey(), JSON.stringify({ d: today(), n }));
+const saveSpin = (n, need) => localStorage.setItem(spinKey(), JSON.stringify({ d: today(), n, need: !!need }));
+const spinNeedsAd = st => (st.need !== undefined ? st.need : (st.n > 0 && st.n % SPIN_AD_EVERY === 0));
 const adVisible = () => Array.from($("ovSlot").children).some(c => c.tagName !== "SCRIPT" && c.offsetHeight > 40);
 function closeOverlay(msg) {
   clearInterval(adWatch); $("adov").hidden = true; $("ovSlot").innerHTML = "";
@@ -138,13 +152,14 @@ function closeOverlay(msg) {
 }
 async function finishAdReward() {
   try {
-    await credit(S.adReward, { tasks: increment(1) });
+    await credit(RATE.adReward, { tasks: increment(1) });
     setDoc(doc(db, "stats", "global"), { totalTasks: increment(1) }, { merge: true }).catch(() => {});
     const s = adState(); localStorage.setItem(adKey(), JSON.stringify({ d: today(), n: s.n + 1, t: Date.now() }));
-    closeOverlay(tx("e_adgot", { n: S.adReward }) || ("+" + S.adReward + " pts"));
+    closeOverlay(tx("e_adgot", { n: RATE.adReward }) || ("+" + RATE.adReward + " pts"));
   } catch (e) { closeOverlay("Error: " + e.code); }
 }
 function finishAdSpin() {
+  { const sp = spinState(); saveSpin(sp.n, false); }
   const s = adState(); localStorage.setItem(adKey(), JSON.stringify({ d: today(), n: s.n + 1, t: Date.now() }));
   closeOverlay();
   if (typeof pendingSpin === "function") { const fn = pendingSpin; pendingSpin = null; fn(); }
@@ -153,7 +168,7 @@ function openAd(mode) {
   if (adBusy) return;
   const s = adState(), wait = Math.ceil((s.t + AD_COOLDOWN * 1000 - Date.now()) / 1000);
   if (s.n >= AD_DAILY) return toast(tx("e_adlimit") || "Daily ad limit reached");
-  if (wait > 0) return toast(tx("e_adwait", { n: wait }) || ("Wait " + wait + "s"));
+  if (wait > 0 && mode !== "spin") return toast(tx("e_adwait", { n: wait }) || ("Wait " + wait + "s"));
   adMode = mode || "reward";
   adBusy = true; $("adStart").disabled = true; $("spinBtn").disabled = true;
   $("ovSlot").innerHTML = ""; $("adov").hidden = false;
@@ -180,20 +195,26 @@ function openAd(mode) {
 $("adStart").onclick = () => openAd("reward");
 
 // Spin — UNLIMITED, ad every 2 spins
-const SEG = [2, 3, 5, 8, 2, 3, 12, 5], N = SEG.length, A = 360 / N, cv = $("wheel"), cx = cv.getContext("2d");
-SEG.forEach((v, i) => {
-  const a0 = (i * A - 90) * Math.PI / 180, a1 = ((i + 1) * A - 90) * Math.PI / 180;
-  cx.beginPath(); cx.moveTo(150, 150); cx.arc(150, 150, 150, a0, a1); cx.fillStyle = i % 2 ? "#FFB300" : "#7C3AED"; cx.fill();
-  cx.save(); cx.translate(150, 150); cx.rotate((a0 + a1) / 2); cx.fillStyle = i % 2 ? "#1a1200" : "#fff";
-  cx.font = "700 20px Plus Jakarta Sans,sans-serif"; cx.textAlign = "right"; cx.fillText(v, 135, 7); cx.restore();
-});
+const BASE = [2, 3, 5, 8, 2, 3, 12, 5], N = BASE.length, A = 360 / N, cv = $("wheel"), cx = cv.getContext("2d");
+let SEG = BASE.slice();
+function setWheel() {
+  SEG = BASE.map(v => Math.max(1, Math.round(v * RATE.spinScale)));
+  cx.clearRect(0, 0, 300, 300);
+  SEG.forEach((v, i) => {
+    const a0 = (i * A - 90) * Math.PI / 180, a1 = ((i + 1) * A - 90) * Math.PI / 180;
+    cx.beginPath(); cx.moveTo(150, 150); cx.arc(150, 150, 150, a0, a1); cx.fillStyle = i % 2 ? "#FFB300" : "#7C3AED"; cx.fill();
+    cx.save(); cx.translate(150, 150); cx.rotate((a0 + a1) / 2); cx.fillStyle = i % 2 ? "#1a1200" : "#fff";
+    cx.font = "700 20px Plus Jakarta Sans,sans-serif"; cx.textAlign = "right"; cx.fillText(v, 135, 7); cx.restore();
+  });
+}
+setWheel();
 let rot = 0;
 function updateSpinHint() {
   const st = spinState();
   const next = SPIN_AD_EVERY - (st.n % SPIN_AD_EVERY);
   const el = $("spinAdHint");
   if (!el) return;
-  if (st.n > 0 && st.n % SPIN_AD_EVERY === 0) el.textContent = "Ad required for next spin";
+  if (spinNeedsAd(st)) el.textContent = "Ad required for next spin";
   else el.textContent = next === SPIN_AD_EVERY ? "Spin free — ad after every 2 spins" : (next + " free spin(s) left before next ad");
 }
 function doSpin() {
@@ -202,14 +223,16 @@ function doSpin() {
   rot = rot - (rot % 360) + 360 * 5 + ((360 - (i * A + A / 2)) % 360);
   cv.style.transform = `rotate(${rot}deg)`;
   setTimeout(async () => {
+    let needAd = false;
     try {
       const used = d.spinDate === today() ? (d.spinCount || 0) : 0;
       await credit(SEG[i], { spinDate: today(), spinCount: used + 1, tasks: increment(1) });
       setDoc(doc(db, "stats", "global"), { totalTasks: increment(1) }, { merge: true }).catch(() => {});
-      const st = spinState(); saveSpin(st.n + 1);
+      const st = spinState(), nn = st.n + 1; needAd = nn % SPIN_AD_EVERY === 0; saveSpin(nn, needAd);
       toast(tx("e_spinwin", { n: SEG[i] }) || ("You won " + SEG[i] + " pts"));
     } catch (e) { toast("Error: " + e.code); }
     busy = false; render(); updateSpinHint();
+    if (needAd) setTimeout(() => openAd("spin"), 1200); // 2 spin poore hote hi ad apne aap chalu
   }, 4200);
 }
 $("spinBtn").onclick = () => {
@@ -218,7 +241,7 @@ $("spinBtn").onclick = () => {
   // After every 2 completed spins, next spin needs an ad first
   // n=0,1 free; before 3rd (n=2) need ad; n=2,3 free after ad cycle...
   // Logic: if n > 0 && n % 2 === 0 → need ad before this spin
-  if (st.n > 0 && st.n % SPIN_AD_EVERY === 0) {
+  if (spinNeedsAd(st)) {
     pendingSpin = doSpin;
     openAd("spin");
     return;
@@ -263,7 +286,7 @@ async function answer(k) {
   await new Promise(r => setTimeout(r, 900));
   if (++qi < QS.length) return showQ();
   quizRunning = false;
-  const pts = score * S.quizPerCorrect;
+  const pts = score * RATE.quizPerCorrect;
   try {
     try { await credit(pts, { quizDate: today(), quizSeen: arrayUnion(...seenNow) }); }
     catch (e) { if (e.code !== "permission-denied") throw e; await credit(pts, { quizDate: today() }); }

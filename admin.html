@@ -21,8 +21,9 @@
     .warn{background:rgba(255,107,107,.12);border:1px solid var(--red);border-radius:12px;padding:12px 14px;font-size:.88rem;color:var(--mut);margin-bottom:14px}
     .search{width:100%;margin:0 0 12px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
     .empty{text-align:center;padding:30px;color:var(--mut)}
-    #panelUsers,#panelWithdraw,#panelPayouts{display:none}
-    #panelUsers.on,#panelWithdraw.on,#panelPayouts.on{display:block}
+    #panelUsers,#panelWithdraw,#panelPayouts,#panelEarnings,#panelRates{display:none}
+    #panelUsers.on,#panelWithdraw.on,#panelPayouts.on,#panelEarnings.on,#panelRates.on{display:block}
+    .fld{display:block;font-size:.8rem;color:var(--mut);margin-bottom:2px}
   </style>
 </head>
 <body class="app">
@@ -49,6 +50,8 @@
       <button class="btn on" data-p="Users">Users</button>
       <button class="btn" data-p="Withdraw">Withdrawals</button>
       <button class="btn" data-p="Payouts">Public Payouts</button>
+      <button class="btn" data-p="Earnings">Earnings</button>
+      <button class="btn" data-p="Rates">Auto Rate</button>
     </div>
 
     <!-- USERS -->
@@ -107,6 +110,38 @@
       </form>
       <div id="payList"></div>
     </div>
+
+    <!-- EARNINGS (sirf admin dekh sakta hai) -->
+    <div id="panelEarnings" class="card">
+      <div class="stat-grid">
+        <div class="card"><div class="big" id="eToday" style="font-size:1.1rem">-</div><small>Aaj diye gaye points</small></div>
+        <div class="card"><div class="big" id="eTotal" style="font-size:1.1rem">-</div><small>Total kamaye (sab users)</small></div>
+        <div class="card"><div class="big" id="eLiab" style="font-size:1.1rem">-</div><small>Users ke paas balance</small></div>
+      </div>
+      <input class="search" id="eSearch" placeholder="Name ya email se dhoondho...">
+      <div style="overflow-x:auto">
+        <table class="tbl">
+          <thead><tr><th>User</th><th>Aaj</th><th>Total earned</th><th>Balance</th><th>Tasks</th><th>Action</th></tr></thead>
+          <tbody id="eRows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- AUTO RATE (CPM ke hisaab se reward) -->
+    <div id="panelRates" class="card">
+      <p class="mut" style="margin-bottom:12px">Ad network (Adsterra / OnClickA) dashboard se apna eCPM dekho aur yahan daalo. Ad reward, spin aur quiz ke points apne aap nikal kar sab users par turant lag jaate hain.</p>
+      <div style="display:grid;gap:10px;margin-bottom:12px">
+        <div><span class="fld">eCPM (USD, har 1000 ad par kamayi)</span><input id="rEcpm" type="number" step="0.01" min="0" value="1.50" style="width:100%"></div>
+        <div><span class="fld">1 USD = kitne rupaye</span><input id="rInr" type="number" step="0.1" min="1" value="85" style="width:100%"></div>
+        <div><span class="fld">Users ko kitna hissa dena hai (%)</span><input id="rShare" type="number" step="1" min="1" max="90" value="50" style="width:100%"></div>
+      </div>
+      <div class="warn" id="rPrev" style="color:var(--ink)">-</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn y" id="rApply">Apply rates</button>
+        <button class="btn alt" id="rReset">Default par wapas</button>
+      </div>
+      <p class="mut" id="rLive" style="margin-top:12px;font-size:.85rem"></p>
+    </div>
   </div>
 </div>
 
@@ -117,14 +152,14 @@ import {
   collection, doc, getDocs, onSnapshot, updateDoc, deleteDoc, setDoc,
   query, orderBy, serverTimestamp, increment
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { esc, fmtDate, toast } from "./common.js";
+import { esc, fmtDate, toast, today } from "./common.js";
 
 const $ = id => document.getElementById(id);
 let users = [], withdrawals = [], wFilter = "";
 
 function showPanel(name) {
   document.querySelectorAll(".admin-tabs .btn").forEach(b => b.classList.toggle("on", b.dataset.p === name));
-  ["Users","Withdraw","Payouts"].forEach(p => {
+  ["Users","Withdraw","Payouts","Earnings","Rates"].forEach(p => {
     const el = $("panel" + p);
     if (el) el.classList.toggle("on", p === name);
   });
@@ -149,10 +184,11 @@ onAuthStateChanged(auth, async u => {
 });
 
 function startListeners() {
+  startRatesListener();
   // Users
   onSnapshot(collection(db, "users"), snap => {
     users = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    renderUsers();
+    renderUsers(); renderEarnings();
     $("stUsers").textContent = users.length;
     $("stPoints").textContent = users.reduce((s, u) => s + (u.points || 0), 0);
   });
@@ -312,6 +348,80 @@ $("payList").onclick = async e => {
     toast("Error: " + (err.code || err.message));
   }
 };
+
+// ---------- EARNINGS ----------
+const money = p => "₹" + ((p || 0) / S.pointsPerRupee).toFixed(2);
+function renderEarnings() {
+  const q = ($("eSearch").value || "").toLowerCase().trim(), t = today();
+  const todayTotal = users.reduce((s, u) => s + (u.todayDate === t ? (u.todayPoints || 0) : 0), 0);
+  $("eToday").textContent = todayTotal + " pts (" + money(todayTotal) + ")";
+  $("eTotal").textContent = users.reduce((s, u) => s + (u.earned || 0), 0) + " pts";
+  $("eLiab").textContent = money(users.reduce((s, u) => s + (u.points || 0), 0));
+  let list = users.slice().sort((a, b) => (b.earned || 0) - (a.earned || 0));
+  if (q) list = list.filter(u => (u.name || "").toLowerCase().includes(q) || (u.email || "").toLowerCase().includes(q));
+  $("eRows").innerHTML = list.map(u => `
+    <tr>
+      <td>${esc(u.name || "-")}<br><small style="color:var(--mut)">${esc(u.email || "-")}</small></td>
+      <td>${u.todayDate === t ? (u.todayPoints || 0) : 0}</td>
+      <td>${u.earned || 0}<br><small style="color:var(--mut)">${money(u.earned)}</small></td>
+      <td><b>${u.points || 0}</b><br><small style="color:var(--mut)">${money(u.points)}</small></td>
+      <td>${u.tasks || 0}</td>
+      <td class="actions"><button class="btn alt sm" data-adj="${u.id}">Adjust</button></td>
+    </tr>`).join("");
+}
+$("eSearch").oninput = renderEarnings;
+$("eRows").onclick = async e => {
+  const b = e.target.closest("[data-adj]"); if (!b) return;
+  const u = users.find(x => x.id === b.dataset.adj); if (!u) return;
+  const v = prompt((u.name || u.email) + "\nPoints badhane ke liye number likho (jaise 50), kam karne ke liye minus lagao (jaise -50):", "");
+  if (v === null) return;
+  const n = Math.trunc(Number(v));
+  if (!isFinite(n) || n === 0) return toast("Sahi number daalo");
+  if (n < 0 && (u.points || 0) + n < 0) return toast("User ke paas itne points nahi hain");
+  if (!confirm((u.name || u.email) + ": " + (n > 0 ? "+" : "") + n + " points?")) return;
+  try {
+    await updateDoc(doc(db, "users", u.id), n > 0 ? { points: increment(n), earned: increment(n) } : { points: increment(n) });
+    toast("Ho gaya: " + (n > 0 ? "+" : "") + n + " points");
+  } catch (err) { toast("Error: " + (err.code || err.message)); }
+};
+
+// ---------- AUTO RATE ----------
+const clampN = (v, a, b) => Math.min(b, Math.max(a, v));
+function calcRates() {
+  const ecpm = Number($("rEcpm").value) || 0, inr = Number($("rInr").value) || 85, share = Number($("rShare").value) || 50;
+  const perAd = ecpm * inr / 1000 * (share / 100) * S.pointsPerRupee;   // ek ad ke points
+  const adReward = Math.round(clampN(perAd, 1, 30));
+  const spinScale = Math.round(clampN(perAd / S.adReward, 0.25, 2.5) * 100) / 100;
+  const quizPerCorrect = Math.round(clampN(S.quizPerCorrect * perAd / S.adReward, 1, 6));
+  return { perAd, adReward, spinScale, quizPerCorrect, ecpm, inr, share };
+}
+function previewRates() {
+  const r = calcRates(), rs = (p) => "₹" + (p / S.pointsPerRupee).toFixed(3);
+  $("rPrev").innerHTML = `Ad dekhne par: <b>${r.adReward} pts</b> (${rs(r.adReward)})<br>` +
+    `Spin wheel: <b>${Math.max(1, Math.round(2 * r.spinScale))} se ${Math.max(1, Math.round(12 * r.spinScale))} pts</b><br>` +
+    `Quiz: <b>${r.quizPerCorrect} pts</b> har sahi jawab par` +
+    (r.perAd > 30 ? "<br><small>Safety limit: ek kaam ke 30 pts se zyada nahi diye jaate.</small>" : r.perAd < 1 ? "<br><small>Bahut kam eCPM: minimum 1 pt diya jayega.</small>" : "");
+}
+["rEcpm", "rInr", "rShare"].forEach(id => $(id).oninput = previewRates);
+previewRates();
+$("rApply").onclick = async () => {
+  const r = calcRates();
+  try {
+    await setDoc(doc(db, "config", "rates"), { adReward: r.adReward, spinScale: r.spinScale, quizPerCorrect: r.quizPerCorrect, ecpm: r.ecpm, inr: r.inr, share: r.share, updatedAt: serverTimestamp() });
+    toast("Rates lag gaye");
+  } catch (err) { toast("Error: " + (err.code || err.message)); }
+};
+$("rReset").onclick = async () => {
+  if (!confirm("Default rates par wapas jaana hai?")) return;
+  try {
+    await setDoc(doc(db, "config", "rates"), { adReward: S.adReward, spinScale: 1, quizPerCorrect: S.quizPerCorrect, updatedAt: serverTimestamp() });
+    toast("Default rates lag gaye");
+  } catch (err) { toast("Error: " + (err.code || err.message)); }
+};
+function startRatesListener() { onSnapshot(doc(db, "config", "rates"), s => {
+  const r = s.data();
+  $("rLive").textContent = r ? ("Abhi live: ad " + r.adReward + " pts, spin x" + r.spinScale + ", quiz " + r.quizPerCorrect + " pts/sahi jawab") : "Abhi default rates chal rahe hain.";
+}, () => { $("rLive").textContent = "Rates padh nahi paaye (Firestore rules update karo)."; }); }
 </script>
 </body>
 </html>
