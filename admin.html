@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
   <title>Admin - ClickEarnIndia</title>
   <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
@@ -21,6 +22,7 @@
     .warn{background:rgba(255,107,107,.12);border:1px solid var(--red);border-radius:12px;padding:12px 14px;font-size:.88rem;color:var(--mut);margin-bottom:14px}
     .search{width:100%;margin:0 0 12px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
     .empty{text-align:center;padding:30px;color:var(--mut)}
+    #loginBox[hidden],#adminRoot[hidden]{display:none!important}
     #panelUsers,#panelWithdraw,#panelPayouts,#panelEarnings,#panelRates{display:none}
     #panelUsers.on,#panelWithdraw.on,#panelPayouts.on,#panelEarnings.on,#panelRates.on{display:block}
     .fld{display:block;font-size:.8rem;color:var(--mut);margin-bottom:2px}
@@ -38,7 +40,19 @@
     Checking admin access...
   </div>
 
+  <div id="loginBox" class="card" hidden style="margin-top:14px">
+    <h3 style="margin:0 0 6px">Admin Login</h3>
+    <p class="mut" style="margin:0 0 12px;font-size:.85rem">Sirf admin ID aur password se. App wala login yahan kaam nahi karta.</p>
+    <form id="adminForm" autocomplete="on" style="display:grid;gap:10px">
+      <input id="aId" type="email" name="username" autocomplete="username" placeholder="Admin ID" required autocapitalize="none" spellcheck="false">
+      <input id="aPw" type="password" name="password" autocomplete="current-password" placeholder="Password" required>
+      <button class="btn y" id="aBtn" type="submit">Login</button>
+      <small id="aErr" style="color:var(--red)"></small>
+    </form>
+  </div>
+
   <div id="adminRoot" hidden>
+    <div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button class="btn alt sm" id="aOut">Logout</button></div>
     <div class="stat-grid">
       <div class="card"><div class="big" id="stUsers">-</div><small>Users</small></div>
       <div class="card"><div class="big" id="stPending">-</div><small>Pending withdrawals</small></div>
@@ -147,7 +161,7 @@
 
 <script type="module">
 import { auth, db, SETTINGS as S } from "./firebase-config.js";
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
   collection, doc, getDocs, onSnapshot, updateDoc, deleteDoc, setDoc,
   query, orderBy, serverTimestamp, increment
@@ -169,18 +183,43 @@ document.querySelector(".admin-tabs").onclick = e => {
   if (b) showPanel(b.dataset.p);
 };
 
-onAuthStateChanged(auth, async u => {
-  if (!u) {
-    $("gate").innerHTML = 'Please <a href="login.html">login</a> first with admin account.';
-    return;
+// ---------- ADMIN LOGIN (alag ID + password) ----------
+const ADMIN_ID = "ce-gb3xyr8ebn@admin.invalid";
+const LK = "ce_adm_lock", IDLE_MS = 15 * 60 * 1000;
+let started = false, idleT;
+function showLogin(msg) {
+  $("gate").hidden = true; $("adminRoot").hidden = true; $("loginBox").hidden = false;
+  $("aErr").textContent = msg || "";
+}
+function resetIdle() { clearTimeout(idleT); idleT = setTimeout(doLogout, IDLE_MS); }
+function doLogout() { signOut(auth).finally(() => location.reload()); }
+["click", "keydown", "touchstart", "scroll"].forEach(ev =>
+  document.addEventListener(ev, () => { if (started) resetIdle(); }, { passive: true }));
+$("aOut").onclick = doLogout;
+const lockLeft = () => { try { return Math.max(0, (JSON.parse(localStorage.getItem(LK) || "{}").until || 0) - Date.now()); } catch (e) { return 0; } };
+$("adminForm").onsubmit = async e => {
+  e.preventDefault();
+  const left = lockLeft();
+  if (left > 0) return ($("aErr").textContent = "Bahut galat try. " + Math.ceil(left / 60000) + " min baad try karo.");
+  $("aBtn").disabled = true; $("aErr").textContent = "";
+  try {
+    await signInWithEmailAndPassword(auth, $("aId").value.trim(), $("aPw").value);
+    localStorage.removeItem(LK); $("aPw").value = "";
+  } catch (err) {
+    let s = {}; try { s = JSON.parse(localStorage.getItem(LK) || "{}"); } catch (x) {}
+    s.n = (s.n || 0) + 1;
+    if (s.n >= 5) { s.until = Date.now() + 15 * 60000; s.n = 0; }
+    localStorage.setItem(LK, JSON.stringify(s));
+    $("aErr").textContent = "ID ya password galat hai.";
   }
-  if (u.email !== S.adminEmail) {
-    $("gate").innerHTML = `Access denied. Logged in as <b>${esc(u.email)}</b>. Only admin can open this page.`;
-    return;
-  }
-  $("gate").hidden = true;
-  $("adminRoot").hidden = false;
-  startListeners();
+  $("aBtn").disabled = false;
+};
+onAuthStateChanged(auth, u => {
+  if (!u) return showLogin();
+  if (u.email !== ADMIN_ID) return showLogin("Ye ID admin ki nahi hai.");
+  $("loginBox").hidden = true; $("gate").hidden = true; $("adminRoot").hidden = false;
+  if (!started) { started = true; startListeners(); }
+  resetIdle();
 });
 
 function startListeners() {
