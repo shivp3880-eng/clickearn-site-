@@ -18,27 +18,30 @@
   <link rel="stylesheet" href="style.css">
   <style>
     html{scroll-behavior:smooth}
-    .js .fade{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+    .js .fade{opacity:.25;transform:translateY(14px);transition:opacity .45s ease,transform .45s cubic-bezier(.22,.8,.32,1)}
     .js .fade.in{opacity:1;transform:none}
     @media(prefers-reduced-motion:reduce){.js .fade{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-    section.s{margin-top:52px}
-    section.s>h2{margin:0 0 16px;font-size:1.45rem}
-    .ic{width:48px;height:48px;border-radius:14px;background:var(--card2);display:flex;align-items:center;justify-content:center;color:var(--y);margin-bottom:14px}
+    section.s{margin-top:60px}
+    section.s>h2{margin:0 0 18px;font-size:clamp(1.4rem,3.4vw,1.8rem);font-weight:800}
+    .ic{width:52px;height:52px;border-radius:16px;background:linear-gradient(150deg,rgba(255,211,77,.34),rgba(255,180,0,.12));border:1px solid rgba(255,211,77,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 12px 26px rgba(255,180,0,.16);display:flex;align-items:center;justify-content:center;color:var(--y2);margin-bottom:15px}
     .ic .mi{font-size:26px}
     .card p{margin-top:6px;line-height:1.55}
     .est{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
     .est .big{color:var(--y);font-size:1.7rem}
-    .proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:16px}
-    .proof .card{text-align:center;padding:18px 12px}
+    .proof{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+    @media(max-width:760px){.proof{grid-template-columns:1fr 1fr}}
+    .proof .card{text-align:center;padding:22px 12px;margin-top:0}
     .proof .big{font-size:1.55rem;color:var(--y)}
     .proof small{display:block;margin-top:4px;color:var(--mut);font-size:.8rem}
     .logos{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
-    .logo-pill{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.82rem;font-weight:600;color:var(--mut)}
-    .terms ul{margin:10px 0 0 18px}.terms li{margin-bottom:8px;color:var(--mut);line-height:1.6}
-    .stick{position:fixed;left:16px;right:16px;bottom:14px;z-index:20;display:none;box-shadow:0 10px 28px rgba(0,0,0,.5)}
-    @media(max-width:760px){.stick{display:block}body{padding-bottom:88px}.est{grid-template-columns:1fr}.hero{grid-template-columns:1fr !important}}
-    .hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,179,0,.12);border:1px solid rgba(255,179,0,.35);color:var(--y);font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:999px;margin-bottom:14px}
-    .pay-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px dashed var(--line);font-size:.9rem}
+    .logo-pill{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);border-radius:999px;padding:9px 16px;font-size:.83rem;font-weight:700;color:var(--ink)}
+    .terms .card{padding:24px 26px}.terms ul{margin:0 0 0 18px;padding:0}.terms li{margin-bottom:9px;color:#c6c0e2;line-height:1.7}.terms li:last-child{margin-bottom:0}
+    .stick:active{transform:translateX(-50%) scale(.97)}
+    .stick{position:fixed;left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 28px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:50;display:none;border-radius:999px;min-height:56px;font-size:1rem}
+    @media(hover:hover){.stick:hover{transform:translateX(-50%)}}
+    @media(max-width:760px){.stick{display:flex}body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}.est{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr !important}}
+    .hero-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(160deg,rgba(255,211,77,.22),rgba(255,180,0,.08));border:1px solid rgba(255,211,77,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);color:var(--y2);font-size:.79rem;font-weight:800;padding:7px 14px;border-radius:999px;margin-bottom:18px}
+    .pay-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
     .pay-row:last-child{border:0}
     .pay-row b{color:var(--y)}
   </style>
@@ -53,15 +56,15 @@
     </a>
     <div>
       <a class="btn alt sm" href="login.html">Login</a>
-      <a class="btn sm" href="register.html">Join Free</a>
+      <a class="btn y sm" href="register.html">Join Free</a>
     </div>
   </nav>
 
   <!-- HERO -->
   <section class="hero fade">
     <div>
-      <div class="hero-badge"><span class="mi" style="font-size:16px">verified</span> Trusted by 10,000+ users</div>
-      <h1>Small tasks.<br>Real UPI money.</h1>
+      <div class="hero-badge"><span class="mi" style="font-size:16px">verified</span> Free to join · UPI withdrawals from ₹150</div>
+      <h1>Small tasks.<br><span class="grad">Real UPI money.</span></h1>
       <p>Watch ads, spin the wheel, answer quizzes and check-in daily. Once you reach ₹150, withdraw straight to Google Pay, PhonePe or Paytm.</p>
       <div class="row">
         <a class="btn y" href="register.html">Create Free Account</a>
@@ -71,11 +74,10 @@
     <div class="card">
       <b>Recent payouts</b>
       <div id="payouts" style="margin-top:10px">
-        <div class="pay-row"><span>Rahul S.</span><b>₹180</b></div>
-        <div class="pay-row"><span>Priya M.</span><b>₹250</b></div>
-        <div class="pay-row"><span>Amit K.</span><b>₹150</b></div>
-        <div class="pay-row"><span>Sneha R.</span><b>₹320</b></div>
-        <div class="pay-row"><span>Vikram T.</span><b>₹200</b></div>
+        <p class="mut" style="line-height:1.65">We are a new, growing platform. As withdrawals are paid, real payouts will appear here — no made-up numbers.</p>
+        <div class="pay-row"><span>Minimum withdrawal</span><b>₹150</b></div>
+        <div class="pay-row"><span>Payment method</span><b>UPI</b></div>
+        <div class="pay-row"><span>Joining fee</span><b>Free</b></div>
       </div>
     </div>
   </section>
@@ -85,20 +87,20 @@
     <h2>Platform at a glance</h2>
     <div class="proof">
       <div class="card">
-        <div class="big">10,000+</div>
-        <small>Registered users</small>
+        <div class="big">₹150</div>
+        <small>Minimum UPI withdrawal</small>
       </div>
       <div class="card">
-        <div class="big">₹4.8L+</div>
-        <small>Total paid out</small>
+        <div class="big">Free</div>
+        <small>No joining fee, ever</small>
       </div>
       <div class="card">
-        <div class="big">1.2L+</div>
-        <small>Tasks completed</small>
+        <div class="big">Daily</div>
+        <small>Ads, spin, quiz &amp; check-in</small>
       </div>
       <div class="card">
-        <div class="big">4.8★</div>
-        <small>User rating</small>
+        <div class="big">UPI</div>
+        <small>GPay, PhonePe, Paytm, BHIM</small>
       </div>
     </div>
     <div class="logos">
@@ -106,7 +108,7 @@
       <span class="logo-pill">PhonePe</span>
       <span class="logo-pill">Paytm</span>
       <span class="logo-pill">BHIM UPI</span>
-      <span class="logo-pill">Instant Request</span>
+      <span class="logo-pill">Verified Requests</span>
       <span class="logo-pill">Fair Play</span>
     </div>
   </section>
@@ -114,7 +116,7 @@
   <!-- WHY -->
   <section class="s fade">
     <h2>Why ClickEarnIndia?</h2>
-    <div class="grid g3">
+    <div class="grid g4">
       <div class="card">
         <div class="ic"><span class="mi">lock_open</span></div>
         <b>100% Free</b>
@@ -182,12 +184,12 @@
   </section>
 
   <!-- LIVE STATS (real) -->
-  <section class="s fade" id="statsBox">
+  <section class="s fade" id="statsBox" hidden>
     <h2>Live stats</h2>
     <div class="grid g3">
-      <div class="card"><small>Total users</small><div class="big" id="sU">0</div></div>
-      <div class="card"><small>Tasks completed</small><div class="big" id="sT">0</div></div>
-      <div class="card"><small>Total paid out</small><div class="big" id="sP">₹0</div></div>
+      <div class="card"><small>Total users</small><div class="big" id="sU">–</div></div>
+      <div class="card"><small>Tasks completed</small><div class="big" id="sT">–</div></div>
+      <div class="card"><small>Total paid out</small><div class="big" id="sP">–</div></div>
     </div>
   </section>
 
@@ -227,26 +229,26 @@
   <!-- TERMS -->
   <section class="s terms fade" id="terms">
     <h2>Terms of Use</h2>
-    <ul>
+    <div class="card"><ul>
       <li>You must be 18 years or older to create an account.</li>
       <li>Only one account per person is allowed.</li>
       <li>Use of bots, auto-clickers, VPNs or any fake activity is strictly prohibited. Accounts found doing so may be blocked and balances cancelled.</li>
       <li>Rewards depend on advertiser availability. Point values may change.</li>
       <li>Withdrawals are processed only after verification. Suspicious requests may be rejected.</li>
       <li>We may update these terms from time to time. Continued use of the site means you accept the latest terms.</li>
-    </ul>
+    </ul></div>
   </section>
 
   <!-- PRIVACY -->
   <section class="s terms fade" id="privacy">
     <h2>Privacy Policy</h2>
-    <ul>
+    <div class="card"><ul>
       <li>We store your name, email, UPI ID and activity data (points, tasks) so the account and payments can work.</li>
       <li>Data is stored securely on Google Firebase.</li>
       <li>Ad networks and survey partners may use their own cookies or identifiers.</li>
       <li>We do not sell your personal data.</li>
       <li>To delete your account or data, contact us at the email below.</li>
-    </ul>
+    </ul></div>
   </section>
 
   <!-- CONTACT -->

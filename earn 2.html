@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0b20">
+<title>Earn - ClickEarnIndia</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="shortcut icon" href="logo.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ClickEarnIndia">
+
+<link rel="preconnect" href="https://bauval.org" crossorigin>
+<link rel="dns-prefetch" href="https://bauval.org">
+<link rel="dns-prefetch" href="https://araplhn.org">
+<style>iframe:not([data-src]){background:transparent!important;border-radius:0!important;box-shadow:none!important}</style>
+<link rel="preconnect" href="https://js.onclckmn.com" crossorigin>
+<link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body class="app"><div class="wrap">
+<div class="hd"><div class="lg"><img src="logo.png" alt="CE" width="42" height="42" decoding="async" onerror="this.style.display='none'"></div><div class="t"><b>ClickEarn<span style="color:var(--y)">India</span></b><small data-i18n="nav_earn">Earn</small></div><span class="chip"><span class="mi">monetization_on</span><span id="pts">0 pts</span></span><a class="av" id="av" href="settings.html" title="Settings"></a></div>
+<div class="cap" data-i18n="e_hub">Earning hub</div><h2 style="margin:2px 0 14px;font-size:1.5rem" data-i18n="e_title">Task Chuno aur Kamao</h2>
+
+<div class="tabs" id="tabs">
+ <button class="btn on" data-t="ads"><span class="mi">smart_display</span><span data-i18n="e_t_ads">Ads</span></button>
+ <button class="btn" data-t="spin"><span class="mi">casino</span><span data-i18n="e_t_spin">Spin</span></button>
+ <button class="btn" data-t="quiz"><span class="mi">quiz</span><span data-i18n="e_t_quiz">Quiz</span></button>
+ <button class="btn" data-t="sv"><span class="mi">fact_check</span><span data-i18n="q_sv">Surveys</span></button>
+</div>
+
+<section class="pane on card" id="ads">
+ <div class="rw" style="align-items:flex-start"><div class="ico" style="background:#4B1DA8"><span class="mi">videocam</span></div><h3 style="flex:1;margin:0 10px" data-i18n="e_adt">Ad dekho, points kamao</h3><span class="chip g" id="adRw">+0 pts</span></div>
+ <div class="info" style="margin-top:14px" data-i18n="e_adi">Start Ad dabao aur ad dekho.</div>
+ <div style="height:14px"></div>
+ <div style="display:flex;gap:10px"><button class="btn v" id="adStart" style="flex:1"><span class="mi">play_arrow</span><span data-i18n="e_start">Start Ad</span></button></div>
+</section>
+
+<section class="pane card" id="spin" style="text-align:center">
+ <h3 data-i18n="q_spin">Lucky Spin</h3>
+ <p class="mut" id="spinInfo"></p>
+ <p class="mut" style="font-size:.85rem;margin-top:4px" id="spinAdHint">Every 2 spins, a short ad unlocks the next ones</p>
+ <div class="wheelbox"><div class="ptr"></div><canvas id="wheel" width="300" height="300"></canvas></div>
+ <button class="btn y" id="spinBtn" style="width:100%"><span class="mi">casino</span> <span data-i18n="e_spinbtn">Spin karo</span></button>
+</section>
+
+<section class="pane card" id="quiz">
+ <h3 data-i18n="q_quiz">Daily Quiz</h3><p class="mut" id="quizInfo"></p>
+ <div id="quizBox"></div>
+</section>
+
+<section class="pane card" id="sv">
+ <h3 data-i18n="e_svt">Surveys &amp; Offerwalls</h3>
+ <p class="mut" data-i18n="e_svp">Zyada points wale kaam yahan milenge.</p>
+ <!-- CPX: data-src="https://offers.cpx-research.com/index.php?app_id=XXXX&ext_user_id={uid}" -->
+ <iframe data-src="" hidden></iframe><div class="slot" data-i18n="e_sv1">Surveys jaldi aa rahe hain</div>
+ <!-- TimeWall: data-src="https://timewall.io/users/login?oid=XXXX&uid={uid}" -->
+ <iframe data-src="" hidden></iframe><div class="slot" data-i18n="e_sv2">Offerwall jaldi aa raha hai</div>
+</section>
+
+<style>#bannerAd iframe{width:320px;max-width:100%;height:50px;margin:0 auto;display:block;border:0;background:transparent}</style>
+<div id="bannerAd" class="card" style="margin-top:14px;text-align:center;min-height:70px;overflow:hidden">
+  <div style="font-size:11px;color:var(--mut);margin-bottom:8px" data-i18n="e_sponsored">Sponsored</div>
+  <script>
+    atOptions = {
+      'key' : '29c5bed08a15125aa7992073b1c5eee6',
+      'format' : 'iframe',
+      'height' : 50,
+      'width' : 320,
+      'params' : {}
+    };
+  </script>
+  <script data-cfasync="false" src="https://bauval.org/22/29c5bed08a15125aa7992073b1c5eee6"></script>
+</div>
+<script>setTimeout(function(){var b=document.getElementById('bannerAd');if(b&&!b.querySelector('iframe'))b.style.display='none'},8000)</script>
+<a class="btn alt" href="https://araplhn.org/4/df8f68b891dcb917084b7e53fa75b811" target="_blank" rel="noopener sponsored" style="width:100%;margin-top:14px"><span class="mi">open_in_new</span> <span data-i18n="e_offer">Sponsored offer (koi points nahi)</span></a>
+<div class="card" style="margin-top:14px"><div class="rw" style="align-items:flex-start;gap:12px"><div class="ico" style="margin:0;flex:none"><span class="mi">verified_user</span></div><div><b data-i18n="e_fair">Fair play</b><p class="mut" style="font-size:.88rem" data-i18n="e_fairp">VPN, auto-clicker ya fake tab switch ka upayog na karein. Fair play se hi withdrawal milta hai.</p></div></div></div>
+</div>
+<nav class="bnav"><a href="dashboard.html"><span class="mi">home</span><span data-i18n="nav_home">Home</span></a><a class="on" href="earn.html"><span class="mi">stars</span><span data-i18n="nav_earn">Earn</span></a><a href="withdraw.html"><span class="mi">account_balance_wallet</span><span data-i18n="nav_wallet">Wallet</span></a><a href="settings.html"><span class="mi">settings</span><span data-i18n="nav_settings">Settings</span></a></nav>
+
+<div id="adov" hidden>
+  <div class="ovbar">
+    <span class="chip"><span class="mi">smart_display</span> Ad</span>
+    <span class="chip" id="ovTimer" style="display:none"></span>
+  </div>
+  <div class="ovbody">
+    <div id="ovSlot"></div>
+    <p id="ovMsg">Loading ad…</p>
+  </div>
+</div>
+
+<script type="module">
+import { db, SETTINGS as S } from "./firebase-config.js";
+import { requireUser, logout, today, toast, paintAvatar } from "./common.js";
+import { tx, applyLang } from "./i18n.js";
+import { doc, onSnapshot, updateDoc, setDoc, increment, arrayUnion } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const $ = id => document.getElementById(id);
+applyLang();
+const RATE = { adReward: S.adReward, spinScale: 1, quizPerCorrect: S.quizPerCorrect };
+const clampN = (v, a, b, f) => { v = Number(v); return isFinite(v) ? Math.min(b, Math.max(a, v)) : f; };
+$("adRw").textContent = "+" + RATE.adReward + " pts";
+// Admin panel se set kiye gaye live rates (CPM ke hisaab se). Doc na ho to config ki default values chalti hain.
+function startRates() { onSnapshot(doc(db, "config", "rates"), s => {
+  const r = s.data(); if (!r) return;
+  RATE.adReward = Math.round(clampN(r.adReward, 1, 30, S.adReward));
+  RATE.spinScale = clampN(r.spinScale, 0.25, 2.5, 1);
+  RATE.quizPerCorrect = Math.round(clampN(r.quizPerCorrect, 1, 6, S.quizPerCorrect));
+  $("adRw").textContent = "+" + RATE.adReward + " pts";
+  try { setWheel(); } catch (e) {}
+  try { render(); } catch (e) {}
+}, () => {}); }
+let uid, d = {}, busy = false, quizRunning = false;
+requireUser(u => {
+  uid = u.uid; paintAvatar($("av"), u); startRates();
+  document.querySelectorAll("iframe[data-src]").forEach(f => {
+    if (f.dataset.src) { f.src = f.dataset.src.replace("{uid}", uid); f.hidden = false; f.nextElementSibling?.remove(); }
+  });
+  onSnapshot(doc(db, "users", uid), s => { d = s.data() || {}; render(); });
+});
+function render() {
+  $("pts").textContent = (d.points || 0) + " pts";
+  const todaySpins = d.spinDate === today() ? (d.spinCount || 0) : 0;
+  $("spinInfo").textContent = tx("e_spinunl", { n: todaySpins });
+  $("spinBtn").disabled = busy; if (typeof updateSpinHint === "function") updateSpinHint();
+  if (d.quizDate === today()) { $("quizInfo").textContent = tx("e_qdone"); $("quizBox").innerHTML = ""; }
+  else if (!quizRunning) { $("quizInfo").textContent = tx("e_qinfo", { n: RATE.quizPerCorrect }); $("quizBox").innerHTML = '<button class="btn" id="qStart" style="width:100%">' + tx("e_qstart") + '</button>'; $("qStart").onclick = startQuiz; }
+}
+async function credit(pts, extra = {}) {
+  const t = today(), tp = (d.todayDate === t ? d.todayPoints : 0) + pts, earned = (d.earned || 0) + pts;
+  await updateDoc(doc(db, "users", uid), { points: increment(pts), todayPoints: tp, todayDate: t, earned: increment(pts), ...extra });
+  setDoc(doc(db, "leaderboard", uid), { name: (d.name || "User").split(" ")[0], earned }).catch(() => {});
+}
+
+// Tabs (Home ke links #ads, #spin, #quiz, #sv se seedha khulte hain)
+function show(t) {
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === t));
+}
+$("tabs").onclick = e => { const t = e.target.closest("button")?.dataset.t; if (t) { show(t); history.replaceState(null, "", "#" + t); } };
+if (document.getElementById(location.hash.slice(1))?.classList.contains("pane")) show(location.hash.slice(1));
+
+// ===== Ads: OnClickA out-stream ad overlay mein =====
+// Points tabhi milte hain jab asli ad (video/iframe) dikhe, kam se kam AD_MIN_VIEW second chale, aur ad ke apne Close se band ho.
+const AD_SRC = "https://js.onclckmn.com/static/onclicka.js";
+const AD_ID = "476012";
+const AD_COOLDOWN = 12;     // ads ke beech second
+const AD_DAILY = 100;       // roz max ads
+const AD_MIN_VIEW = 3;      // itne second dekhna zaroori
+const AD_FIND_MAX = 15000;  // ad na aaye to itne ms baad band
+const AD_AUTO_PAY = 60000;  // ad itni der khula rahe aur band na ho to points de kar band
+const SPIN_AD_EVERY = 2;
+let adBusy = false, adWatch, adMode = "reward", pendingSpin = null;
+const adKey = () => "ce_ad_" + uid;
+const spinKey = () => "ce_spin_" + uid;
+const adState = () => { try { const s = JSON.parse(localStorage.getItem(adKey())); return s && s.d === today() ? s : { d: today(), n: 0, t: 0 }; } catch (e) { return { d: today(), n: 0, t: 0 }; } };
+const spinState = () => { try { const s = JSON.parse(localStorage.getItem(spinKey())); return s && s.d === today() ? s : { d: today(), n: 0 }; } catch (e) { return { d: today(), n: 0 }; } };
+const saveSpin = (n, need) => localStorage.setItem(spinKey(), JSON.stringify({ d: today(), n, need: !!need }));
+const spinNeedsAd = st => (st.need !== undefined ? st.need : (st.n > 0 && st.n % SPIN_AD_EVERY === 0));
+// Asli ad element: iframe/video/canvas/img jo sach mein dikh raha ho. Khaali wrapper se points nahi milenge.
+const findAd = () => {
+  for (const el of $("ovSlot").querySelectorAll("iframe,video,canvas,img")) {
+    const r = el.getBoundingClientRect();
+    if (r.width > 100 && r.height > 60) return el;
+  }
+  return null;
+};
+function closeOverlay(msg) {
+  clearInterval(adWatch);
+  $("adov").hidden = true; $("ovSlot").innerHTML = "";
+  adBusy = false; $("adStart").disabled = false; $("spinBtn").disabled = busy;
+  if (msg) toast(msg);
+}
+async function finishAdReward() {
+  try {
+    const pts = RATE.adReward || S.adReward;
+    await credit(pts, { tasks: increment(1) });
+    setDoc(doc(db, "stats", "global"), { totalTasks: increment(1) }, { merge: true }).catch(() => {});
+    const s = adState(); localStorage.setItem(adKey(), JSON.stringify({ d: today(), n: s.n + 1, t: Date.now() }));
+    closeOverlay(tx("e_adgot", { n: pts }));
+  } catch (e) { closeOverlay("Error: " + (e.code || e.message)); }
+}
+function finishAdSpin() {
+  const sp = spinState(); saveSpin(sp.n, false);
+  const s = adState(); localStorage.setItem(adKey(), JSON.stringify({ d: today(), n: s.n + 1, t: Date.now() }));
+  closeOverlay();
+  if (typeof pendingSpin === "function") { const fn = pendingSpin; pendingSpin = null; fn(); }
+}
+function injectAd() {
+  const sc = document.createElement("script");
+  sc.async = true; sc.src = AD_SRC; sc.dataset.admpid = AD_ID;
+  sc.onload = () => { if (adBusy && !findAd()) $("ovMsg").textContent = tx("e_adfind"); };
+  sc.onerror = () => { if (adBusy) closeOverlay(tx("e_adblock")); };
+  $("ovSlot").appendChild(sc);
+}
+function openAd(mode) {
+  if (adBusy) return;
+  const s = adState(), wait = Math.ceil((s.t + AD_COOLDOWN * 1000 - Date.now()) / 1000);
+  if (s.n >= AD_DAILY) return toast(tx("e_adlimit"));
+  if (wait > 0 && mode !== "spin") return toast(tx("e_adwait", { n: wait }));
+  adMode = mode || "reward"; adBusy = true;
+  $("adStart").disabled = true; $("spinBtn").disabled = true;
+  $("ovSlot").innerHTML = ""; $("adov").hidden = false; $("ovMsg").textContent = tx("e_adload");
+  injectAd();
+  const t0 = Date.now(); let shownAt = 0, retried = false;
+  const done = () => (adMode === "spin" ? finishAdSpin() : finishAdReward());
+  clearInterval(adWatch);
+  adWatch = setInterval(() => {
+    const ad = findAd(), now = Date.now();
+    if (ad && !shownAt) { shownAt = now; $("ovMsg").textContent = tx("e_adwatch"); }
+    else if (!ad && shownAt) {
+      clearInterval(adWatch);
+      if (now - shownAt >= AD_MIN_VIEW * 1000) done(); else closeOverlay(tx("e_adearly"));
+    }
+    else if (!ad && !shownAt && !retried && now - t0 > 5000) { retried = true; $("ovSlot").innerHTML = ""; injectAd(); }
+    else if (!ad && !shownAt && now - t0 > AD_FIND_MAX) closeOverlay(tx("e_adnone"));
+    else if (ad && shownAt && now - shownAt > AD_AUTO_PAY) { clearInterval(adWatch); done(); }
+  }, 300);
+}
+$("adStart").onclick = () => openAd("reward");
+
+// Spin — UNLIMITED, ad every 2 spins
+const BASE = [2, 3, 5, 8, 2, 3, 12, 5], N = BASE.length, A = 360 / N, cv = $("wheel"), cx = cv.getContext("2d");
+let SEG = BASE.slice();
+function setWheel() {
+  SEG = BASE.map(v => Math.max(1, Math.round(v * RATE.spinScale)));
+  cx.clearRect(0, 0, 300, 300);
+  SEG.forEach((v, i) => {
+    const a0 = (i * A - 90) * Math.PI / 180, a1 = ((i + 1) * A - 90) * Math.PI / 180;
+    cx.beginPath(); cx.moveTo(150, 150); cx.arc(150, 150, 150, a0, a1); cx.fillStyle = i % 2 ? "#FFB300" : "#7C3AED"; cx.fill();
+    cx.save(); cx.translate(150, 150); cx.rotate((a0 + a1) / 2); cx.fillStyle = i % 2 ? "#1a1200" : "#fff";
+    cx.font = "700 20px Plus Jakarta Sans,sans-serif"; cx.textAlign = "right"; cx.fillText(v, 135, 7); cx.restore();
+  });
+}
+setWheel();
+let rot = 0;
+function updateSpinHint() {
+  const st = spinState(), el = $("spinAdHint"); if (!el) return;
+  const next = SPIN_AD_EVERY - (st.n % SPIN_AD_EVERY);
+  el.textContent = spinNeedsAd(st) ? tx("e_spinadreq") : (next === SPIN_AD_EVERY ? tx("e_spinfree2") : tx("e_spinleft", { n: next }));
+}
+function doSpin() {
+  busy = true; $("spinBtn").disabled = true;
+  const i = Math.floor(Math.random() * N);
+  rot = rot - (rot % 360) + 360 * 5 + ((360 - (i * A + A / 2)) % 360);
+  cv.style.transform = `rotate(${rot}deg)`;
+  setTimeout(async () => {
+    let needAd = false;
+    try {
+      const used = d.spinDate === today() ? (d.spinCount || 0) : 0;
+      await credit(SEG[i], { spinDate: today(), spinCount: used + 1, tasks: increment(1) });
+      setDoc(doc(db, "stats", "global"), { totalTasks: increment(1) }, { merge: true }).catch(() => {});
+      const st = spinState(), nn = st.n + 1; needAd = nn % SPIN_AD_EVERY === 0; saveSpin(nn, needAd);
+      toast(tx("e_spinwin", { n: SEG[i] }));
+    } catch (e) { toast("Error: " + (e.code || e.message || String(e))); }
+    busy = false; render(); updateSpinHint();
+    if (needAd) setTimeout(() => openAd("spin"), 1200); // 2 spin poore hote hi ad apne aap chalu
+  }, 4200);
+}
+$("spinBtn").onclick = () => {
+  if (busy || adBusy) return;
+  const st = spinState();
+  // After every 2 completed spins, next spin needs an ad first
+  // n=0,1 free; before 3rd (n=2) need ad; n=2,3 free after ad cycle...
+  // Logic: if n > 0 && n % 2 === 0 → need ad before this spin
+  if (spinNeedsAd(st)) {
+    pendingSpin = doSpin;
+    openAd("spin");
+    return;
+  }
+  doSpin();
+};
+
+// Quiz
+let QS = [];
+let qi = 0, score = 0;
+const hash = t => { let h = 0; for (const c of t) h = (h * 31 + c.charCodeAt(0)) | 0; return (h >>> 0).toString(36); };
+const shuf = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+const clean = t => t.replace(/[<>&]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]));
+let seenNow = [];
+async function startQuiz() {
+  quizRunning = true; qi = 0; score = 0; $("quizBox").innerHTML = '<p class="mut">Sawal load ho rahe hain...</p>';
+  const seen = new Set(d.quizSeen || []), cat = [9, 22, 23, 17, 19][Math.floor(Math.random() * 5)];
+  try {
+    let res;
+    for (let t = 0; t < 2; t++) {
+      res = await (await fetch("https://opentdb.com/api.php?amount=30&type=multiple&encode=url3986&category=" + cat)).json();
+      if (res.response_code !== 5) break;
+      await new Promise(r => setTimeout(r, 5500));
+    }
+    const fresh = (res.results || []).map(x => ({ id: hash(x.question), x })).filter(o => !seen.has(o.id)).slice(0, 5);
+    if (fresh.length < 5) throw 0;
+    seenNow = fresh.map(o => o.id);
+    QS = fresh.map(({ x }) => { const c = decodeURIComponent(x.correct_answer), o = shuf([c, ...x.incorrect_answers.map(decodeURIComponent)]); return [decodeURIComponent(x.question), o, o.indexOf(c)]; });
+    showQ();
+  } catch (e) { quizRunning = false; toast(tx("e_qfail")); render(); }
+}
+function showQ() {
+  const [q, o] = QS[qi];
+  $("quizInfo").textContent = tx("e_qnum", { a: qi + 1, b: QS.length });
+  $("quizBox").innerHTML = `<b>${clean(q)}</b>` + o.map((t, k) => `<button class="btn opt" data-k="${k}">${clean(t)}</button>`).join("");
+  $("quizBox").querySelectorAll(".opt").forEach(b => b.onclick = () => answer(+b.dataset.k));
+}
+async function answer(k) {
+  const right = QS[qi][2];
+  $("quizBox").querySelectorAll(".opt").forEach((b, i) => { b.disabled = true; if (i === right) b.classList.add("ok"); else if (i === k) b.classList.add("no"); });
+  if (k === right) score++;
+  await new Promise(r => setTimeout(r, 900));
+  if (++qi < QS.length) return showQ();
+  quizRunning = false;
+  const pts = score * RATE.quizPerCorrect;
+  try {
+    try { await credit(pts, { quizDate: today(), quizSeen: arrayUnion(...seenNow) }); }
+    catch (e) { if (e.code !== "permission-denied") throw e; await credit(pts, { quizDate: today() }); }
+    toast(tx("e_qfin", { n: pts }));
+  } catch (e) { toast("Error: " + (e.code || e.message || String(e))); }
+  $("quizBox").innerHTML = `<div class="big">${tx("e_qscore", { a: score, b: QS.length })}</div>`; $("quizInfo").textContent = tx("e_qagain");
+}
+</script>
+<script async data-cfasync="false" src="https://bauval.org/14/7a680242d35138f77051c01f6d6053be"></script>
+</body></html>
