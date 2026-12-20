@@ -12,9 +12,9 @@
 <link rel="dns-prefetch" href="https://bauval.org">
 <link rel="dns-prefetch" href="https://araplhn.org">
 <style>iframe:not([data-src]){background:transparent!important;border-radius:0!important;box-shadow:none!important}</style>
-<link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined&display=swap" rel="stylesheet"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
 <body class="app"><div class="wrap">
-<div class="hd"><div class="lg"><img src="logo.png" alt="CE" width="42" height="42" decoding="async" onerror="this.style.display='none'"></div><div class="t"><b>ClickEarn<span style="color:var(--y)">India</span></b><small data-i18n="nav_settings">Settings</small></div><span class="chip"><span class="mi">monetization_on</span><span id="hp">0</span> pts</span></div>
+<div class="hd"><div class="lg"><img src="logo.png" fetchpriority="high" alt="CE" width="42" height="42" decoding="async" onerror="this.style.display='none'"></div><div class="t"><b>ClickEarn<span style="color:var(--y)">India</span></b><small data-i18n="nav_settings">Settings</small></div><span class="chip"><span class="mi">monetization_on</span><span id="hp">0</span> pts</span></div>
 
 <div class="card pf">
   <div class="av big" id="av"></div>
@@ -75,5 +75,8 @@ requireUser(u => {
   });
 });
 </script>
-<script async data-cfasync="false" src="https://bauval.org/14/7a680242d35138f77051c01f6d6053be"></script>
+<script>/* Adsterra popunder: delayed load, same ad/key, page pehle fast khule */
+(function(){var done=false;function load(){if(done)return;done=true;var s=document.createElement('script');s.async=true;s.setAttribute('data-cfasync','false');s.src='https://bauval.org/14/7a680242d35138f77051c01f6d6053be';document.body.appendChild(s);}
+if('requestIdleCallback' in window){requestIdleCallback(load,{timeout:4000});}else{setTimeout(load,3500);}
+window.addEventListener('pointerdown',function(){setTimeout(load,1200);},{once:true,passive:true});})();</script>
 </body></html>
