@@ -13,6 +13,8 @@
 <link rel="dns-prefetch" href="https://araplhn.org">
 <style>iframe:not([data-src]){background:transparent!important;border-radius:0!important;box-shadow:none!important}</style>
 <link rel="preconnect" href="https://js.onclckmn.com" crossorigin>
+<link rel="preload" as="script" href="https://js.onclckmn.com/static/onclicka.js">
+<style>.ovspin{width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#FFB300;animation:ovrot .8s linear infinite;margin:0 auto 14px}@keyframes ovrot{to{transform:rotate(360deg)}}#ovLoad{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#eee;z-index:4;pointer-events:none}#ovCancel{position:absolute;top:64px;right:12px;z-index:7;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 16px;font:600 .9rem inherit;cursor:pointer}@media (prefers-reduced-motion:reduce){.ovspin{animation:none}}</style>
 <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined&display=swap" rel="stylesheet"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
 <body class="app"><div class="wrap">
 <div class="hd"><div class="lg"><img src="logo.png" fetchpriority="high" alt="CE" width="42" height="42" decoding="async" onerror="this.style.display='none'"></div><div class="t"><b>ClickEarn<span style="color:var(--y)">India</span></b><small data-i18n="nav_earn">Earn</small></div><span class="chip"><span class="mi">monetization_on</span><span id="pts">0 pts</span></span><a class="av" id="av" href="settings.html" title="Settings"></a></div>
@@ -85,6 +87,8 @@
   </div>
   <div class="ovbody">
     <div id="ovSlot"></div>
+    <div id="ovLoad"><div class="ovspin"></div><div>Ad load ho raha hai…</div></div>
+    <button id="ovCancel" type="button" hidden>Band karo ✕</button>
     <p id="ovMsg">Loading ad…</p>
   </div>
 </div>
@@ -172,7 +176,7 @@ const AD_MIN_VIEW = 3;      // itne second dekhna zaroori
 const AD_FIND_MAX = 15000;  // ad na aaye to itne ms baad band
 const AD_AUTO_PAY = 60000;  // ad itni der khula rahe aur band na ho to points de kar band
 const SPIN_AD_EVERY = 2;
-let adBusy = false, adWatch, adMode = "reward", pendingSpin = null;
+let adBusy = false, adWatch, adObs = null, adMode = "reward", pendingSpin = null;
 const adKey = () => "ce_ad_" + uid;
 const spinKey = () => "ce_spin_" + uid;
 const adState = () => { try { const s = JSON.parse(localStorage.getItem(adKey())); return s && s.d === today() ? s : { d: today(), n: 0, t: 0 }; } catch (e) { return { d: today(), n: 0, t: 0 }; } };
@@ -188,7 +192,8 @@ const findAd = () => {
   return null;
 };
 function closeOverlay(msg) {
-  clearInterval(adWatch);
+  clearInterval(adWatch); if (adObs) { adObs.disconnect(); adObs = null; }
+  $("ovCancel").hidden = true;
   $("adov").hidden = true; $("ovSlot").innerHTML = "";
   adBusy = false; $("adStart").disabled = false; $("spinBtn").disabled = busy;
   if (msg) toast(msg);
@@ -210,7 +215,7 @@ function finishAdSpin() {
 }
 function injectAd() {
   const sc = document.createElement("script");
-  sc.async = true; sc.src = AD_SRC; sc.dataset.admpid = AD_ID;
+  sc.async = true; sc.fetchPriority = "high"; sc.src = AD_SRC; sc.dataset.admpid = AD_ID;
   sc.onload = () => { if (adBusy && !findAd()) $("ovMsg").textContent = tx("e_adfind"); };
   sc.onerror = () => { if (adBusy) closeOverlay(tx("e_adblock")); };
   $("ovSlot").appendChild(sc);
@@ -223,23 +228,35 @@ function openAd(mode) {
   adMode = mode || "reward"; adBusy = true;
   $("adStart").disabled = true; $("spinBtn").disabled = true;
   $("ovSlot").innerHTML = ""; $("adov").hidden = false; $("ovMsg").textContent = tx("e_adload");
+  $("ovLoad").style.display = "flex"; $("ovCancel").hidden = true;
   injectAd();
-  const t0 = Date.now(); let shownAt = 0, retried = false;
+  const t0 = Date.now(); let shownAt = 0, retried = false, cancelShown = false;
   const done = () => (adMode === "spin" ? finishAdSpin() : finishAdReward());
+  const markShown = () => { if (!shownAt && findAd()) { shownAt = Date.now(); $("ovLoad").style.display = "none"; $("ovCancel").hidden = true; $("ovMsg").textContent = tx("e_adwatch"); } };
+  if (adObs) adObs.disconnect();
+  adObs = new MutationObserver(markShown);
+  adObs.observe($("ovSlot"), { childList: true, subtree: true, attributes: true });
   clearInterval(adWatch);
   adWatch = setInterval(() => {
     const ad = findAd(), now = Date.now();
-    if (ad && !shownAt) { shownAt = now; $("ovMsg").textContent = tx("e_adwatch"); }
+    if (ad && !shownAt) markShown();
     else if (!ad && shownAt) {
-      clearInterval(adWatch);
+      clearInterval(adWatch); if (adObs) { adObs.disconnect(); adObs = null; }
       if (now - shownAt >= AD_MIN_VIEW * 1000) done(); else closeOverlay(tx("e_adearly"));
     }
-    else if (!ad && !shownAt && !retried && now - t0 > 5000) { retried = true; $("ovSlot").innerHTML = ""; injectAd(); }
+    else if (!ad && !shownAt && !cancelShown && now - t0 > 4000) { cancelShown = true; $("ovCancel").hidden = false; }
+    else if (!ad && !shownAt && !retried && now - t0 > 8000) { retried = true; $("ovMsg").textContent = tx("e_adfind"); $("ovSlot").innerHTML = ""; injectAd(); }
     else if (!ad && !shownAt && now - t0 > AD_FIND_MAX) closeOverlay(tx("e_adnone"));
-    else if (ad && shownAt && now - shownAt > AD_AUTO_PAY) { clearInterval(adWatch); done(); }
-  }, 300);
+    else if (ad && shownAt && now - shownAt > AD_AUTO_PAY) { clearInterval(adWatch); if (adObs) { adObs.disconnect(); adObs = null; } done(); }
+  }, 150);
 }
 $("adStart").onclick = () => openAd("reward");
+$("ovCancel").onclick = () => { pendingSpin = null; closeOverlay(tx("e_adnone")); };
+// Warm-up: sirf script download pehle se (preload cache), ad tabhi chalega jab user Start/Spin dabayega — koi impression nahi banta.
+let adWarmed = false;
+const warmAd = () => { if (adWarmed) return; adWarmed = true; const l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = AD_SRC; document.head.appendChild(l); };
+["pointerdown", "touchstart", "mouseenter"].forEach(ev => { $("adStart").addEventListener(ev, warmAd, { passive: true }); $("spinBtn").addEventListener(ev, warmAd, { passive: true }); });
+if ("requestIdleCallback" in window) requestIdleCallback(warmAd, { timeout: 3000 }); else setTimeout(warmAd, 2500);
 
 // Spin — UNLIMITED, ad every 2 spins
 const BASE = [2, 3, 5, 8, 2, 3, 12, 5], N = BASE.length, A = 360 / N, cv = $("wheel"), cx = cv.getContext("2d");
@@ -276,7 +293,7 @@ function doSpin() {
       toast(tx("e_spinwin", { n: SEG[i] }));
     } catch (e) { toast("Error: " + (e.code || e.message || String(e))); }
     busy = false; render(); updateSpinHint();
-    if (needAd) setTimeout(() => openAd("spin"), 1200); // 2 spin poore hote hi ad apne aap chalu
+    if (needAd) setTimeout(() => openAd("spin"), 700); // 2 spin poore hote hi ad apne aap chalu
   }, 4200);
 }
 $("spinBtn").onclick = () => {
