@@ -30,11 +30,11 @@
 <div id="langs"></div></div>
 
 <div class="card" style="margin-top:14px">
-<a class="srow" href="terms.html" style="text-decoration:none;color:var(--ink)"><span data-i18n="s_terms">Terms &amp; Conditions</span><span class="mi">chevron_right</span></a>
+<a class="srow" href="terms.html" style="text-decoration:none;color:var(--ink)"><span data-i18n="s_terms">Terms &amp; Conditions</span><span class="mi">chevron_right</span></a></div>
 <!-- Small banner ad — settings only -->
-<style>#bannerAd iframe{width:320px;max-width:100%;height:50px;margin:0 auto;display:block;border-radius:0;background:transparent}</style>
-<div id="bannerAd" class="card" style="margin-top:14px;text-align:center;min-height:70px">
-  <div style="font-size:11px;color:var(--mut);margin-bottom:8px">Sponsored</div>
+<style>#bannerAd iframe{width:320px;max-width:100%;height:50px;margin:0 auto;display:block;border:0;background:transparent}</style>
+<div id="bannerAd" class="card" style="margin-top:14px;text-align:center;min-height:70px;overflow:hidden">
+  <div style="font-size:11px;color:var(--mut);margin-bottom:8px" data-i18n="e_sponsored">Sponsored</div>
   <script>
     atOptions = {
       'key' : '29c5bed08a15125aa7992073b1c5eee6',
@@ -46,8 +46,9 @@
   </script>
   <script data-cfasync="false" src="https://bauval.org/22/29c5bed08a15125aa7992073b1c5eee6"></script>
 </div>
-<a class="btn alt" href="https://araplhn.org/4/df8f68b891dcb917084b7e53fa75b811" target="_blank" rel="noopener sponsored" style="width:100%;display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px;text-decoration:none"><span class="mi">open_in_new</span> Sponsored offer (no points)</a>
-<div style="margin-top:12px"><button class="btn alt" id="lo" style="width:100%"><span class="mi">logout</span> <span data-i18n="s_logout">Logout</span></button></div></div>
+<script>setTimeout(function(){var b=document.getElementById('bannerAd');if(b&&!b.querySelector('iframe'))b.style.display='none'},8000)</script>
+<a class="btn alt" href="https://araplhn.org/4/df8f68b891dcb917084b7e53fa75b811" target="_blank" rel="noopener sponsored" style="width:100%;margin-top:14px"><span class="mi">open_in_new</span> <span data-i18n="e_offer">Sponsored offer (koi points nahi)</span></a>
+<div class="card" style="margin-top:14px"><button class="btn alt" id="lo" style="width:100%"><span class="mi">logout</span> <span data-i18n="s_logout">Logout</span></button></div>
 <p class="mut" style="text-align:center;margin:18px 0;font-size:.8rem">ClickEarnIndia · Made in India</p>
 </div>
 <nav class="bnav"><a href="dashboard.html"><span class="mi">home</span><span data-i18n="nav_home">Home</span></a><a href="earn.html"><span class="mi">stars</span><span data-i18n="nav_earn">Earn</span></a><a href="withdraw.html"><span class="mi">account_balance_wallet</span><span data-i18n="nav_wallet">Wallet</span></a><a class="on" href="settings.html"><span class="mi">settings</span><span data-i18n="nav_settings">Settings</span></a></nav>

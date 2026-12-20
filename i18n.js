@@ -142,7 +142,15 @@ const D = {
   a_forgot: ["Password bhool gaye?", "Forgot password?", "पासवर्ड भूल गए?", "পাসওয়ার্ড ভুলে গেছ?"],
   a_resetsent: ["Reset link aapke email par bhej diya", "Password reset link sent to your email", "रीसेट लिंक आपके ईमेल पर भेज दिया", "রিসেট লিংক তোমার ইমেলে পাঠানো হয়েছে"],
   a_needemail: ["Pehle upar email daalo", "Enter your email above first", "पहले ऊपर ईमेल डालो", "আগে ওপরে ইমেল দাও"],
-  w_int: ["Amount poora number daalo (jaise 150)", "Enter a whole number amount (e.g. 150)", "राशि पूरी संख्या में डालो (जैसे 150)", "পরিমাণ পূর্ণ সংখ্যায় দাও (যেমন 150)"]
+  w_int: ["Amount poora number daalo (jaise 150)", "Enter a whole number amount (e.g. 150)", "राशि पूरी संख्या में डालो (जैसे 150)", "পরিমাণ পূর্ণ সংখ্যায় দাও (যেমন 150)"],
+  e_adfind: ["Ad dhundh rahe hain...", "Finding an ad...", "ऐड ढूँढ रहे हैं...", "অ্যাড খোঁজা হচ্ছে..."],
+  e_adblock: ["Ad load nahi hua. AdBlock ya Private DNS band karke dobara try karo.", "Ad couldn't load. Turn off AdBlock or Private DNS and try again.", "ऐड लोड नहीं हुआ। AdBlock या Private DNS बंद करके फिर कोशिश करो।", "অ্যাড লোড হয়নি। AdBlock বা Private DNS বন্ধ করে আবার চেষ্টা করো।"],
+  e_spinunl: ["Unlimited spins · Aaj: {n}", "Unlimited spins · Today: {n}", "अनलिमिटेड स्पिन · आज: {n}", "আনলিমিটেড স্পিন · আজ: {n}"],
+  e_spinadreq: ["Agle spin ke liye ad dekhna hoga", "Watch an ad to unlock the next spin", "अगले स्पिन के लिए ऐड देखना होगा", "পরের স্পিনের জন্য অ্যাড দেখতে হবে"],
+  e_spinfree2: ["Spin free hai, har 2 spin ke baad ad aayega", "Spin is free, an ad comes after every 2 spins", "स्पिन फ्री है, हर 2 स्पिन के बाद ऐड आएगा", "স্পিন ফ্রি, প্রতি ২ স্পিনের পর অ্যাড আসবে"],
+  e_spinleft: ["Ad se pehle {n} free spin baki", "{n} free spin(s) left before the next ad", "अगले ऐड से पहले {n} फ्री स्पिन बाकी", "পরের অ্যাডের আগে {n}টি ফ্রি স্পিন বাকি"],
+  e_sponsored: ["Sponsored", "Sponsored", "प्रायोजित", "স্পনসর্ড"],
+  e_offer: ["Sponsored offer (koi points nahi)", "Sponsored offer (no points)", "स्पॉन्सर्ड ऑफ़र (कोई पॉइंट्स नहीं)", "স্পনসর্ড অফার (পয়েন্ট নেই)"]
 };
 
 export const getLang = () => { const l = localStorage.getItem("lang"); return ORDER.includes(l) ? l : "hg"; };

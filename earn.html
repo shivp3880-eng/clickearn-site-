@@ -12,7 +12,6 @@
 <link rel="dns-prefetch" href="https://araplhn.org">
 <style>iframe:not([data-src]){background:transparent!important;border-radius:0!important;box-shadow:none!important}</style>
 <link rel="preconnect" href="https://js.onclckmn.com" crossorigin>
-<link rel="preload" href="https://js.onclckmn.com/static/onclicka.js" as="script">
 <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
 <body class="app"><div class="wrap">
 <div class="hd"><div class="lg"><img src="logo.png" alt="CE" width="42" height="42" decoding="async" onerror="this.style.display='none'"></div><div class="t"><b>ClickEarn<span style="color:var(--y)">India</span></b><small data-i18n="nav_earn">Earn</small></div><span class="chip"><span class="mi">monetization_on</span><span id="pts">0 pts</span></span><a class="av" id="av" href="settings.html" title="Settings"></a></div>
@@ -37,7 +36,7 @@
  <p class="mut" id="spinInfo"></p>
  <p class="mut" style="font-size:.85rem;margin-top:4px" id="spinAdHint">Every 2 spins, a short ad unlocks the next ones</p>
  <div class="wheelbox"><div class="ptr"></div><canvas id="wheel" width="300" height="300"></canvas></div>
- <button class="btn y" id="spinBtn" style="width:100%"><span class="mi">casino</span> Spin Now</button>
+ <button class="btn y" id="spinBtn" style="width:100%"><span class="mi">casino</span> <span data-i18n="e_spinbtn">Spin karo</span></button>
 </section>
 
 <section class="pane card" id="quiz">
@@ -54,9 +53,9 @@
  <iframe data-src="" hidden></iframe><div class="slot" data-i18n="e_sv2">Offerwall jaldi aa raha hai</div>
 </section>
 
-<style>#bannerAd iframe{width:320px;max-width:100%;height:50px;margin:0 auto;display:block;border-radius:0;background:transparent}</style>
-<div id="bannerAd" class="card" style="margin-top:14px;text-align:center;min-height:70px">
-  <div style="font-size:11px;color:var(--mut);margin-bottom:8px">Sponsored</div>
+<style>#bannerAd iframe{width:320px;max-width:100%;height:50px;margin:0 auto;display:block;border:0;background:transparent}</style>
+<div id="bannerAd" class="card" style="margin-top:14px;text-align:center;min-height:70px;overflow:hidden">
+  <div style="font-size:11px;color:var(--mut);margin-bottom:8px" data-i18n="e_sponsored">Sponsored</div>
   <script>
     atOptions = {
       'key' : '29c5bed08a15125aa7992073b1c5eee6',
@@ -68,7 +67,8 @@
   </script>
   <script data-cfasync="false" src="https://bauval.org/22/29c5bed08a15125aa7992073b1c5eee6"></script>
 </div>
-<a class="btn alt" href="https://araplhn.org/4/df8f68b891dcb917084b7e53fa75b811" target="_blank" rel="noopener sponsored" style="width:100%;display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px;text-decoration:none"><span class="mi">open_in_new</span> Sponsored offer (no points)</a>
+<script>setTimeout(function(){var b=document.getElementById('bannerAd');if(b&&!b.querySelector('iframe'))b.style.display='none'},8000)</script>
+<a class="btn alt" href="https://araplhn.org/4/df8f68b891dcb917084b7e53fa75b811" target="_blank" rel="noopener sponsored" style="width:100%;margin-top:14px"><span class="mi">open_in_new</span> <span data-i18n="e_offer">Sponsored offer (koi points nahi)</span></a>
 <div class="card" style="margin-top:14px"><div class="rw" style="align-items:flex-start;gap:12px"><div class="ico" style="margin:0;flex:none"><span class="mi">verified_user</span></div><div><b data-i18n="e_fair">Fair play</b><p class="mut" style="font-size:.88rem" data-i18n="e_fairp">VPN, auto-clicker ya fake tab switch ka upayog na karein. Fair play se hi withdrawal milta hai.</p></div></div></div>
 </div>
 <nav class="bnav"><a href="dashboard.html"><span class="mi">home</span><span data-i18n="nav_home">Home</span></a><a class="on" href="earn.html"><span class="mi">stars</span><span data-i18n="nav_earn">Earn</span></a><a href="withdraw.html"><span class="mi">account_balance_wallet</span><span data-i18n="nav_wallet">Wallet</span></a><a href="settings.html"><span class="mi">settings</span><span data-i18n="nav_settings">Settings</span></a></nav>
@@ -106,7 +106,7 @@ function startRates() { onSnapshot(doc(db, "config", "rates"), s => {
 }, () => {}); }
 let uid, d = {}, busy = false, quizRunning = false;
 requireUser(u => {
-  uid = u.uid; paintAvatar($("av"), u); startRates(); setTimeout(warmAd, 1200); setTimeout(warmAd, 6000);
+  uid = u.uid; paintAvatar($("av"), u); startRates();
   document.querySelectorAll("iframe[data-src]").forEach(f => {
     if (f.dataset.src) { f.src = f.dataset.src.replace("{uid}", uid); f.hidden = false; f.nextElementSibling?.remove(); }
   });
@@ -115,7 +115,7 @@ requireUser(u => {
 function render() {
   $("pts").textContent = (d.points || 0) + " pts";
   const todaySpins = d.spinDate === today() ? (d.spinCount || 0) : 0;
-  $("spinInfo").textContent = "Unlimited spins · Today: " + todaySpins;
+  $("spinInfo").textContent = tx("e_spinunl", { n: todaySpins });
   $("spinBtn").disabled = busy; if (typeof updateSpinHint === "function") updateSpinHint();
   if (d.quizDate === today()) { $("quizInfo").textContent = tx("e_qdone"); $("quizBox").innerHTML = ""; }
   else if (!quizRunning) { $("quizInfo").textContent = tx("e_qinfo", { n: RATE.quizPerCorrect }); $("quizBox").innerHTML = '<button class="btn" id="qStart" style="width:100%">' + tx("e_qstart") + '</button>'; $("qStart").onclick = startQuiz; }
@@ -134,74 +134,45 @@ function show(t) {
 $("tabs").onclick = e => { const t = e.target.closest("button")?.dataset.t; if (t) { show(t); history.replaceState(null, "", "#" + t); } };
 if (document.getElementById(location.hash.slice(1))?.classList.contains("pane")) show(location.hash.slice(1));
 
-// Ads: OnClickA ka ad overlay mein dikhta hai. Ad ke apne "Close ad" button se band karne par points milte hain.
-// Ads: OnClickA fullscreen. Banner ads are only on login.html + settings.html
+// ===== Ads: OnClickA out-stream ad overlay mein =====
+// Points tabhi milte hain jab asli ad (video/iframe) dikhe, kam se kam AD_MIN_VIEW second chale, aur ad ke apne Close se band ho.
 const AD_SRC = "https://js.onclckmn.com/static/onclicka.js";
 const AD_ID = "476012";
-const AD_COOLDOWN = 12;
-const AD_DAILY = 100;
-const AD_MIN_VIEW = 3;
+const AD_COOLDOWN = 12;     // ads ke beech second
+const AD_DAILY = 100;       // roz max ads
+const AD_MIN_VIEW = 3;      // itne second dekhna zaroori
+const AD_FIND_MAX = 15000;  // ad na aaye to itne ms baad band
+const AD_AUTO_PAY = 60000;  // ad itni der khula rahe aur band na ho to points de kar band
 const SPIN_AD_EVERY = 2;
-let adBusy = false, adWatch, adMode = "reward";
-let pendingSpin = null;
+let adBusy = false, adWatch, adMode = "reward", pendingSpin = null;
 const adKey = () => "ce_ad_" + uid;
 const spinKey = () => "ce_spin_" + uid;
 const adState = () => { try { const s = JSON.parse(localStorage.getItem(adKey())); return s && s.d === today() ? s : { d: today(), n: 0, t: 0 }; } catch (e) { return { d: today(), n: 0, t: 0 }; } };
 const spinState = () => { try { const s = JSON.parse(localStorage.getItem(spinKey())); return s && s.d === today() ? s : { d: today(), n: 0 }; } catch (e) { return { d: today(), n: 0 }; } };
 const saveSpin = (n, need) => localStorage.setItem(spinKey(), JSON.stringify({ d: today(), n, need: !!need }));
 const spinNeedsAd = st => (st.need !== undefined ? st.need : (st.n > 0 && st.n % SPIN_AD_EVERY === 0));
-// Detect real ad content (iframe/video/large div), not just any node
-const adVisible = () => {
-  const slot = $("ovSlot");
-  if (!slot) return false;
-  for (const c of slot.children) {
-    if (c.tagName === "SCRIPT") continue;
-    const r = c.getBoundingClientRect();
-    if (r.height > 80 || r.width > 120) return true;
-    if (c.querySelector && c.querySelector("iframe,video,img")) return true;
+// Asli ad element: iframe/video/canvas/img jo sach mein dikh raha ho. Khaali wrapper se points nahi milenge.
+const findAd = () => {
+  for (const el of $("ovSlot").querySelectorAll("iframe,video,canvas,img")) {
+    const r = el.getBoundingClientRect();
+    if (r.width > 100 && r.height > 60) return el;
   }
-  // also check injected iframes in document from ad network
-  const ifr = slot.querySelectorAll("iframe,video");
-  for (const f of ifr) { if (f.offsetHeight > 40 || f.offsetWidth > 40) return true; }
-  return false;
+  return null;
 };
-let adWarm = false, warmT;
-function injectAdScript() {
-  const sc = document.createElement("script");
-  sc.async = true;
-  sc.src = AD_SRC + "?t=" + Date.now(); // cache-bust for faster fresh fill
-  sc.dataset.admpid = AD_ID;
-  $("ovSlot").appendChild(sc);
-}
-function warmAd() {
-  if (adBusy || adWarm || !uid) return;
-  if (adState().n >= AD_DAILY) return;
-  try {
-    $("ovSlot").innerHTML = "";
-    injectAdScript();
-    adWarm = true;
-  } catch (e) {}
-}
 function closeOverlay(msg) {
   clearInterval(adWatch);
-  $("adov").hidden = true;
-  $("ovSlot").innerHTML = "";
-  adWarm = false;
-  clearTimeout(warmT);
-  warmT = setTimeout(warmAd, 4000);
-  adBusy = false;
-  $("adStart").disabled = false;
-  $("spinBtn").disabled = false;
+  $("adov").hidden = true; $("ovSlot").innerHTML = "";
+  adBusy = false; $("adStart").disabled = false; $("spinBtn").disabled = busy;
   if (msg) toast(msg);
 }
 async function finishAdReward() {
   try {
-    const pts = (typeof RATE !== "undefined" && RATE.adReward) ? RATE.adReward : S.adReward;
+    const pts = RATE.adReward || S.adReward;
     await credit(pts, { tasks: increment(1) });
     setDoc(doc(db, "stats", "global"), { totalTasks: increment(1) }, { merge: true }).catch(() => {});
     const s = adState(); localStorage.setItem(adKey(), JSON.stringify({ d: today(), n: s.n + 1, t: Date.now() }));
-    closeOverlay(tx("e_adgot", { n: pts }) || ("+" + pts + " pts"));
-  } catch (e) { closeOverlay("Error: " + e.code); }
+    closeOverlay(tx("e_adgot", { n: pts }));
+  } catch (e) { closeOverlay("Error: " + (e.code || e.message)); }
 }
 function finishAdSpin() {
   const sp = spinState(); saveSpin(sp.n, false);
@@ -209,50 +180,35 @@ function finishAdSpin() {
   closeOverlay();
   if (typeof pendingSpin === "function") { const fn = pendingSpin; pendingSpin = null; fn(); }
 }
+function injectAd() {
+  const sc = document.createElement("script");
+  sc.async = true; sc.src = AD_SRC; sc.dataset.admpid = AD_ID;
+  sc.onload = () => { if (adBusy && !findAd()) $("ovMsg").textContent = tx("e_adfind"); };
+  sc.onerror = () => { if (adBusy) closeOverlay(tx("e_adblock")); };
+  $("ovSlot").appendChild(sc);
+}
 function openAd(mode) {
   if (adBusy) return;
   const s = adState(), wait = Math.ceil((s.t + AD_COOLDOWN * 1000 - Date.now()) / 1000);
-  if (s.n >= AD_DAILY) return toast(tx("e_adlimit") || "Daily ad limit reached");
-  if (wait > 0 && mode !== "spin") return toast(tx("e_adwait", { n: wait }) || ("Wait " + wait + "s"));
-  adMode = mode || "reward";
-  adBusy = true;
-  $("adStart").disabled = true;
-  $("spinBtn").disabled = true;
-  clearTimeout(warmT);
-  // Show overlay FIRST so user sees instant response
-  $("adov").hidden = false;
-  $("ovMsg").textContent = "Loading ad...";
-  if (!adWarm) {
-    $("ovSlot").innerHTML = "";
-    injectAdScript();
-  }
-  adWarm = false;
-  const t0 = Date.now();
-  let shownAt = 0, retried = false;
+  if (s.n >= AD_DAILY) return toast(tx("e_adlimit"));
+  if (wait > 0 && mode !== "spin") return toast(tx("e_adwait", { n: wait }));
+  adMode = mode || "reward"; adBusy = true;
+  $("adStart").disabled = true; $("spinBtn").disabled = true;
+  $("ovSlot").innerHTML = ""; $("adov").hidden = false; $("ovMsg").textContent = tx("e_adload");
+  injectAd();
+  const t0 = Date.now(); let shownAt = 0, retried = false;
+  const done = () => (adMode === "spin" ? finishAdSpin() : finishAdReward());
   clearInterval(adWatch);
   adWatch = setInterval(() => {
-    const vis = adVisible();
-    // quick retry if empty
-    if (!vis && !shownAt && !retried && Date.now() - t0 > 2500) {
-      retried = true;
-      $("ovSlot").innerHTML = "";
-      injectAdScript();
-      $("ovMsg").textContent = "Finding ad...";
-    }
-    if (vis && !shownAt) {
-      shownAt = Date.now();
-      $("ovMsg").textContent = "Watch the ad...";
-    } else if (!vis && shownAt) {
+    const ad = findAd(), now = Date.now();
+    if (ad && !shownAt) { shownAt = now; $("ovMsg").textContent = tx("e_adwatch"); }
+    else if (!ad && shownAt) {
       clearInterval(adWatch);
-      if (Date.now() - shownAt >= AD_MIN_VIEW * 1000) {
-        if (adMode === "spin") finishAdSpin();
-        else finishAdReward();
-      } else closeOverlay(tx("e_adearly") || "Watch a bit longer");
-    } else if (!vis && !shownAt && Date.now() - t0 > 14000) {
-      closeOverlay(tx("e_adnone") || "No ad available, try again");
-    } else if (vis && Date.now() - shownAt > 90000) {
-      closeOverlay(tx("e_adclosed") || "Ad closed");
+      if (now - shownAt >= AD_MIN_VIEW * 1000) done(); else closeOverlay(tx("e_adearly"));
     }
+    else if (!ad && !shownAt && !retried && now - t0 > 5000) { retried = true; $("ovSlot").innerHTML = ""; injectAd(); }
+    else if (!ad && !shownAt && now - t0 > AD_FIND_MAX) closeOverlay(tx("e_adnone"));
+    else if (ad && shownAt && now - shownAt > AD_AUTO_PAY) { clearInterval(adWatch); done(); }
   }, 300);
 }
 $("adStart").onclick = () => openAd("reward");
@@ -273,12 +229,9 @@ function setWheel() {
 setWheel();
 let rot = 0;
 function updateSpinHint() {
-  const st = spinState();
+  const st = spinState(), el = $("spinAdHint"); if (!el) return;
   const next = SPIN_AD_EVERY - (st.n % SPIN_AD_EVERY);
-  const el = $("spinAdHint");
-  if (!el) return;
-  if (spinNeedsAd(st)) el.textContent = "Ad required for next spin";
-  else el.textContent = next === SPIN_AD_EVERY ? "Spin free — ad after every 2 spins" : (next + " free spin(s) left before next ad");
+  el.textContent = spinNeedsAd(st) ? tx("e_spinadreq") : (next === SPIN_AD_EVERY ? tx("e_spinfree2") : tx("e_spinleft", { n: next }));
 }
 function doSpin() {
   busy = true; $("spinBtn").disabled = true;
@@ -292,7 +245,7 @@ function doSpin() {
       await credit(SEG[i], { spinDate: today(), spinCount: used + 1, tasks: increment(1) });
       setDoc(doc(db, "stats", "global"), { totalTasks: increment(1) }, { merge: true }).catch(() => {});
       const st = spinState(), nn = st.n + 1; needAd = nn % SPIN_AD_EVERY === 0; saveSpin(nn, needAd);
-      toast(tx("e_spinwin", { n: SEG[i] }) || ("You won " + SEG[i] + " pts"));
+      toast(tx("e_spinwin", { n: SEG[i] }));
     } catch (e) { toast("Error: " + e.code); }
     busy = false; render(); updateSpinHint();
     if (needAd) setTimeout(() => openAd("spin"), 1200); // 2 spin poore hote hi ad apne aap chalu
