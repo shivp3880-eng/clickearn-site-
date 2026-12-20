@@ -246,7 +246,7 @@ function doSpin() {
       setDoc(doc(db, "stats", "global"), { totalTasks: increment(1) }, { merge: true }).catch(() => {});
       const st = spinState(), nn = st.n + 1; needAd = nn % SPIN_AD_EVERY === 0; saveSpin(nn, needAd);
       toast(tx("e_spinwin", { n: SEG[i] }));
-    } catch (e) { toast("Error: " + e.code); }
+    } catch (e) { toast("Error: " + (e.code || e.message || String(e))); }
     busy = false; render(); updateSpinHint();
     if (needAd) setTimeout(() => openAd("spin"), 1200); // 2 spin poore hote hi ad apne aap chalu
   }, 4200);
@@ -307,7 +307,7 @@ async function answer(k) {
     try { await credit(pts, { quizDate: today(), quizSeen: arrayUnion(...seenNow) }); }
     catch (e) { if (e.code !== "permission-denied") throw e; await credit(pts, { quizDate: today() }); }
     toast(tx("e_qfin", { n: pts }));
-  } catch (e) { toast("Error: " + e.code); }
+  } catch (e) { toast("Error: " + (e.code || e.message || String(e))); }
   $("quizBox").innerHTML = `<div class="big">${tx("e_qscore", { a: score, b: QS.length })}</div>`; $("quizInfo").textContent = tx("e_qagain");
 }
 </script>
