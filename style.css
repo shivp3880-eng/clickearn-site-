@@ -227,3 +227,16 @@ input::placeholder{color:var(--mut)}
 .slot{background:var(--card2);border:1px dashed var(--line2);border-radius:12px;padding:20px;text-align:center;color:var(--mut);margin-top:10px;font-size:.88rem}
 .empty{text-align:center;padding:28px 12px;color:var(--mut)}
 ::selection{background:rgba(255,180,0,.35);color:var(--ink)}
+
+/* Logo.png na mile to icon dikhe (khaali dabba nahi) */
+.lg{position:relative}
+.lg::before{content:"paid";font-family:'Material Symbols Outlined';font-size:26px;line-height:1;color:var(--y);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-feature-settings:'liga'}
+.lg img{position:relative;z-index:1;background:var(--card2)}
+
+/* ===== Spin wheel smooth rotation (restored) ===== */
+.wheelbox{position:relative;width:300px;max-width:100%;margin:14px auto}
+#wheel{width:100%;height:auto;display:block;border-radius:50%;border:6px solid var(--y,#FFB300);transition:transform 4.2s cubic-bezier(.17,.67,.12,1);will-change:transform;box-shadow:0 0 36px rgba(255,179,0,.25)}
+.ptr{position:absolute;top:-10px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid #FF6B6B;z-index:2}
+/* idle gentle glow while wheel is still */
+@keyframes wheelGlow{0%,100%{box-shadow:0 0 24px rgba(255,179,0,.2)}50%{box-shadow:0 0 42px rgba(255,179,0,.45)}}
+.wheelbox.idle #wheel{animation:wheelGlow 2.4s ease-in-out infinite}
