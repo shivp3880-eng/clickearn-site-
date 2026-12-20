@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0b20">
 <title>Earn - ClickEarnIndia</title>
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
@@ -21,7 +22,7 @@
  <button class="btn on" data-t="ads"><span class="mi">smart_display</span><span data-i18n="e_t_ads">Ads</span></button>
  <button class="btn" data-t="spin"><span class="mi">casino</span><span data-i18n="e_t_spin">Spin</span></button>
  <button class="btn" data-t="quiz"><span class="mi">quiz</span><span data-i18n="e_t_quiz">Quiz</span></button>
- <button class="btn" data-t="sv"><span class="mi">fact_check</span><span data-i18n="q_sv">Surveys</span></button>
+ <button class="btn" data-t="sv"><span class="mi">smart_display</span><span>Watch &amp; Earn</span></button>
 </div>
 
 <section class="pane on card" id="ads">
@@ -45,12 +46,16 @@
 </section>
 
 <section class="pane card" id="sv">
- <h3 data-i18n="e_svt">Surveys &amp; Offerwalls</h3>
- <p class="mut" data-i18n="e_svp">Zyada points wale kaam yahan milenge.</p>
- <!-- CPX: data-src="https://offers.cpx-research.com/index.php?app_id=XXXX&ext_user_id={uid}" -->
- <iframe data-src="" hidden></iframe><div class="slot" data-i18n="e_sv1">Surveys jaldi aa rahe hain</div>
- <!-- TimeWall: data-src="https://timewall.io/users/login?oid=XXXX&uid={uid}" -->
- <iframe data-src="" hidden></iframe><div class="slot" data-i18n="e_sv2">Offerwall jaldi aa raha hai</div>
+ <div class="ow-hero">
+  <div class="rw" style="align-items:flex-start"><div class="ico" style="background:linear-gradient(150deg,#7C3AED,#4B1DA8)"><span class="mi">smart_display</span></div><h3 style="flex:1;margin:0 10px">Video Dekho, Points Kamao</h3><span class="chip g">Surveys · Games · Videos</span></div>
+  <p class="mut" style="margin-top:12px">Survey, game aur video offers poore karo — bade points seedha tumhare balance mein judenge. 100 points = ₹1.</p>
+  <button class="btn y ow-open" id="owOpen" type="button"><span class="mi">play_arrow</span><span>Offers Kholo</span></button>
+  <p class="ow-note">Offer poora karne par points apne aap jud jayenge. Kuch offers mein thoda time lag sakta hai. Agar advertiser completion reject kare to points wapas bhi ho sakte hain.</p>
+ </div>
+ <div class="ow-wall" id="owWall" hidden>
+  <div class="slot ow-loading" id="owLoading">Offers load ho rahe hain…</div>
+  <iframe id="owFrame" title="Watch &amp; Earn offers" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen" hidden></iframe>
+ </div>
 </section>
 
 <style>#bannerAd iframe{width:320px;max-width:100%;height:50px;margin:0 auto;display:block;border:0;background:transparent}</style>
@@ -94,6 +99,25 @@ applyLang();
 const RATE = { adReward: S.adReward, spinScale: 1, quizPerCorrect: S.quizPerCorrect };
 const clampN = (v, a, b, f) => { v = Number(v); return isFinite(v) ? Math.min(b, Math.max(a, v)) : f; };
 $("adRw").textContent = "+" + RATE.adReward + " pts";
+// ===== Watch & Earn: Offerwall.GG wall (lazy load, sirf button dabane par) =====
+// TODO(Vikram/Muse): neeche wali jagah Offerwall.GG Integration page ki PUBLIC key paste karo.
+// Ye public key hai (website par lagne wali), secret key kabhi yahan mat likhna.
+const OFFERWALL_PUBLIC_KEY = "25cf3270c075b7648b2427db79cd9222";
+let owLoaded = false;
+function openOfferwall() {
+  if (!uid) return toast("Ek second, login load ho raha hai…");
+  if (OFFERWALL_PUBLIC_KEY.startsWith("__")) return toast("Offers jald aa rahe hain");
+  const wall = $("owWall"), frame = $("owFrame"), loading = $("owLoading");
+  wall.hidden = false;
+  $("owOpen").querySelector("span:last-child").textContent = "Offers khule hain";
+  wall.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (owLoaded) return;
+  owLoaded = true;
+  frame.onload = () => { loading.hidden = true; frame.hidden = false; };
+  frame.src = "https://offerwall.gg/wall/" + encodeURIComponent(OFFERWALL_PUBLIC_KEY) + "?userId=" + encodeURIComponent(uid);
+  setTimeout(() => { if (frame.hidden) loading.textContent = "Offers load hone mein time lag raha hai — internet check karke page refresh karo."; }, 20000);
+}
+$("owOpen").onclick = openOfferwall;
 // Admin panel se set kiye gaye live rates (CPM ke hisaab se). Doc na ho to config ki default values chalti hain.
 function startRates() { onSnapshot(doc(db, "config", "rates"), s => {
   const r = s.data(); if (!r) return;
@@ -112,8 +136,12 @@ requireUser(u => {
   });
   onSnapshot(doc(db, "users", uid), s => { d = s.data() || {}; render(); });
 });
+let prevPoints = null;
 function render() {
-  $("pts").textContent = (d.points || 0) + " pts";
+  const curPoints = d.points || 0;
+  if (prevPoints !== null && curPoints - prevPoints > 50) toast("🎉 +" + (curPoints - prevPoints) + " pts jud gaye!");
+  prevPoints = curPoints;
+  $("pts").textContent = curPoints + " pts";
   const todaySpins = d.spinDate === today() ? (d.spinCount || 0) : 0;
   $("spinInfo").textContent = tx("e_spinunl", { n: todaySpins });
   $("spinBtn").disabled = busy; if (typeof updateSpinHint === "function") updateSpinHint();
