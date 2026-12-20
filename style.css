@@ -593,3 +593,13 @@ body .trust span{border:1px solid var(--glass-line);background:linear-gradient(1
 body.app .stat-grid .card{margin-top:0}
 body.app .admin-tabs .btn{min-height:42px}
 body.app .warn{border-radius:16px}
+
+/* ===== Watch & Earn (Offerwall.GG) — added 2026-12-21 ===== */
+.ow-hero{position:relative}
+.ow-open{width:100%;margin-top:16px;min-height:54px;font-size:1.02rem}
+.ow-note{font-size:.8rem;color:var(--mut);line-height:1.55;margin-top:12px}
+.ow-wall{margin-top:16px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.ow-wall iframe{width:100%;height:min(800px,78vh);border:0;display:block;background:transparent}
+.ow-wall iframe[hidden]{display:none}
+.ow-loading{margin:14px;text-align:center}
+@media (max-width:480px){.ow-wall iframe{height:min(800px,82vh)}}
