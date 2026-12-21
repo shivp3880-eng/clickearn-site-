@@ -12,21 +12,29 @@
     body.app .wrap{max-width:900px}
     .admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
     .admin-tabs .btn{border-radius:999px}
-    .tbl{width:100%;border-collapse:collapse;font-size:.85rem}
-    .tbl th,.tbl td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-    .tbl th{color:var(--mut);font-weight:600;font-size:.78rem;text-transform:uppercase}
-    .tbl .actions{display:flex;gap:6px;flex-wrap:wrap}
-    .tbl .actions .btn{padding:5px 10px;font-size:.75rem}
     .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:14px 0}
     .stat-grid .card{text-align:center;padding:16px}
-    .stat-grid .big{font-size:1.5rem;color:var(--y)}
+    .stat-grid .big{font-size:1.35rem;color:var(--y);word-break:break-word}
     .warn{background:rgba(255,107,107,.12);border:1px solid var(--red);border-radius:12px;padding:12px 14px;font-size:.88rem;color:var(--mut);margin-bottom:14px}
-    .search{width:100%;margin:0 0 12px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+    .search{width:100%;margin:0 0 12px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;box-sizing:border-box}
+    select.search{appearance:auto}
     .empty{text-align:center;padding:30px;color:var(--mut)}
-    #loginBox[hidden],#adminRoot[hidden]{display:none!important}
-    #panelUsers,#panelWithdraw,#panelPayouts,#panelEarnings,#panelRates{display:none}
-    #panelUsers.on,#panelWithdraw.on,#panelPayouts.on,#panelEarnings.on,#panelRates.on{display:block}
+    #loginBox[hidden],#adminRoot[hidden],#deniedBox[hidden],#gate[hidden]{display:none!important}
+    .panel{display:none}
+    .panel.on{display:block}
     .fld{display:block;font-size:.8rem;color:var(--mut);margin-bottom:2px}
+    .ucard{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:rgba(255,255,255,.02)}
+    .ucard h4{margin:0 0 2px;font-size:1rem;word-break:break-word}
+    .kv{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:10px 0;font-size:.85rem}
+    .kv small{color:var(--mut);display:block;font-size:.72rem;text-transform:uppercase}
+    .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+    .acts .btn{padding:6px 10px;font-size:.76rem}
+    .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.72rem;font-weight:700;background:var(--red);color:#fff;vertical-align:middle}
+    .badge.ok{background:var(--ok);color:#00241a}
+    .uidline{font-size:.75rem;color:var(--mut);word-break:break-all}
+    .rowline{padding:10px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+    .filtrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media(max-width:560px){.kv{grid-template-columns:1fr 1fr}.filtrow{grid-template-columns:1fr}}
   </style>
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"></head>
 <body class="app">
@@ -37,113 +45,128 @@
     <a class="btn alt sm" href="dashboard.html">App</a>
   </div>
 
-  <div class="warn" id="gate">
-    Checking admin access...
-  </div>
+  <div class="warn" id="gate">Admin access check ho raha hai...</div>
 
-  <div id="loginBox" class="card" hidden style="display:none;margin-top:14px">
+  <div id="loginBox" class="card" hidden style="margin-top:14px">
     <h3 style="margin:0 0 6px">Admin Login</h3>
-    <p class="mut" style="margin:0 0 12px;font-size:.85rem">Sirf admin ID aur password se. App wala login yahan kaam nahi karta.</p>
+    <p class="mut" style="margin:0 0 12px;font-size:.85rem">Sirf admin wali email aur password se login karo.</p>
     <form id="adminForm" autocomplete="on" style="display:grid;gap:10px">
-      <input id="aId" type="email" name="username" autocomplete="username" placeholder="Admin ID" required autocapitalize="none" spellcheck="false">
+      <input id="aId" type="email" name="username" autocomplete="username" placeholder="Admin email" required autocapitalize="none" spellcheck="false">
       <input id="aPw" type="password" name="password" autocomplete="current-password" placeholder="Password" required>
-      <button class="btn y" id="aBtn" type="submit">Login</button>
+      <button class="btn y" id="aBtn" type="submit">Login karo</button>
       <small id="aErr" style="color:var(--red)"></small>
     </form>
   </div>
 
+  <div id="deniedBox" class="card" hidden style="margin-top:14px">
+    <h3 style="margin:0 0 6px">Access nahi hai</h3>
+    <p class="mut" style="margin:0 0 12px;font-size:.88rem">Tum <b id="deniedEmail"></b> se login ho. Ye page sirf admin email ke liye hai.</p>
+    <button class="btn y" id="deniedOut">Logout karke admin se login karo</button>
+  </div>
+
   <div id="adminRoot" hidden>
     <div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button class="btn alt sm" id="aOut">Logout</button></div>
+    <div class="warn" id="errBox" hidden></div>
+
     <div class="stat-grid">
-      <div class="card"><div class="big" id="stUsers">-</div><small>Users</small></div>
-      <div class="card"><div class="big" id="stPending">-</div><small>Pending withdrawals</small></div>
-      <div class="card"><div class="big" id="stPaid">-</div><small>Paid requests</small></div>
-      <div class="card"><div class="big" id="stPoints">-</div><small>Total points held</small></div>
+      <div class="card"><div class="big" id="stUsers">-</div><small>Total users</small></div>
+      <div class="card"><div class="big" id="stBanned">-</div><small>Banned users</small></div>
+      <div class="card"><div class="big" id="stPending">-</div><small>Pending withdrawal</small></div>
+      <div class="card"><div class="big" id="stPaidTotal">-</div><small>Ab tak diya gaya (₹)</small></div>
+      <div class="card"><div class="big" id="stLiab">-</div><small>Users ke paas points (dena padega)</small></div>
+      <div class="card"><div class="big" id="stToday">-</div><small>Aaj diye gaye points</small></div>
+      <div class="card"><div class="big" id="stOffer">-</div><small>Offer se mile points (total)</small></div>
     </div>
 
     <div class="admin-tabs">
       <button class="btn on" data-p="Users">Users</button>
-      <button class="btn" data-p="Withdraw">Withdrawals</button>
+      <button class="btn" data-p="Withdraw">Withdrawal</button>
+      <button class="btn" data-p="Offers">Offers</button>
+      <button class="btn" data-p="Activity">Activity</button>
       <button class="btn" data-p="Payouts">Public Payouts</button>
-      <button class="btn" data-p="Earnings">Earnings</button>
-      <button class="btn" data-p="Rates">Auto Rate</button>
+      <button class="btn" data-p="Rates">Rates</button>
+      <button class="btn" data-p="Tools">Tools</button>
     </div>
 
     <!-- USERS -->
-    <div id="panelUsers" class="on card">
-      <input class="search" id="userSearch" placeholder="Search by name or email...">
-      <div style="overflow-x:auto">
-        <table class="tbl">
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Points</th>
-              <th>Earned</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="userRows"></tbody>
-        </table>
+    <div id="panelUsers" class="panel on card">
+      <input class="search" id="userSearch" placeholder="Naam, email ya UID se dhoondho...">
+      <div class="filtrow">
+        <div><span class="fld">Filter</span>
+          <select class="search" id="userFilter">
+            <option value="all">Saare users</option>
+            <option value="banned">Sirf banned</option>
+            <option value="rich">Balance ₹150 ya zyada</option>
+            <option value="today">Aaj active</option>
+          </select></div>
+        <div><span class="fld">Order</span>
+          <select class="search" id="userSort">
+            <option value="new">Naye pehle</option>
+            <option value="balance">Zyada balance pehle</option>
+            <option value="earned">Zyada kamaye pehle</option>
+          </select></div>
       </div>
-      <div class="empty" id="userEmpty" hidden>No users found</div>
+      <button class="btn y" id="bulkBonus" style="margin-bottom:14px">🎁 Sab users ko bonus points do</button>
+      <div id="userList"></div>
+      <div class="empty" id="userEmpty" hidden>Koi user nahi mila</div>
     </div>
 
     <!-- WITHDRAWALS -->
-    <div id="panelWithdraw" class="card">
+    <div id="panelWithdraw" class="panel card">
       <div class="tabs" id="wFilter" style="margin-bottom:12px">
-        <button class="btn on" data-f="">All</button>
+        <button class="btn on" data-f="">Saare</button>
         <button class="btn" data-f="Pending">Pending</button>
         <button class="btn" data-f="Paid">Paid</button>
         <button class="btn" data-f="Rejected">Rejected</button>
       </div>
-      <div style="overflow-x:auto">
-        <table class="tbl">
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>User</th>
-              <th>UPI</th>
-              <th>Amount</th>
-              <th>Status</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="wRows"></tbody>
-        </table>
-      </div>
-      <div class="empty" id="wEmpty" hidden>No withdrawal requests</div>
+      <input class="search" id="wSearch" placeholder="Naam, email, UPI ya UID se dhoondho...">
+      <div id="wList"></div>
+      <div class="empty" id="wEmpty" hidden>Koi withdrawal request nahi hai</div>
     </div>
 
-    <!-- PUBLIC PAYOUTS (homepage list) -->
-    <div id="panelPayouts" class="card">
-      <p class="mut" style="margin-bottom:12px">These show on the homepage as recent payouts.</p>
+    <!-- OFFERS -->
+    <div id="panelOffers" class="panel card">
+      <p class="mut" style="margin:0 0 12px;font-size:.85rem">Offerwall se aaye latest 100 offers. Ye sirf dekhne ke liye hai, yahan se kuch badla nahi ja sakta.</p>
+      <input class="search" id="oSearch" placeholder="Offer naam, status ya UID se dhoondho...">
+      <div id="oList"></div>
+      <div class="empty" id="oEmpty" hidden>Abhi koi offer complete nahi hua</div>
+    </div>
+
+    <!-- ACTIVITY -->
+    <div id="panelActivity" class="panel card">
+      <div class="filtrow">
+        <div><span class="fld">Type</span>
+          <select class="search" id="actType">
+            <option value="">Saari activity</option>
+            <option value="ad">Ad dekha</option>
+            <option value="spin">Spin</option>
+            <option value="quiz">Quiz</option>
+            <option value="checkin">Daily check-in</option>
+            <option value="offer">Offer</option>
+          </select></div>
+        <div><span class="fld">Sirf ek user (UID)</span>
+          <input class="search" id="actUid" placeholder="UID yahan chipkao"></div>
+      </div>
+      <input class="search" id="actSearch" placeholder="Label se dhoondho...">
+      <button class="btn alt sm" id="actClear" style="margin-bottom:12px">Filter saaf karo</button>
+      <div id="aList"></div>
+      <div class="empty" id="aEmpty" hidden>Koi activity nahi mili</div>
+    </div>
+
+    <!-- PUBLIC PAYOUTS -->
+    <div id="panelPayouts" class="panel card">
+      <div class="warn" style="color:var(--ink)">⚠️ Ye list homepage par sabko dikhti hai. <b>Sirf asli payment</b> jo tumne sach mein diya ho wahi yahan daalo. Jhootha payout daalna galat hai aur users ka bharosa todega.</div>
       <form id="payForm" style="display:grid;gap:10px;margin-bottom:16px">
-        <input name="name" placeholder="Name (e.g. Rahul S.)" required>
+        <input name="name" placeholder="Naam (jaise Rahul S.)" required>
         <input name="amount" type="number" min="1" placeholder="Amount (₹)" required>
-        <button class="btn y" type="submit">Add public payout</button>
+        <button class="btn y" type="submit">Public payout jodo</button>
       </form>
       <div id="payList"></div>
     </div>
 
-    <!-- EARNINGS (sirf admin dekh sakta hai) -->
-    <div id="panelEarnings" class="card">
-      <div class="stat-grid">
-        <div class="card"><div class="big" id="eToday" style="font-size:1.1rem">-</div><small>Aaj diye gaye points</small></div>
-        <div class="card"><div class="big" id="eTotal" style="font-size:1.1rem">-</div><small>Total kamaye (sab users)</small></div>
-        <div class="card"><div class="big" id="eLiab" style="font-size:1.1rem">-</div><small>Users ke paas balance</small></div>
-      </div>
-      <input class="search" id="eSearch" placeholder="Name ya email se dhoondho...">
-      <div style="overflow-x:auto">
-        <table class="tbl">
-          <thead><tr><th>User</th><th>Aaj</th><th>Total earned</th><th>Balance</th><th>Tasks</th><th>Action</th></tr></thead>
-          <tbody id="eRows"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- AUTO RATE (CPM ke hisaab se reward) -->
-    <div id="panelRates" class="card">
+    <!-- RATES -->
+    <div id="panelRates" class="panel card">
+      <h3 style="margin:0 0 6px">Auto rate (eCPM se)</h3>
       <p class="mut" style="margin-bottom:12px">Ad network (Adsterra / OnClickA) dashboard se apna eCPM dekho aur yahan daalo. Ad reward, spin aur quiz ke points apne aap nikal kar sab users par turant lag jaate hain.</p>
       <div style="display:grid;gap:10px;margin-bottom:12px">
         <div><span class="fld">eCPM (USD, har 1000 ad par kamayi)</span><input id="rEcpm" type="number" step="0.01" min="0" value="1.50" style="width:100%"></div>
@@ -152,10 +175,34 @@
       </div>
       <div class="warn" id="rPrev" style="color:var(--ink)">-</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn y" id="rApply">Apply rates</button>
+        <button class="btn y" id="rApply">Auto rates lagao</button>
         <button class="btn alt" id="rReset">Default par wapas</button>
       </div>
       <p class="mut" id="rLive" style="margin-top:12px;font-size:.85rem"></p>
+      <hr style="border-color:var(--line);margin:20px 0">
+      <h3 style="margin:0 0 6px">Khud rate set karo</h3>
+      <p class="mut" style="margin-bottom:12px;font-size:.85rem">Agar auto nahi chahiye to seedha number daal do. Dhyaan rahe: zyada points matlab zyada paisa tumhe dena padega.</p>
+      <div style="display:grid;gap:10px;margin-bottom:12px">
+        <div><span class="fld">Ad dekhne par points (1-30)</span><input id="mAd" type="number" step="1" min="1" max="30" style="width:100%"></div>
+        <div><span class="fld">Spin guna (0.25 - 2.5, 1 = normal)</span><input id="mSpin" type="number" step="0.05" min="0.25" max="2.5" style="width:100%"></div>
+        <div><span class="fld">Quiz sahi jawab par points (1-6)</span><input id="mQuiz" type="number" step="1" min="1" max="6" style="width:100%"></div>
+      </div>
+      <button class="btn y" id="mApply">Ye rates lagao</button>
+    </div>
+
+    <!-- TOOLS -->
+    <div id="panelTools" class="panel card">
+      <h3 style="margin:0 0 6px">Download / Backup</h3>
+      <p class="mut" style="margin-bottom:12px;font-size:.85rem">Ye file tumhare phone mein download hogi. Kisi ko mat bhejna, isme users ki jaankari hoti hai.</p>
+      <div class="acts" style="margin:0 0 20px">
+        <button class="btn alt" id="expUsers">Users CSV download</button>
+        <button class="btn alt" id="expWithdraw">Withdrawal CSV download</button>
+        <button class="btn y" id="expBackup">Poora backup (JSON)</button>
+      </div>
+      <h3 style="margin:0 0 6px">Admin ne kya kya kiya</h3>
+      <p class="mut" style="margin-bottom:12px;font-size:.85rem">Tumhare panel se hue latest 50 kaam.</p>
+      <div id="actionList"></div>
+      <div class="empty" id="actionEmpty" hidden>Abhi koi record nahi hai</div>
     </div>
   </div>
 </div>
@@ -164,17 +211,23 @@
 import { auth, db, SETTINGS as S } from "./firebase-config.js";
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
-  collection, doc, getDocs, onSnapshot, updateDoc, deleteDoc, setDoc,
-  query, orderBy, serverTimestamp, increment
+  collection, doc, onSnapshot, updateDoc, deleteDoc, setDoc, addDoc,
+  query, orderBy, limit, serverTimestamp, increment, writeBatch, runTransaction
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { esc, fmtDate, toast, today } from "./common.js";
 
 const $ = id => document.getElementById(id);
-let users = [], withdrawals = [], wFilter = "";
+const PPR = S.pointsPerRupee || 100;
+const money = p => "₹" + ((Number(p) || 0) / PPR).toFixed(2);
+const num = v => Number(v) || 0;
+const tsMs = v => !v ? 0 : (v.toMillis ? v.toMillis() : (v.seconds ? v.seconds * 1000 : (typeof v === "number" ? v : (Date.parse(v) || 0))));
+const fmtDT = v => { const ms = tsMs(v); return ms ? new Date(ms).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "-"; };
+
+let users = [], withdrawals = [], offers = [], activity = [], payouts = [], actions = [], wFilter = "";
 
 function showPanel(name) {
   document.querySelectorAll(".admin-tabs .btn").forEach(b => b.classList.toggle("on", b.dataset.p === name));
-  ["Users","Withdraw","Payouts","Earnings","Rates"].forEach(p => {
+  ["Users", "Withdraw", "Offers", "Activity", "Payouts", "Rates", "Tools"].forEach(p => {
     const el = $("panel" + p);
     if (el) el.classList.toggle("on", p === name);
   });
@@ -184,31 +237,64 @@ document.querySelector(".admin-tabs").onclick = e => {
   if (b) showPanel(b.dataset.p);
 };
 
-// ---------- ADMIN AUTH (same Firebase login as app, email must match SETTINGS.adminEmail) ----------
+function showErr(what, err) {
+  const box = $("errBox");
+  box.hidden = false;
+  box.innerHTML = "⚠️ <b>" + esc(what) + "</b> load nahi hua (" + esc(err && (err.code || err.message) || "error") +
+    "). Agar naya panel hai to pehle Firebase console mein naye Firestore rules publish karo, phir page refresh karo.";
+}
+function audit(action, target, detail) {
+  addDoc(collection(db, "adminActions"), {
+    action: String(action || ""), target: String(target || ""),
+    detail: String(detail || ""), createdAt: serverTimestamp()
+  }).catch(() => {});
+}
+async function copyText(text, msg) {
+  try { await navigator.clipboard.writeText(text); toast(msg || "Copy ho gaya"); }
+  catch (e) { prompt("Copy karo:", text); }
+}
+
+// ---------- ADMIN AUTH ----------
 const IDLE_MS = 30 * 60 * 1000;
 let started = false, idleT;
-function showDenied(msg) {
-  $("gate").hidden = false;
-  $("gate").innerHTML = msg;
-  $("adminRoot").hidden = true;
-  const lb = $("loginBox"); if (lb) lb.hidden = true;
-}
 function resetIdle() { clearTimeout(idleT); idleT = setTimeout(() => { signOut(auth).finally(() => location.href = "login.html"); }, IDLE_MS); }
 ["click", "keydown", "touchstart"].forEach(ev =>
   document.addEventListener(ev, () => { if (started) resetIdle(); }, { passive: true }));
-if ($("aOut")) $("aOut").onclick = () => signOut(auth).finally(() => location.href = "login.html");
+$("aOut").onclick = () => signOut(auth);
+$("deniedOut").onclick = () => signOut(auth);
+
+$("adminForm").onsubmit = async e => {
+  e.preventDefault();
+  const email = $("aId").value.trim(), pw = $("aPw").value;
+  $("aErr").textContent = "";
+  $("aBtn").disabled = true;
+  try {
+    await signInWithEmailAndPassword(auth, email, pw);
+    $("aPw").value = "";
+  } catch (err) {
+    $("aErr").textContent = "Login nahi hua. Email aur password check karke phir try karo.";
+  } finally { $("aBtn").disabled = false; }
+};
 
 onAuthStateChanged(auth, u => {
+  $("gate").hidden = true;
   if (!u) {
-    showDenied('Please <a href="login.html">login</a> with admin email first.');
+    $("loginBox").hidden = false;
+    $("deniedBox").hidden = true;
+    $("adminRoot").hidden = true;
+    started = false;
     return;
   }
   if (u.email !== S.adminEmail) {
-    showDenied('Access denied. Logged in as <b>' + (u.email || "") + '</b>. Only admin can open this page.');
+    $("loginBox").hidden = true;
+    $("deniedBox").hidden = false;
+    $("deniedEmail").textContent = u.email || "";
+    $("adminRoot").hidden = true;
+    started = false;
     return;
   }
-  $("gate").hidden = true;
-  const lb = $("loginBox"); if (lb) lb.hidden = true;
+  $("loginBox").hidden = true;
+  $("deniedBox").hidden = true;
   $("adminRoot").hidden = false;
   if (!started) { started = true; startListeners(); }
   resetIdle();
@@ -216,102 +302,261 @@ onAuthStateChanged(auth, u => {
 
 function startListeners() {
   startRatesListener();
-  // Users
   onSnapshot(collection(db, "users"), snap => {
     users = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    renderUsers(); renderEarnings();
-    $("stUsers").textContent = users.length;
-    $("stPoints").textContent = users.reduce((s, u) => s + (u.points || 0), 0);
-  });
+    renderUsers(); renderStats();
+  }, err => showErr("Users", err));
 
-  // Withdrawals
   onSnapshot(query(collection(db, "withdrawals"), orderBy("createdAt", "desc")), snap => {
     withdrawals = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    renderWithdrawals();
-    $("stPending").textContent = withdrawals.filter(w => w.status === "Pending").length;
-    $("stPaid").textContent = withdrawals.filter(w => w.status === "Paid").length;
-  });
+    renderWithdrawals(); renderStats();
+  }, err => showErr("Withdrawal", err));
 
-  // Public payouts
   onSnapshot(query(collection(db, "payouts"), orderBy("createdAt", "desc")), snap => {
-    $("payList").innerHTML = snap.empty
-      ? '<p class="mut">No public payouts yet</p>'
-      : snap.docs.map(d => {
-          const p = d.data();
-          return `<div class="rw" style="padding:10px 0;border-bottom:1px solid var(--line)">
-            <span>${esc(p.name)} — <b style="color:var(--y)">₹${esc(p.amount)}</b></span>
-            <button class="btn alt sm" data-delpay="${d.id}">Delete</button>
-          </div>`;
-        }).join("");
-  });
+    payouts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderPayouts();
+  }, err => showErr("Public payouts", err));
+
+  onSnapshot(query(collection(db, "offerTransactions"), orderBy("createdAt", "desc"), limit(100)), snap => {
+    offers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderOffers();
+  }, err => showErr("Offers", err));
+
+  onSnapshot(query(collection(db, "activity"), orderBy("createdAt", "desc"), limit(100)), snap => {
+    activity = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderActivity();
+  }, err => showErr("Activity", err));
+
+  onSnapshot(query(collection(db, "adminActions"), orderBy("createdAt", "desc"), limit(50)), snap => {
+    actions = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderActions();
+  }, err => showErr("Admin history (naye rules publish karne ke baad chalegi)", err));
 }
 
+function renderStats() {
+  const t = today();
+  const pend = withdrawals.filter(w => w.status === "Pending");
+  const paidTotal = withdrawals.filter(w => w.status === "Paid").reduce((s, w) => s + num(w.amount), 0);
+  const liab = users.reduce((s, u) => s + num(u.points), 0);
+  const todayPts = users.reduce((s, u) => s + (u.todayDate === t ? num(u.todayPoints) : 0), 0);
+  const offerPts = users.reduce((s, u) => s + num(u.offerEarned), 0);
+  $("stUsers").textContent = users.length;
+  $("stBanned").textContent = users.filter(u => u.banned === true).length;
+  $("stPending").textContent = pend.length + " (₹" + pend.reduce((s, w) => s + num(w.amount), 0) + ")";
+  $("stPaidTotal").textContent = "₹" + paidTotal;
+  $("stLiab").textContent = liab + " pts (" + money(liab) + ")";
+  $("stToday").textContent = todayPts + " pts (" + money(todayPts) + ")";
+  $("stOffer").textContent = offerPts + " pts (" + money(offerPts) + ")";
+}
+
+// ---------- USERS ----------
+function userToday(u) { return u.todayDate === today() ? num(u.todayPoints) : 0; }
 function renderUsers() {
   const q = ($("userSearch").value || "").toLowerCase().trim();
-  const list = q
-    ? users.filter(u => (u.name || "").toLowerCase().includes(q) || (u.email || "").toLowerCase().includes(q))
-    : users;
+  const f = $("userFilter").value, sort = $("userSort").value;
+  let list = users.slice();
+  if (q) list = list.filter(u => (u.name || "").toLowerCase().includes(q) ||
+    (u.email || "").toLowerCase().includes(q) || u.id.toLowerCase().includes(q));
+  if (f === "banned") list = list.filter(u => u.banned === true);
+  if (f === "rich") list = list.filter(u => num(u.points) >= 150 * PPR);
+  if (f === "today") list = list.filter(u => userToday(u) > 0);
+  if (sort === "new") list.sort((a, b) => tsMs(b.createdAt) - tsMs(a.createdAt));
+  if (sort === "balance") list.sort((a, b) => num(b.points) - num(a.points));
+  if (sort === "earned") list.sort((a, b) => num(b.earned) - num(a.earned));
   $("userEmpty").hidden = list.length > 0;
-  $("userRows").innerHTML = list.map(u => `
-    <tr>
-      <td>${esc(u.name || "-")}</td>
-      <td style="font-size:.8rem">${esc(u.email || "-")}</td>
-      <td><b>${u.points || 0}</b></td>
-      <td>${u.earned || 0}</td>
-      <td class="actions">
-        <button class="btn alt sm" data-zero="${u.id}">Zero pts</button>
-        <button class="btn alt sm" data-add="${u.id}">+50 pts</button>
-        <button class="btn sm" style="background:var(--red);border-color:var(--red)" data-del="${u.id}">Delete</button>
-      </td>
-    </tr>
-  `).join("");
+  $("userList").innerHTML = list.map(u => `
+    <div class="ucard">
+      <h4>${esc(u.name || "-")} ${u.banned === true ? '<span class="badge">BANNED</span>' : ""}</h4>
+      <div style="font-size:.85rem">${esc(u.email || "-")}</div>
+      <div class="uidline">UID: ${esc(u.id)} <button class="btn alt sm" data-act="copyuid" data-id="${esc(u.id)}">Copy</button></div>
+      ${u.banned === true && u.banReason ? `<div style="font-size:.82rem;color:var(--red)">Ban wajah: ${esc(u.banReason)}</div>` : ""}
+      ${u.adminNote ? `<div style="font-size:.82rem;color:var(--y)">📝 Note: ${esc(u.adminNote)}</div>` : ""}
+      <div class="kv">
+        <div><small>Balance</small><b>${num(u.points)} pts (${money(u.points)})</b></div>
+        <div><small>Total kamaye</small>${num(u.earned)} pts (${money(u.earned)})</div>
+        <div><small>Aaj ke points</small>${userToday(u)} pts</div>
+        <div><small>Tasks</small>${num(u.tasks)}</div>
+        <div><small>Offer se points</small>${num(u.offerEarned)} pts</div>
+        <div><small>Join kiya</small>${esc(fmtDate(u.createdAt))}</div>
+        <div><small>Last check-in</small>${u.lastCheckin ? esc(fmtDT(u.lastCheckin)) : "-"}</div>
+        <div><small>Refer code</small>${esc(u.refCode || "-")}</div>
+      </div>
+      <div class="acts">
+        <button class="btn alt sm" data-act="adj" data-id="${esc(u.id)}">Points +/-</button>
+        <button class="btn alt sm" data-act="setpts" data-id="${esc(u.id)}">Points set karo</button>
+        <button class="btn alt sm" data-act="zero" data-id="${esc(u.id)}">Zero karo</button>
+        <button class="btn alt sm" data-act="rename" data-id="${esc(u.id)}">Naam badlo</button>
+        <button class="btn alt sm" data-act="note" data-id="${esc(u.id)}">Note likho</button>
+        <button class="btn alt sm" data-act="resettoday" data-id="${esc(u.id)}">Aaj ke points reset</button>
+        <button class="btn alt sm" data-act="resetcheckin" data-id="${esc(u.id)}">Check-in reset</button>
+        <button class="btn alt sm" data-act="viewact" data-id="${esc(u.id)}">Activity dekho</button>
+        <button class="btn alt sm" data-act="viewwd" data-id="${esc(u.id)}">Withdrawal dekho</button>
+        ${u.banned === true
+          ? `<button class="btn sm" style="background:var(--ok);border-color:var(--ok);color:#00241a" data-act="unban" data-id="${esc(u.id)}">Unban karo</button>`
+          : `<button class="btn sm" style="background:var(--red);border-color:var(--red)" data-act="ban" data-id="${esc(u.id)}">Ban karo</button>`}
+        <button class="btn sm" style="background:var(--red);border-color:var(--red)" data-act="del" data-id="${esc(u.id)}">User delete</button>
+      </div>
+    </div>`).join("");
 }
 $("userSearch").oninput = renderUsers;
+$("userFilter").onchange = renderUsers;
+$("userSort").onchange = renderUsers;
 
-$("userRows").onclick = async e => {
-  const zero = e.target.closest("[data-zero]");
-  const add = e.target.closest("[data-add]");
-  const del = e.target.closest("[data-del]");
+$("userList").onclick = async e => {
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const act = b.dataset.act, id = b.dataset.id;
+  const u = users.find(x => x.id === id);
+  if (act === "copyuid") return copyText(id, "UID copy ho gaya");
+  if (!u) return;
+  const who = u.name || u.email || id;
   try {
-    if (zero) {
-      if (!confirm("Set this user's points to 0?")) return;
-      await updateDoc(doc(db, "users", zero.dataset.zero), { points: 0 });
-      toast("Points set to 0");
+    if (act === "adj") {
+      const v = prompt(who + "\nPoints badhane ke liye number likho (jaise 50), kam karne ke liye minus lagao (jaise -50):", "");
+      if (v === null) return;
+      const n = Math.trunc(Number(v));
+      if (!isFinite(n) || n === 0) return toast("Sahi number daalo");
+      if (n < 0 && num(u.points) + n < 0) return toast("User ke paas itne points nahi hain");
+      if (!confirm(who + ": " + (n > 0 ? "+" : "") + n + " points (" + money(Math.abs(n)) + ")?")) return;
+      await updateDoc(doc(db, "users", id), n > 0 ? { points: increment(n), earned: increment(n) } : { points: increment(n) });
+      audit("points_adjust", id, who + " " + (n > 0 ? "+" : "") + n + " pts");
+      toast("Ho gaya: " + (n > 0 ? "+" : "") + n + " points");
     }
-    if (add) {
-      await updateDoc(doc(db, "users", add.dataset.add), { points: increment(50), earned: increment(50) });
-      toast("+50 points added");
+    if (act === "setpts") {
+      const v = prompt(who + " ka balance kitne points karna hai? (abhi " + num(u.points) + " hai)", String(num(u.points)));
+      if (v === null) return;
+      const n = Math.trunc(Number(v));
+      if (!isFinite(n) || n < 0) return toast("Sahi number daalo (0 ya zyada)");
+      if (!confirm(who + " ka balance " + num(u.points) + " se " + n + " points (" + money(n) + ") kar dein?")) return;
+      await updateDoc(doc(db, "users", id), { points: n });
+      audit("points_set", id, who + " balance " + num(u.points) + " -> " + n);
+      toast("Balance set ho gaya");
     }
-    if (del) {
-      if (!confirm("Delete this user document permanently?")) return;
-      await deleteDoc(doc(db, "users", del.dataset.del));
-      toast("User deleted");
+    if (act === "zero") {
+      if (!confirm(who + " ke saare points (" + num(u.points) + ") zero kar dein?")) return;
+      await updateDoc(doc(db, "users", id), { points: 0 });
+      audit("points_zero", id, who + " ke " + num(u.points) + " pts zero");
+      toast("Points zero ho gaye");
     }
+    if (act === "rename") {
+      const v = prompt(who + " ka naya naam likho:", u.name || "");
+      if (v === null) return;
+      const name = v.trim().slice(0, 60);
+      if (!name) return toast("Naam khaali nahi ho sakta");
+      if (!confirm("Naam '" + (u.name || "-") + "' se '" + name + "' kar dein?")) return;
+      await updateDoc(doc(db, "users", id), { name });
+      audit("rename", id, (u.name || "-") + " -> " + name);
+      toast("Naam badal gaya");
+    }
+    if (act === "note") {
+      const v = prompt(who + " ke liye apna note likho (ye sirf tumhe dikhega):", u.adminNote || "");
+      if (v === null) return;
+      await updateDoc(doc(db, "users", id), { adminNote: v.trim().slice(0, 300) });
+      audit("admin_note", id, who);
+      toast("Note save ho gaya");
+    }
+    if (act === "resettoday") {
+      if (!confirm(who + " ke aaj ke points (" + userToday(u) + ") reset kar dein? Balance nahi badlega.")) return;
+      await updateDoc(doc(db, "users", id), { todayPoints: 0, todayDate: today() });
+      audit("reset_today", id, who);
+      toast("Aaj ke points reset ho gaye");
+    }
+    if (act === "resetcheckin") {
+      if (!confirm(who + " ka check-in reset kar dein? Woh phir se daily bonus le sakega.")) return;
+      await updateDoc(doc(db, "users", id), { lastCheckin: 0 });
+      audit("reset_checkin", id, who);
+      toast("Check-in reset ho gaya");
+    }
+    if (act === "ban") {
+      const reason = prompt(who + " ko ban kyun kar rahe ho? Wajah likho:", "");
+      if (reason === null) return;
+      if (!confirm(who + " ko BAN kar dein? Woh points nahi kama sakega aur withdrawal bhi nahi bhej sakega.")) return;
+      await updateDoc(doc(db, "users", id), { banned: true, banReason: reason.trim().slice(0, 200), bannedAt: serverTimestamp() });
+      audit("ban", id, who + ": " + reason.trim());
+      toast("User ban ho gaya");
+    }
+    if (act === "unban") {
+      if (!confirm(who + " ka ban hata dein?")) return;
+      await updateDoc(doc(db, "users", id), { banned: false, banReason: "", bannedAt: null });
+      audit("unban", id, who);
+      toast("Ban hat gaya");
+    }
+    if (act === "viewact") {
+      $("actUid").value = id;
+      renderActivity();
+      showPanel("Activity");
+    }
+    if (act === "viewwd") {
+      $("wSearch").value = id;
+      renderWithdrawals();
+      showPanel("Withdraw");
+    }
+    if (act === "del") {
+      if (!confirm("⚠️ " + who + " ko hamesha ke liye DELETE kar dein?\nUska balance (" + num(u.points) + " pts) aur saara data chala jayega. Ye wapas nahi aayega.")) return;
+      const typed = prompt("Pakka karne ke liye user ka naam type karo:\n" + (u.name || ""), "");
+      if (typed === null || typed.trim() !== (u.name || "").trim()) return toast("Naam match nahi hua, delete cancel");
+      await deleteDoc(doc(db, "users", id));
+      try { await deleteDoc(doc(db, "leaderboard", id)); } catch (e2) {}
+      audit("delete_user", id, who + " (" + (u.email || "") + ") balance " + num(u.points));
+      toast("User delete ho gaya. Dhyaan do: uska login account ab bhi hai, woh phir join kar sakta hai.");
+    }
+  } catch (err) {
+    toast("Error: " + (err.code || err.message) + " (naye rules publish kiye hain?)");
+  }
+};
+
+$("bulkBonus").onclick = async () => {
+  if (!users.length) return toast("Abhi koi user nahi hai");
+  const v = prompt("Sab " + users.length + " users ko kitne bonus points dein?", "50");
+  if (v === null) return;
+  const n = Math.trunc(Number(v));
+  if (!isFinite(n) || n <= 0) return toast("Sahi number daalo (0 se zyada)");
+  const total = n * users.length;
+  if (!confirm(users.length + " users ko " + n + " points each?\nTotal " + total + " points = " + money(total) + " tumhe dena padega.")) return;
+  try {
+    for (let i = 0; i < users.length; i += 400) {
+      const batch = writeBatch(db);
+      users.slice(i, i + 400).forEach(u =>
+        batch.update(doc(db, "users", u.id), { points: increment(n), earned: increment(n) }));
+      await batch.commit();
+    }
+    audit("bulk_bonus", "all", users.length + " users ko " + n + " pts each");
+    toast("Sab ko " + n + " bonus points mil gaye 🎁");
   } catch (err) {
     toast("Error: " + (err.code || err.message));
   }
 };
 
+// ---------- WITHDRAWALS ----------
 function renderWithdrawals() {
-  const list = wFilter ? withdrawals.filter(w => w.status === wFilter) : withdrawals;
+  const q = ($("wSearch").value || "").toLowerCase().trim();
+  let list = wFilter ? withdrawals.filter(w => w.status === wFilter) : withdrawals.slice();
+  if (q) list = list.filter(w => (w.name || "").toLowerCase().includes(q) ||
+    (w.email || "").toLowerCase().includes(q) || (w.upi || "").toLowerCase().includes(q) ||
+    (w.uid || "").toLowerCase().includes(q));
   $("wEmpty").hidden = list.length > 0;
-  $("wRows").innerHTML = list.map(w => `
-    <tr>
-      <td>${fmtDate(w.createdAt)}</td>
-      <td>${esc(w.name)}<br><small style="color:var(--mut)">${esc(w.email)}</small></td>
-      <td style="font-size:.8rem">${esc(w.upi)}</td>
-      <td><b>₹${esc(w.amount)}</b></td>
-      <td><span class="b ${esc(w.status)}">${esc(w.status)}</span></td>
-      <td class="actions">
+  $("wList").innerHTML = list.map(w => `
+    <div class="ucard">
+      <h4>${esc(w.name || "-")} — <span style="color:var(--y)">₹${esc(w.amount)}</span>
+        <span class="badge ${w.status === "Paid" ? "ok" : ""}" ${w.status === "Pending" ? 'style="background:var(--y);color:#3a2a00"' : ""}>${esc(w.status || "-")}</span></h4>
+      <div style="font-size:.85rem">${esc(w.email || "-")}</div>
+      <div class="uidline">UID: ${esc(w.uid || "-")}</div>
+      <div class="kv">
+        <div><small>UPI ID</small><b>${esc(w.upi || "-")}</b></div>
+        <div><small>Points kate</small>${num(w.points)} pts</div>
+        <div><small>Request date</small>${esc(fmtDT(w.createdAt))}</div>
+        <div><small>Paid date</small>${w.paidAt ? esc(fmtDT(w.paidAt)) : "-"}</div>
+      </div>
+      <div class="acts">
+        <button class="btn alt sm" data-wact="copyupi" data-id="${esc(w.id)}">UPI copy karo</button>
         ${w.status === "Pending" ? `
-          <button class="btn sm" style="background:var(--ok);border-color:var(--ok);color:#00241a" data-paid="${w.id}">Mark Paid</button>
-          <button class="btn alt sm" data-rej="${w.id}">Reject</button>
-        ` : `<small class="mut">—</small>`}
-      </td>
-    </tr>
-  `).join("");
+          <button class="btn sm" style="background:var(--ok);border-color:var(--ok);color:#00241a" data-wact="paid" data-id="${esc(w.id)}">Paid kar diya ✓</button>
+          <button class="btn alt sm" data-wact="rej" data-id="${esc(w.id)}">Reject + points wapas</button>` : ""}
+        <button class="btn sm" style="background:var(--red);border-color:var(--red)" data-wact="del" data-id="${esc(w.id)}">Request delete</button>
+      </div>
+    </div>`).join("");
 }
-
+$("wSearch").oninput = renderWithdrawals;
 $("wFilter").onclick = e => {
   const b = e.target.closest("button[data-f]");
   if (!b) return;
@@ -320,114 +565,150 @@ $("wFilter").onclick = e => {
   renderWithdrawals();
 };
 
-$("wRows").onclick = async e => {
-  const paid = e.target.closest("[data-paid]");
-  const rej = e.target.closest("[data-rej]");
+$("wList").onclick = async e => {
+  const b = e.target.closest("[data-wact]");
+  if (!b) return;
+  const act = b.dataset.wact, id = b.dataset.id;
+  const w = withdrawals.find(x => x.id === id);
+  if (!w) return;
+  if (act === "copyupi") return copyText(w.upi || "", "UPI copy ho gaya");
   try {
-    if (paid) {
-      const w = withdrawals.find(x => x.id === paid.dataset.paid);
-      if (!w) return;
-      if (!confirm(`Mark ₹${w.amount} as PAID for ${w.name}?\\nUPI: ${w.upi}`)) return;
-      await updateDoc(doc(db, "withdrawals", paid.dataset.paid), { status: "Paid" });
-      // Also add to public payouts feed
-      await setDoc(doc(collection(db, "payouts")), {
-        name: w.name,
-        amount: w.amount,
-        createdAt: serverTimestamp()
+    if (act === "paid") {
+      if (!confirm("₹" + w.amount + " " + (w.name || "") + " ko bhej diye?\nUPI: " + (w.upi || "") + "\nPehle apne UPI app se paisa bhejo, phir yahan Paid karo.")) return;
+      const done = await runTransaction(db, async tx => {
+        const ref = doc(db, "withdrawals", id);
+        const snap = await tx.get(ref);
+        if (!snap.exists() || snap.data().status !== "Pending") return false;
+        tx.update(ref, { status: "Paid", paidAt: serverTimestamp() });
+        tx.set(doc(collection(db, "payouts")), { name: w.name || "User", amount: num(w.amount), createdAt: serverTimestamp() });
+        tx.set(doc(db, "stats", "global"), { totalPaid: increment(num(w.amount)) }, { merge: true });
+        return true;
       });
-      // Update global paid stats
-      await setDoc(doc(db, "stats", "global"), { totalPaid: increment(w.amount) }, { merge: true });
-      toast("Marked as Paid + added to public list");
+      if (!done) return toast("Ye request pehle hi ho chuki hai");
+      audit("withdraw_paid", w.uid || id, (w.name || "") + " ₹" + w.amount);
+      toast("Paid ho gaya + homepage list mein jud gaya");
     }
-    if (rej) {
-      const w = withdrawals.find(x => x.id === rej.dataset.rej);
-      if (!w) return;
-      if (!confirm(`Reject and refund ${w.points} points to user?`)) return;
-      await updateDoc(doc(db, "withdrawals", rej.dataset.rej), { status: "Rejected" });
-      if (w.uid && w.points) {
-        await updateDoc(doc(db, "users", w.uid), { points: increment(w.points) });
-      }
-      toast("Rejected + points refunded");
+    if (act === "rej") {
+      if (!confirm((w.name || "") + " ki ₹" + w.amount + " request REJECT kar dein?\n" + num(w.points) + " points user ko wapas mil jayenge.")) return;
+      const done = await runTransaction(db, async tx => {
+        const ref = doc(db, "withdrawals", id);
+        const snap = await tx.get(ref);
+        if (!snap.exists() || snap.data().status !== "Pending") return false;
+        const d = snap.data();
+        let userRef = null, userExists = false;
+        if (d.uid) {
+          userRef = doc(db, "users", d.uid);
+          userExists = (await tx.get(userRef)).exists();
+        }
+        tx.update(ref, { status: "Rejected", rejectedAt: serverTimestamp() });
+        if (userExists && num(d.points) > 0) tx.update(userRef, { points: increment(num(d.points)) });
+        return true;
+      });
+      if (!done) return toast("Ye request pehle hi ho chuki hai, points dobara wapas nahi gaye");
+      audit("withdraw_rejected", w.uid || id, (w.name || "") + " ₹" + w.amount + " refund " + num(w.points) + " pts");
+      toast("Reject ho gaya, points wapas mil gaye");
+    }
+    if (act === "del") {
+      if (!confirm("Ye withdrawal request delete kar dein?\nDhyaan do: points wapas NAHI milenge. Points wapas dene hain to pehle Reject karo.")) return;
+      await deleteDoc(doc(db, "withdrawals", id));
+      audit("withdraw_delete", w.uid || id, (w.name || "") + " ₹" + w.amount + " (" + (w.status || "") + ")");
+      toast("Request delete ho gayi");
     }
   } catch (err) {
-    toast("Error: " + (err.code || err.message));
+    toast("Error: " + (err.code || err.message) + " (naye rules publish kiye hain?)");
   }
 };
 
+// ---------- OFFERS (read-only) ----------
+function renderOffers() {
+  const q = ($("oSearch").value || "").toLowerCase().trim();
+  let list = offers.slice();
+  if (q) list = list.filter(o => JSON.stringify([o.offerName, o.name, o.status, o.uid, o.userId]).toLowerCase().includes(q));
+  $("oEmpty").hidden = list.length > 0;
+  $("oList").innerHTML = list.map(o => {
+    const pts = num(o.points ?? o.currencyAmount ?? o.reward);
+    const usd = o.payoutUsd ?? o.payout ?? o.payoutUSD;
+    return `<div class="rowline">
+      <b>${esc(o.offerName || o.name || o.offer || "Offer")}</b>
+      <span class="badge ${o.status === "credited" ? "ok" : ""}" ${o.status === "credited" ? "" : 'style="background:var(--y);color:#3a2a00"'}>${esc(o.status || "-")}</span><br>
+      <span style="color:var(--y)">${pts} pts (${money(Math.abs(pts))})</span>
+      ${usd !== undefined && usd !== null ? " · company se $" + esc(usd) : ""}<br>
+      <small class="mut">${esc(fmtDT(o.createdAt))} · UID: ${esc(o.uid || o.userId || "-")}</small>
+    </div>`;
+  }).join("");
+}
+$("oSearch").oninput = renderOffers;
+
+// ---------- ACTIVITY ----------
+function renderActivity() {
+  const type = $("actType").value;
+  const uid = ($("actUid").value || "").trim();
+  const q = ($("actSearch").value || "").toLowerCase().trim();
+  let list = activity.slice();
+  if (type) list = list.filter(a => a.type === type);
+  if (uid) list = list.filter(a => (a.uid || "") === uid);
+  if (q) list = list.filter(a => (a.label || "").toLowerCase().includes(q));
+  $("aEmpty").hidden = list.length > 0;
+  $("aList").innerHTML = list.map(a => `<div class="rowline">
+      <b>${esc(a.label || a.type || "-")}</b> <span style="color:var(--y)">+${num(a.points)} pts</span><br>
+      <small class="mut">${esc(fmtDT(a.createdAt))} · ${esc(a.type || "-")} · UID: ${esc(a.uid || "-")}</small>
+    </div>`).join("");
+}
+$("actType").onchange = renderActivity;
+$("actUid").oninput = renderActivity;
+$("actSearch").oninput = renderActivity;
+$("actClear").onclick = () => {
+  $("actType").value = ""; $("actUid").value = ""; $("actSearch").value = "";
+  renderActivity();
+};
+
+// ---------- PUBLIC PAYOUTS ----------
+function renderPayouts() {
+  $("payList").innerHTML = payouts.length
+    ? payouts.map(p => `<div class="rw" style="padding:10px 0;border-bottom:1px solid var(--line)">
+        <span>${esc(p.name)} — <b style="color:var(--y)">₹${esc(p.amount)}</b><br>
+        <small class="mut">${esc(fmtDate(p.createdAt))}</small></span>
+        <button class="btn alt sm" data-delpay="${esc(p.id)}">Delete</button>
+      </div>`).join("")
+    : '<p class="mut">Abhi koi public payout nahi hai</p>';
+}
 $("payForm").onsubmit = async e => {
   e.preventDefault();
   const name = e.target.name.value.trim();
   const amount = Number(e.target.amount.value);
   if (!name || !amount) return;
+  if (!confirm(name + " ko ₹" + amount + " sach mein diye hain? Ye homepage par sabko dikhega.")) return;
   try {
-    await setDoc(doc(collection(db, "payouts")), { name, amount, createdAt: serverTimestamp() });
+    await addDoc(collection(db, "payouts"), { name, amount, createdAt: serverTimestamp() });
+    audit("payout_add", name, "₹" + amount);
     e.target.reset();
-    toast("Public payout added");
-  } catch (err) {
-    toast("Error: " + (err.code || err.message));
-  }
+    toast("Public payout jud gaya");
+  } catch (err) { toast("Error: " + (err.code || err.message)); }
 };
-
 $("payList").onclick = async e => {
   const b = e.target.closest("[data-delpay]");
   if (!b) return;
-  if (!confirm("Delete this public payout?")) return;
+  const p = payouts.find(x => x.id === b.dataset.delpay);
+  if (!confirm("Ye public payout delete kar dein?")) return;
   try {
     await deleteDoc(doc(db, "payouts", b.dataset.delpay));
-    toast("Deleted");
-  } catch (err) {
-    toast("Error: " + (err.code || err.message));
-  }
-};
-
-// ---------- EARNINGS ----------
-const money = p => "₹" + ((p || 0) / S.pointsPerRupee).toFixed(2);
-function renderEarnings() {
-  const q = ($("eSearch").value || "").toLowerCase().trim(), t = today();
-  const todayTotal = users.reduce((s, u) => s + (u.todayDate === t ? (u.todayPoints || 0) : 0), 0);
-  $("eToday").textContent = todayTotal + " pts (" + money(todayTotal) + ")";
-  $("eTotal").textContent = users.reduce((s, u) => s + (u.earned || 0), 0) + " pts";
-  $("eLiab").textContent = money(users.reduce((s, u) => s + (u.points || 0), 0));
-  let list = users.slice().sort((a, b) => (b.earned || 0) - (a.earned || 0));
-  if (q) list = list.filter(u => (u.name || "").toLowerCase().includes(q) || (u.email || "").toLowerCase().includes(q));
-  $("eRows").innerHTML = list.map(u => `
-    <tr>
-      <td>${esc(u.name || "-")}<br><small style="color:var(--mut)">${esc(u.email || "-")}</small></td>
-      <td>${u.todayDate === t ? (u.todayPoints || 0) : 0}</td>
-      <td>${u.earned || 0}<br><small style="color:var(--mut)">${money(u.earned)}</small></td>
-      <td><b>${u.points || 0}</b><br><small style="color:var(--mut)">${money(u.points)}</small></td>
-      <td>${u.tasks || 0}</td>
-      <td class="actions"><button class="btn alt sm" data-adj="${u.id}">Adjust</button></td>
-    </tr>`).join("");
-}
-$("eSearch").oninput = renderEarnings;
-$("eRows").onclick = async e => {
-  const b = e.target.closest("[data-adj]"); if (!b) return;
-  const u = users.find(x => x.id === b.dataset.adj); if (!u) return;
-  const v = prompt((u.name || u.email) + "\nPoints badhane ke liye number likho (jaise 50), kam karne ke liye minus lagao (jaise -50):", "");
-  if (v === null) return;
-  const n = Math.trunc(Number(v));
-  if (!isFinite(n) || n === 0) return toast("Sahi number daalo");
-  if (n < 0 && (u.points || 0) + n < 0) return toast("User ke paas itne points nahi hain");
-  if (!confirm((u.name || u.email) + ": " + (n > 0 ? "+" : "") + n + " points?")) return;
-  try {
-    await updateDoc(doc(db, "users", u.id), n > 0 ? { points: increment(n), earned: increment(n) } : { points: increment(n) });
-    toast("Ho gaya: " + (n > 0 ? "+" : "") + n + " points");
+    audit("payout_delete", (p && p.name) || b.dataset.delpay, p ? "₹" + p.amount : "");
+    toast("Delete ho gaya");
   } catch (err) { toast("Error: " + (err.code || err.message)); }
 };
 
-// ---------- AUTO RATE ----------
+// ---------- RATES ----------
 const clampN = (v, a, b) => Math.min(b, Math.max(a, v));
 function calcRates() {
   const ecpm = Number($("rEcpm").value) || 0, inr = Number($("rInr").value) || 85, share = Number($("rShare").value) || 50;
-  const perAd = ecpm * inr / 1000 * (share / 100) * S.pointsPerRupee;   // ek ad ke points
+  const perAd = ecpm * inr / 1000 * (share / 100) * PPR;
   const adReward = Math.round(clampN(perAd, 1, 30));
   const spinScale = Math.round(clampN(perAd / S.adReward, 0.25, 2.5) * 100) / 100;
   const quizPerCorrect = Math.round(clampN(S.quizPerCorrect * perAd / S.adReward, 1, 6));
   return { perAd, adReward, spinScale, quizPerCorrect, ecpm, inr, share };
 }
 function previewRates() {
-  const r = calcRates(), rs = (p) => "₹" + (p / S.pointsPerRupee).toFixed(3);
+  const r = calcRates(), rs = p => "₹" + (p / PPR).toFixed(3);
   $("rPrev").innerHTML = `Ad dekhne par: <b>${r.adReward} pts</b> (${rs(r.adReward)})<br>` +
     `Spin wheel: <b>${Math.max(1, Math.round(2 * r.spinScale))} se ${Math.max(1, Math.round(12 * r.spinScale))} pts</b><br>` +
     `Quiz: <b>${r.quizPerCorrect} pts</b> har sahi jawab par` +
@@ -439,6 +720,7 @@ $("rApply").onclick = async () => {
   const r = calcRates();
   try {
     await setDoc(doc(db, "config", "rates"), { adReward: r.adReward, spinScale: r.spinScale, quizPerCorrect: r.quizPerCorrect, ecpm: r.ecpm, inr: r.inr, share: r.share, updatedAt: serverTimestamp() });
+    audit("rates_auto", "config/rates", "ad " + r.adReward + " spin x" + r.spinScale + " quiz " + r.quizPerCorrect);
     toast("Rates lag gaye");
   } catch (err) { toast("Error: " + (err.code || err.message)); }
 };
@@ -446,13 +728,75 @@ $("rReset").onclick = async () => {
   if (!confirm("Default rates par wapas jaana hai?")) return;
   try {
     await setDoc(doc(db, "config", "rates"), { adReward: S.adReward, spinScale: 1, quizPerCorrect: S.quizPerCorrect, updatedAt: serverTimestamp() });
+    audit("rates_reset", "config/rates", "default");
     toast("Default rates lag gaye");
   } catch (err) { toast("Error: " + (err.code || err.message)); }
 };
-function startRatesListener() { onSnapshot(doc(db, "config", "rates"), s => {
-  const r = s.data();
-  $("rLive").textContent = r ? ("Abhi live: ad " + r.adReward + " pts, spin x" + r.spinScale + ", quiz " + r.quizPerCorrect + " pts/sahi jawab") : "Abhi default rates chal rahe hain.";
-}, () => { $("rLive").textContent = "Rates padh nahi paaye (Firestore rules update karo)."; }); }
+$("mApply").onclick = async () => {
+  const adReward = Math.round(clampN(Number($("mAd").value) || S.adReward, 1, 30));
+  const spinScale = Math.round(clampN(Number($("mSpin").value) || 1, 0.25, 2.5) * 100) / 100;
+  const quizPerCorrect = Math.round(clampN(Number($("mQuiz").value) || S.quizPerCorrect, 1, 6));
+  if (!confirm("Ye rates lagayein?\nAd: " + adReward + " pts, Spin x" + spinScale + ", Quiz: " + quizPerCorrect + " pts")) return;
+  try {
+    await setDoc(doc(db, "config", "rates"), { adReward, spinScale, quizPerCorrect, updatedAt: serverTimestamp() }, { merge: true });
+    audit("rates_manual", "config/rates", "ad " + adReward + " spin x" + spinScale + " quiz " + quizPerCorrect);
+    toast("Rates lag gaye");
+  } catch (err) { toast("Error: " + (err.code || err.message)); }
+};
+function startRatesListener() {
+  onSnapshot(doc(db, "config", "rates"), s => {
+    const r = s.data();
+    $("rLive").textContent = r ? ("Abhi live: ad " + r.adReward + " pts, spin x" + r.spinScale + ", quiz " + r.quizPerCorrect + " pts/sahi jawab") : "Abhi default rates chal rahe hain.";
+    if (document.activeElement !== $("mAd")) $("mAd").value = r ? r.adReward : S.adReward;
+    if (document.activeElement !== $("mSpin")) $("mSpin").value = r ? r.spinScale : 1;
+    if (document.activeElement !== $("mQuiz")) $("mQuiz").value = r ? r.quizPerCorrect : S.quizPerCorrect;
+  }, () => { $("rLive").textContent = "Rates padh nahi paaye (Firestore rules update karo)."; });
+}
+
+// ---------- TOOLS: export + history ----------
+function download(name, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+const csvCell = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+const stamp = () => today();
+$("expUsers").onclick = () => {
+  const rows = [["uid", "name", "email", "points", "rupees", "earned", "todayPoints", "tasks", "offerEarned", "banned", "joined"]];
+  users.forEach(u => rows.push([u.id, u.name || "", u.email || "", num(u.points), (num(u.points) / PPR).toFixed(2),
+    num(u.earned), userToday(u), num(u.tasks), num(u.offerEarned), u.banned === true ? "yes" : "no",
+    tsMs(u.createdAt) ? new Date(tsMs(u.createdAt)).toISOString() : ""]));
+  download("clickearn-users-" + stamp() + ".csv", rows.map(r => r.map(csvCell).join(",")).join("\n"), "text/csv");
+  audit("export_users", "csv", users.length + " users");
+  toast("Users CSV download ho gaya");
+};
+$("expWithdraw").onclick = () => {
+  const rows = [["id", "uid", "name", "email", "upi", "amount", "points", "status", "date"]];
+  withdrawals.forEach(w => rows.push([w.id, w.uid || "", w.name || "", w.email || "", w.upi || "",
+    num(w.amount), num(w.points), w.status || "",
+    tsMs(w.createdAt) ? new Date(tsMs(w.createdAt)).toISOString() : ""]));
+  download("clickearn-withdrawals-" + stamp() + ".csv", rows.map(r => r.map(csvCell).join(",")).join("\n"), "text/csv");
+  audit("export_withdrawals", "csv", withdrawals.length + " requests");
+  toast("Withdrawal CSV download ho gaya");
+};
+$("expBackup").onclick = () => {
+  const clean = (k, v) => (v && typeof v === "object" && v.seconds !== undefined && v.nanoseconds !== undefined)
+    ? new Date(v.seconds * 1000).toISOString() : v;
+  const data = { exportedAt: new Date().toISOString(), users, withdrawals, payouts };
+  download("clickearn-backup-" + stamp() + ".json", JSON.stringify(data, clean, 2), "application/json");
+  audit("export_backup", "json", users.length + " users, " + withdrawals.length + " withdrawals");
+  toast("Backup download ho gaya");
+};
+function renderActions() {
+  $("actionEmpty").hidden = actions.length > 0;
+  $("actionList").innerHTML = actions.map(a => `<div class="rowline">
+      <b>${esc(a.action || "-")}</b> ${esc(a.detail || "")}<br>
+      <small class="mut">${esc(fmtDT(a.createdAt))} · ${esc(a.target || "")}</small>
+    </div>`).join("");
+}
 </script>
 </body>
 </html>
