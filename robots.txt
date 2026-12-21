@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shivp3880-eng.github.io/clickearn-site-/sitemap.xml

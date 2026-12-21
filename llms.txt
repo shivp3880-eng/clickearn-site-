@@ -1,0 +1,6 @@
+# ClickEarnIndia
+> ClickEarnIndia is a free Indian rewards website where users earn points by completing surveys, games and video offers, spinning a lucky wheel, and playing a daily quiz. 100 points = ₹1. Users can withdraw earnings to UPI (Google Pay, PhonePe, Paytm) once they reach ₹150. Joining is free, one account per person, 18+.
+
+Website: https://shivp3880-eng.github.io/clickearn-site-/
+Earn page: https://shivp3880-eng.github.io/clickearn-site-/earn.html
+Terms: https://shivp3880-eng.github.io/clickearn-site-/terms.html
