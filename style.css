@@ -61,3 +61,10 @@ details summary::after{transition:transform .12s ease}
 .bar i,.bar #bar{transition:width .25s ease}
 .btn:active,.tabs .btn:active{transform:scale(.96)}
 .bnav a:active{transform:scale(.92)}
+
+/* offerwall website ka part lage: andar ka header chhupao, apne tabs upar */
+.ow-tabs{display:flex;gap:8px;margin:0 0 10px}
+.ow-tabs button{flex:1;padding:11px 4px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#cfc8f5;font-weight:700;font-size:.85rem}
+.ow-tabs button.on{background:linear-gradient(180deg,#ffd34d,#ffb300);color:#1a1200;border-color:transparent}
+body.earnpage #sv .ow-wall{overflow:hidden}
+body.earnpage #sv .ow-wall iframe{margin-top:-148px;height:calc(100% + 148px)}
