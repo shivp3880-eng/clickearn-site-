@@ -55,7 +55,7 @@
  </div>
  <div class="ow-wall" id="owWall">
   <div class="slot ow-loading" id="owLoading">Offers load ho rahe hain…</div>
-  <iframe id="owFrame" title="Watch &amp; Earn offers" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen" hidden></iframe>
+  <iframe id="owFrame" title="Watch &amp; Earn offers" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe>
  </div>
 </section>
 
@@ -114,9 +114,9 @@ function openOfferwall() {
   wall.hidden = false;
   if (owLoaded) return;
   owLoaded = true;
-  frame.onload = () => { loading.hidden = true; frame.hidden = false; };
+  frame.onload = () => { loading.hidden = true; };
   frame.src = "https://offerwall.gg/wall/" + encodeURIComponent(OFFERWALL_PUBLIC_KEY) + "?userId=" + encodeURIComponent(uid);
-  setTimeout(() => { if (frame.hidden) loading.textContent = "Offers load hone mein time lag raha hai — internet check karke page refresh karo."; }, 20000);
+  setTimeout(() => { if (!loading.hidden) loading.textContent = "Offers load hone mein time lag raha hai — page refresh karke dekho."; }, 20000);
 }
 // Admin panel se set kiye gaye live rates (CPM ke hisaab se). Doc na ho to config ki default values chalti hain.
 function startRates() { onSnapshot(doc(db, "config", "rates"), s => {
