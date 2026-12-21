@@ -38,3 +38,26 @@ body.earnpage #sv{position:static;padding:0}
 body.earnpage #sv .ow-wall{height:calc(100dvh - 245px);border-radius:18px}
 body.earnpage #sv .ow-wall iframe{height:100%;width:100%}
 #owClose{display:none!important}
+
+/* ===== FAST BUILD: instant tap response ===== */
+html{scroll-behavior:auto}
+body{background-attachment:scroll}
+body::before,body::after{filter:none;opacity:.35}
+a,button,input,select,textarea,summary,.btn,.bnav a,.tabs button,.qa,.lang,.srow{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn,.bnav a,.qa,.pane{will-change:auto}
+.card,.top,.tabs,.btn.alt,body .login-card,#toast{backdrop-filter:none;-webkit-backdrop-filter:none}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),rgba(23,20,46,.92)}
+.top{background:rgba(18,15,40,.94)}
+.tabs{background:rgba(18,15,40,.92)}
+.bnav{backdrop-filter:blur(8px) saturate(150%);-webkit-backdrop-filter:blur(8px) saturate(150%);background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.06) 40%,rgba(124,58,237,.14)),rgba(24,20,50,.72);will-change:auto;contain:layout style}
+body.app .wrap>*{animation:none}
+.pane.on{animation:none}
+.btn{transition:transform .1s ease,filter .1s ease,opacity .1s ease}
+.btn::after{display:none}
+.bnav a{transition:background .12s ease,color .12s ease,transform .1s ease}
+.bnav a .mi{transition:transform .12s ease}
+a.qa{transition:transform .1s ease,border-color .12s ease}
+details summary::after{transition:transform .12s ease}
+.bar i,.bar #bar{transition:width .25s ease}
+.btn:active,.tabs .btn:active{transform:scale(.96)}
+.bnav a:active{transform:scale(.92)}
