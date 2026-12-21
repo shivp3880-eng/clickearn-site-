@@ -223,6 +223,7 @@ function injectAd() {
   sc.onerror = () => { if (adBusy) closeOverlay(tx("e_adblock")); };
   $("ovSlot").appendChild(sc);
 }
+const SMARTLINK = "https://araplhn.org/4/df8f68b891dcb917084b7e53fa75b811";
 function openAd(mode) {
   if (adBusy) return;
   const s = adState(), wait = Math.ceil((s.t + AD_COOLDOWN * 1000 - Date.now()) / 1000);
@@ -230,28 +231,18 @@ function openAd(mode) {
   if (wait > 0 && mode !== "spin") return toast(tx("e_adwait", { n: wait }));
   adMode = mode || "reward"; adBusy = true;
   $("adStart").disabled = true; $("spinBtn").disabled = true;
-  $("ovSlot").innerHTML = ""; $("adov").hidden = false; $("ovMsg").textContent = tx("e_adload");
-  $("ovLoad").style.display = "flex"; $("ovCancel").hidden = true;
-  injectAd();
-  const t0 = Date.now(); let shownAt = 0, retried = false, cancelShown = false;
-  const done = () => (adMode === "spin" ? finishAdSpin() : finishAdReward());
-  const markShown = () => { if (!shownAt && findAd()) { shownAt = Date.now(); $("ovLoad").style.display = "none"; $("ovCancel").hidden = true; $("ovMsg").textContent = tx("e_adwatch"); } };
-  if (adObs) adObs.disconnect();
-  adObs = new MutationObserver(markShown);
-  adObs.observe($("ovSlot"), { childList: true, subtree: true, attributes: true });
+  window.open(SMARTLINK, "_blank");
+  $("ovSlot").innerHTML = ""; $("adov").hidden = false;
+  $("ovLoad").style.display = "none"; $("ovCancel").hidden = true;
+  let left = 10;
+  $("ovMsg").textContent = "Ad khul gaya hai — " + left + " second dekho, phir wapas aao, points mil jayenge";
   clearInterval(adWatch);
   adWatch = setInterval(() => {
-    const ad = findAd(), now = Date.now();
-    if (ad && !shownAt) markShown();
-    else if (!ad && shownAt) {
-      clearInterval(adWatch); if (adObs) { adObs.disconnect(); adObs = null; }
-      if (now - shownAt >= AD_MIN_VIEW * 1000) done(); else closeOverlay(tx("e_adearly"));
-    }
-    else if (!ad && !shownAt && !cancelShown && now - t0 > 4000) { cancelShown = true; $("ovCancel").hidden = false; }
-    else if (!ad && !shownAt && !retried && now - t0 > 8000) { retried = true; $("ovMsg").textContent = tx("e_adfind"); $("ovSlot").innerHTML = ""; injectAd(); }
-    else if (!ad && !shownAt && now - t0 > AD_FIND_MAX) { closeOverlay("Ad abhi nahi aa raha — survey/game se points kamao, wahan bade points milte hain"); show("sv"); }
-    else if (ad && shownAt && now - shownAt > AD_AUTO_PAY) { clearInterval(adWatch); if (adObs) { adObs.disconnect(); adObs = null; } done(); }
-  }, 150);
+    left--;
+    if (left > 0) { $("ovMsg").textContent = "Ad khul gaya hai — " + left + " second dekho, phir wapas aao, points mil jayenge"; return; }
+    clearInterval(adWatch);
+    if (adMode === "spin") finishAdSpin(); else finishAdReward();
+  }, 1000);
 }
 $("adStart").onclick = () => openAd("reward");
 $("ovCancel").onclick = () => { pendingSpin = null; closeOverlay(tx("e_adnone")); };
