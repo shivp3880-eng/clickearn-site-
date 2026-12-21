@@ -45,7 +45,7 @@
 import { db, SETTINGS as S } from "./firebase-config.js";
 import { requireUser, logout, toINR, today, toast, esc, paintAvatar } from "./common.js";
 import { tx, applyLang } from "./i18n.js";
-import { doc, onSnapshot, updateDoc, setDoc, increment, collection, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { doc, onSnapshot, updateDoc, setDoc, increment, collection, query, orderBy, limit, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const $ = id => document.getElementById(id);
 applyLang();
 let uid, d = {};
@@ -74,14 +74,21 @@ function render() {
   else { const m = Math.ceil((864e5 - (Date.now() - d.lastCheckin)) / 6e4); $("chkBtn").disabled = true; $("chkBtn").textContent = tx("d_chkin", { h: Math.floor(m / 60), m: m % 60 }); }
 }
 setInterval(() => d.points !== undefined && render(), 60000);
-async function credit(pts, extra = {}) {
+// Task history (Settings mein dikhta hai) — fail ho to earning nahi rukegi.
+function logActivity(type, label, points) {
+  try {
+    addDoc(collection(db, "activity"), { uid, type, label, points: Math.round(points) || 0, createdAt: serverTimestamp() }).catch(() => {});
+  } catch (e) {}
+}
+async function credit(pts, extra = {}, act = null) {
   const t = today(), tp = (d.todayDate === t ? d.todayPoints : 0) + pts, earned = (d.earned || 0) + pts;
   await updateDoc(doc(db, "users", uid), { points: increment(pts), todayPoints: tp, todayDate: t, earned: increment(pts), ...extra });
   setDoc(doc(db, "leaderboard", uid), { name: (d.name || "User").split(" ")[0], earned }).catch(() => {});
+  if (act) logActivity(act.type, act.label, pts);
 }
 $("chkBtn").onclick = async () => {
   if (!ready()) return;
-  try { await credit(S.dailyBonus, { lastCheckin: Date.now() }); toast(tx("d_chkok", { p: S.dailyBonus })); } catch (e) { toast("Error: " + e.code); }
+  try { await credit(S.dailyBonus, { lastCheckin: Date.now() }, { type: "checkin", label: "Daily check-in" }); toast(tx("d_chkok", { p: S.dailyBonus })); } catch (e) { toast("Error: " + e.code); }
 };
 $("copy").onclick = () => { navigator.clipboard.writeText($("ref").value); toast(tx("d_copied")); };
 

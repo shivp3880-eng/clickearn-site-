@@ -3,3 +3,16 @@
 .tabs{overflow-x:hidden}
 .tabs .btn{flex:1 1 0;min-width:0;padding:10px 4px;font-size:.8rem;white-space:nowrap}
 .tabs .btn .mi{font-size:17px}
+
+/* Watch & Earn near-fullscreen + Settings activity history */
+#sv{padding:12px 10px}
+#sv .ow-wall{margin:10px -10px -12px;border-left:0;border-right:0;border-bottom:0;border-radius:0 0 var(--radius) var(--radius)}
+#sv .ow-wall iframe{height:max(560px,calc(100dvh - 210px))}
+.act-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--glass-line)}
+.act-row:last-child{border-bottom:0}
+.act-ico{width:38px;height:38px;margin:0;flex:none}
+.act-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.act-main b{font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.act-main small{color:var(--mut);font-size:.78rem}
+.act-pts{color:var(--ok,#3ddc97);white-space:nowrap}
+.act-pts.neg{color:#ff7a7a}

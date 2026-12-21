@@ -49,9 +49,8 @@
 
 <section class="pane on card" id="sv">
  <div class="ow-hero">
-  <div class="rw" style="align-items:flex-start"><div class="ico" style="background:linear-gradient(150deg,#7C3AED,#4B1DA8)"><span class="mi">smart_display</span></div><h3 style="flex:1;margin:0 10px">Video Dekho, Points Kamao</h3><span class="chip g">Surveys · Games · Videos</span></div>
-  <p class="mut" style="margin-top:12px">Survey, game aur video offers poore karo — bade points seedha tumhare balance mein judenge. 100 points = ₹1.</p>
-  <p class="ow-note">Offer poora karne par points apne aap jud jayenge. Kuch offers mein thoda time lag sakta hai. Agar advertiser completion reject kare to points wapas bhi ho sakte hain.</p>
+  <div class="rw" style="align-items:center"><div class="ico" style="background:linear-gradient(150deg,#7C3AED,#4B1DA8);width:36px;height:36px;margin:0"><span class="mi">smart_display</span></div><h3 style="flex:1;margin:0 10px;font-size:1.02rem">Video Dekho, Points Kamao</h3><span class="chip g">Surveys · Games · Videos</span></div>
+  <p class="ow-note" style="margin-top:8px">Offer poora karne par points apne aap balance mein judenge · 100 points = ₹1 · Kuch offers mein time lag sakta hai, reject hone par points wapas bhi ho sakte hain.</p>
  </div>
  <div class="ow-wall" id="owWall">
   <div class="slot ow-loading" id="owLoading">Offers load ho rahe hain…</div>
@@ -96,7 +95,7 @@
 import { db, SETTINGS as S } from "./firebase-config.js";
 import { requireUser, logout, today, toast, paintAvatar } from "./common.js";
 import { tx, applyLang } from "./i18n.js";
-import { doc, onSnapshot, updateDoc, setDoc, increment, arrayUnion } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { doc, onSnapshot, updateDoc, setDoc, increment, arrayUnion, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const $ = id => document.getElementById(id);
 applyLang();
 const RATE = { adReward: S.adReward, spinScale: 1, quizPerCorrect: S.quizPerCorrect };
@@ -149,10 +148,18 @@ function render() {
   if (d.quizDate === today()) { $("quizInfo").textContent = tx("e_qdone"); $("quizBox").innerHTML = ""; }
   else if (!quizRunning) { $("quizInfo").textContent = tx("e_qinfo", { n: RATE.quizPerCorrect }); $("quizBox").innerHTML = '<button class="btn" id="qStart" style="width:100%">' + tx("e_qstart") + '</button>'; $("qStart").onclick = startQuiz; }
 }
-async function credit(pts, extra = {}) {
+// Task history (Settings mein dikhta hai). Record fail ho jaye to bhi
+// points/earning kabhi nahi rukni chahiye — isliye fire-and-forget.
+function logActivity(type, label, points) {
+  try {
+    addDoc(collection(db, "activity"), { uid, type, label, points: Math.round(points) || 0, createdAt: serverTimestamp() }).catch(() => {});
+  } catch (e) {}
+}
+async function credit(pts, extra = {}, act = null) {
   const t = today(), tp = (d.todayDate === t ? d.todayPoints : 0) + pts, earned = (d.earned || 0) + pts;
   await updateDoc(doc(db, "users", uid), { points: increment(pts), todayPoints: tp, todayDate: t, earned: increment(pts), ...extra });
   setDoc(doc(db, "leaderboard", uid), { name: (d.name || "User").split(" ")[0], earned }).catch(() => {});
+  if (act) logActivity(act.type, act.label, pts);
 }
 
 // Tabs (Home ke links #ads, #spin, #quiz, #sv se seedha khulte hain)
@@ -199,7 +206,7 @@ function closeOverlay(msg) {
 async function finishAdReward() {
   try {
     const pts = RATE.adReward || S.adReward;
-    await credit(pts, { tasks: increment(1) });
+    await credit(pts, { tasks: increment(1) }, { type: "ad", label: "Ad dekha" });
     setDoc(doc(db, "stats", "global"), { totalTasks: increment(1) }, { merge: true }).catch(() => {});
     const s = adState(); localStorage.setItem(adKey(), JSON.stringify({ d: today(), n: s.n + 1, t: Date.now() }));
     closeOverlay(tx("e_adgot", { n: pts }));
@@ -285,7 +292,7 @@ function doSpin() {
     let needAd = false;
     try {
       const used = d.spinDate === today() ? (d.spinCount || 0) : 0;
-      await credit(SEG[i], { spinDate: today(), spinCount: used + 1, tasks: increment(1) });
+      await credit(SEG[i], { spinDate: today(), spinCount: used + 1, tasks: increment(1) }, { type: "spin", label: "Lucky Spin" });
       setDoc(doc(db, "stats", "global"), { totalTasks: increment(1) }, { merge: true }).catch(() => {});
       const st = spinState(), nn = st.n + 1; needAd = nn % SPIN_AD_EVERY === 0; saveSpin(nn, needAd);
       toast(tx("e_spinwin", { n: SEG[i] }));
@@ -347,8 +354,8 @@ async function answer(k) {
   quizRunning = false;
   const pts = score * RATE.quizPerCorrect;
   try {
-    try { await credit(pts, { quizDate: today(), quizSeen: arrayUnion(...seenNow) }); }
-    catch (e) { if (e.code !== "permission-denied") throw e; await credit(pts, { quizDate: today() }); }
+    try { await credit(pts, { quizDate: today(), quizSeen: arrayUnion(...seenNow) }, { type: "quiz", label: "Daily Quiz (" + score + "/" + QS.length + " sahi)" }); }
+    catch (e) { if (e.code !== "permission-denied") throw e; await credit(pts, { quizDate: today() }, { type: "quiz", label: "Daily Quiz (" + score + "/" + QS.length + " sahi)" }); }
     toast(tx("e_qfin", { n: pts }));
   } catch (e) { toast("Error: " + (e.code || e.message || String(e))); }
   $("quizBox").innerHTML = `<div class="big">${tx("e_qscore", { a: score, b: QS.length })}</div>`; $("quizInfo").textContent = tx("e_qagain");

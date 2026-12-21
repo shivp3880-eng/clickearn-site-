@@ -26,6 +26,10 @@
 <div class="srow"><span class="mut" data-i18n="s_earned">Total earned</span><b id="er">0 pts</b></div>
 <div class="srow"><span class="mut" data-i18n="s_ref">Referral code</span><b id="rc">-</b></div></div>
 
+<div class="card" style="margin-top:14px"><h3><span class="mi" style="color:var(--y)">history</span> Meri Activity / Task History</h3>
+<p class="mut" style="font-size:.85rem;margin:4px 0 6px">Survey/offer, spin, ad, quiz aur check-in — sab completed task yahan dikhenge.</p>
+<div id="actList"><p class="mut" style="font-size:.9rem">History load ho rahi hai…</p></div></div>
+
 <div class="card" style="margin-top:14px"><h3><span class="mi" style="color:var(--y)">language</span> <span data-i18n="s_lang">Bhasha / Language</span></h3>
 <p class="mut" data-i18n="s_langp">Apni pasand ki bhasha chuno</p>
 <div id="langs"></div></div>
@@ -57,7 +61,7 @@
 import { db } from "./firebase-config.js";
 import { requireUser, logout, toINR, toast, paintAvatar } from "./common.js";
 import { tx, applyLang, setLang, getLang, LANGS } from "./i18n.js";
-import { doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { doc, onSnapshot, collection, query, where, orderBy, limit, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const $ = id => document.getElementById(id);
 applyLang();
 function drawLangs() {
@@ -66,7 +70,68 @@ function drawLangs() {
 drawLangs();
 $("langs").onclick = e => { const b = e.target.closest("button"); if (!b) return; setLang(b.dataset.l); drawLangs(); toast(tx("s_saved")); };
 $("lo").onclick = logout;
+
+// ===== Task History: activity (ad/spin/quiz/check-in) + offerTransactions
+// (survey/game/video offers, server ledger) merge karke latest 50. =====
+const ACT_ICON = { ad: "smart_display", spin: "casino", quiz: "quiz", checkin: "event_available", offer: "fact_check" };
+const escH = t => String(t ?? "").replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
+const actTime = ts => {
+  const dt = ts && ts.toDate ? ts.toDate() : null;
+  if (!dt) return "";
+  return dt.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true });
+};
+async function fetchMine(coll, uid) {
+  // Pehle ordered (index ho to), warna bina order ke laakar yahi sort karenge.
+  try {
+    const snap = await getDocs(query(collection(db, coll), where("uid", "==", uid), orderBy("createdAt", "desc"), limit(60)));
+    return snap.docs;
+  } catch (e) {
+    const snap = await getDocs(query(collection(db, coll), where("uid", "==", uid), limit(200)));
+    return snap.docs;
+  }
+}
+async function loadActivity(uid) {
+  const box = $("actList");
+  try {
+    const [actDocs, offerDocs] = await Promise.all([
+      fetchMine("activity", uid).catch(() => []),
+      fetchMine("offerTransactions", uid).catch(() => [])
+    ]);
+    const rows = [];
+    for (const docSnap of actDocs) {
+      const a = docSnap.data() || {};
+      rows.push({ type: a.type || "offer", label: a.label || "Task", points: Number(a.points) || 0, at: a.createdAt });
+    }
+    for (const docSnap of offerDocs) {
+      const o = docSnap.data() || {};
+      const pts = Number(o.points) || 0;
+      if (o.status === "credited" && pts > 0) {
+        rows.push({ type: "offer", label: o.offerName || "Survey / Offer", points: pts, at: o.createdAt });
+      } else if (pts < 0 && (o.status === "reversed" || docSnap.id.endsWith("_reversal"))) {
+        // Sirf reversal wali row dikhao; original row bhi 'reversed' ho jati
+        // hai, use dikhaya to ek hi offer do baar gin liya jayega.
+        rows.push({ type: "offer", label: (o.offerName || "Survey / Offer") + " — points wapas", points: pts, at: o.createdAt });
+      }
+      // held/orphan/reversed-no-credit rows user ko nahi dikhayi jati.
+    }
+    rows.sort((x, y) => ((y.at && y.at.toMillis ? y.at.toMillis() : 0) - (x.at && x.at.toMillis ? x.at.toMillis() : 0)));
+    const top = rows.slice(0, 50);
+    if (!top.length) {
+      box.innerHTML = '<p class="mut" style="font-size:.9rem">Abhi koi completed task nahi hai. Earn page par survey, spin, ad ya quiz poora karo — yahan dikhega.</p>';
+      return;
+    }
+    box.innerHTML = top.map(r => {
+      const neg = r.points < 0;
+      return '<div class="act-row"><span class="ico act-ico"><span class="mi">' + (ACT_ICON[r.type] || "stars") + '</span></span>'
+        + '<span class="act-main"><b>' + escH(r.label) + '</b><small>' + escH(actTime(r.at)) + '</small></span>'
+        + '<b class="act-pts' + (neg ? " neg" : "") + '">' + (neg ? "" : "+") + r.points.toLocaleString("en-IN") + ' pts</b></div>';
+    }).join("");
+  } catch (e) {
+    box.innerHTML = '<p class="mut" style="font-size:.9rem">History abhi load nahi ho payi. Page refresh karke dekho.</p>';
+  }
+}
 requireUser(u => {
+  loadActivity(u.uid);
   $("nm").textContent = u.displayName || (u.email || "").split("@")[0]; $("em").textContent = u.email || ""; paintAvatar($("av"), u);
   onSnapshot(doc(db, "users", u.uid), s => {
     const d = s.data() || {};
