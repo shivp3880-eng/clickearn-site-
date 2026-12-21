@@ -176,7 +176,7 @@ const AD_ID = "476012";
 const AD_COOLDOWN = 12;     // ads ke beech second
 const AD_DAILY = 100;       // roz max ads
 const AD_MIN_VIEW = 3;      // itne second dekhna zaroori
-const AD_FIND_MAX = 15000;  // ad na aaye to itne ms baad band
+const AD_FIND_MAX = 10000;  // ad na aaye to itne ms baad band
 const AD_AUTO_PAY = 60000;  // ad itni der khula rahe aur band na ho to points de kar band
 const SPIN_AD_EVERY = 2;
 let adBusy = false, adWatch, adObs = null, adMode = "reward", pendingSpin = null;
@@ -249,7 +249,7 @@ function openAd(mode) {
     }
     else if (!ad && !shownAt && !cancelShown && now - t0 > 4000) { cancelShown = true; $("ovCancel").hidden = false; }
     else if (!ad && !shownAt && !retried && now - t0 > 8000) { retried = true; $("ovMsg").textContent = tx("e_adfind"); $("ovSlot").innerHTML = ""; injectAd(); }
-    else if (!ad && !shownAt && now - t0 > AD_FIND_MAX) closeOverlay(tx("e_adnone"));
+    else if (!ad && !shownAt && now - t0 > AD_FIND_MAX) { closeOverlay("Ad abhi nahi aa raha — survey/game se points kamao, wahan bade points milte hain"); show("sv"); }
     else if (ad && shownAt && now - shownAt > AD_AUTO_PAY) { clearInterval(adWatch); if (adObs) { adObs.disconnect(); adObs = null; } done(); }
   }, 150);
 }
