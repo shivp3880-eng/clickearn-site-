@@ -21,13 +21,13 @@
 <div class="cap" data-i18n="e_hub">Earning hub</div><h2 style="margin:2px 0 14px;font-size:1.5rem" data-i18n="e_title">Task Chuno aur Kamao</h2>
 
 <div class="tabs" id="tabs">
- <button class="btn on" data-t="ads"><span class="mi">smart_display</span><span data-i18n="e_t_ads">Ads</span></button>
+ <button class="btn on" data-t="sv"><span class="mi">smart_display</span><span>Watch &amp; Earn</span></button>
+ <button class="btn" data-t="ads"><span class="mi">smart_display</span><span data-i18n="e_t_ads">Ads</span></button>
  <button class="btn" data-t="spin"><span class="mi">casino</span><span data-i18n="e_t_spin">Spin</span></button>
  <button class="btn" data-t="quiz"><span class="mi">quiz</span><span data-i18n="e_t_quiz">Quiz</span></button>
- <button class="btn" data-t="sv"><span class="mi">smart_display</span><span>Watch &amp; Earn</span></button>
 </div>
 
-<section class="pane on card" id="ads">
+<section class="pane card" id="ads">
  <div class="rw" style="align-items:flex-start"><div class="ico" style="background:#4B1DA8"><span class="mi">videocam</span></div><h3 style="flex:1;margin:0 10px" data-i18n="e_adt">Ad dekho, points kamao</h3><span class="chip g" id="adRw">+0 pts</span></div>
  <div class="info" style="margin-top:14px" data-i18n="e_adi">Start Ad dabao aur ad dekho.</div>
  <div style="height:14px"></div>
@@ -47,14 +47,13 @@
  <div id="quizBox"></div>
 </section>
 
-<section class="pane card" id="sv">
+<section class="pane on card" id="sv">
  <div class="ow-hero">
   <div class="rw" style="align-items:flex-start"><div class="ico" style="background:linear-gradient(150deg,#7C3AED,#4B1DA8)"><span class="mi">smart_display</span></div><h3 style="flex:1;margin:0 10px">Video Dekho, Points Kamao</h3><span class="chip g">Surveys · Games · Videos</span></div>
   <p class="mut" style="margin-top:12px">Survey, game aur video offers poore karo — bade points seedha tumhare balance mein judenge. 100 points = ₹1.</p>
-  <button class="btn y ow-open" id="owOpen" type="button"><span class="mi">play_arrow</span><span>Offers Kholo</span></button>
   <p class="ow-note">Offer poora karne par points apne aap jud jayenge. Kuch offers mein thoda time lag sakta hai. Agar advertiser completion reject kare to points wapas bhi ho sakte hain.</p>
  </div>
- <div class="ow-wall" id="owWall" hidden>
+ <div class="ow-wall" id="owWall">
   <div class="slot ow-loading" id="owLoading">Offers load ho rahe hain…</div>
   <iframe id="owFrame" title="Watch &amp; Earn offers" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen" hidden></iframe>
  </div>
@@ -109,19 +108,16 @@ $("adRw").textContent = "+" + RATE.adReward + " pts";
 const OFFERWALL_PUBLIC_KEY = "25cf3270c075b7648b2427db79cd9222";
 let owLoaded = false;
 function openOfferwall() {
-  if (!uid) return toast("Ek second, login load ho raha hai…");
+  if (!uid) return;
   if (OFFERWALL_PUBLIC_KEY.startsWith("__")) return toast("Offers jald aa rahe hain");
   const wall = $("owWall"), frame = $("owFrame"), loading = $("owLoading");
   wall.hidden = false;
-  $("owOpen").querySelector("span:last-child").textContent = "Offers khule hain";
-  wall.scrollIntoView({ behavior: "smooth", block: "start" });
   if (owLoaded) return;
   owLoaded = true;
   frame.onload = () => { loading.hidden = true; frame.hidden = false; };
   frame.src = "https://offerwall.gg/wall/" + encodeURIComponent(OFFERWALL_PUBLIC_KEY) + "?userId=" + encodeURIComponent(uid);
   setTimeout(() => { if (frame.hidden) loading.textContent = "Offers load hone mein time lag raha hai — internet check karke page refresh karo."; }, 20000);
 }
-$("owOpen").onclick = openOfferwall;
 // Admin panel se set kiye gaye live rates (CPM ke hisaab se). Doc na ho to config ki default values chalti hain.
 function startRates() { onSnapshot(doc(db, "config", "rates"), s => {
   const r = s.data(); if (!r) return;
@@ -135,6 +131,7 @@ function startRates() { onSnapshot(doc(db, "config", "rates"), s => {
 let uid, d = {}, busy = false, quizRunning = false;
 requireUser(u => {
   uid = u.uid; paintAvatar($("av"), u); startRates();
+  if ($("sv").classList.contains("on")) openOfferwall();
   document.querySelectorAll("iframe[data-src]").forEach(f => {
     if (f.dataset.src) { f.src = f.dataset.src.replace("{uid}", uid); f.hidden = false; f.nextElementSibling?.remove(); }
   });
@@ -162,6 +159,7 @@ async function credit(pts, extra = {}) {
 function show(t) {
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
   document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === t));
+  if (t === "sv") openOfferwall();
 }
 $("tabs").onclick = e => { const t = e.target.closest("button")?.dataset.t; if (t) { show(t); history.replaceState(null, "", "#" + t); } };
 if (document.getElementById(location.hash.slice(1))?.classList.contains("pane")) show(location.hash.slice(1));
