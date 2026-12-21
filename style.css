@@ -29,3 +29,12 @@ body.owfs #sv .ow-wall{border:none;border-radius:0;height:100%}
 body.owfs #sv .ow-wall iframe{height:calc(100dvh - 92px);width:100%}
 #owClose{display:none}
 body.owfs #owClose{display:flex;position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:70;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(20,16,45,.75);color:#fff;font-size:17px;align-items:center;justify-content:center;backdrop-filter:blur(10px)}
+
+/* earn: sab option pure page par, profile upar + taskbar neeche */
+body.earnpage .cap,body.earnpage h2{display:none}
+body.earnpage .wrap{padding-top:10px}
+body.earnpage .pane.on{min-height:calc(100dvh - 245px)}
+body.earnpage #sv{position:static;padding:0}
+body.earnpage #sv .ow-wall{height:calc(100dvh - 245px);border-radius:18px}
+body.earnpage #sv .ow-wall iframe{height:100%;width:100%}
+#owClose{display:none!important}
