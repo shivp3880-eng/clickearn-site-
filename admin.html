@@ -254,6 +254,29 @@ async function copyText(text, msg) {
   catch (e) { prompt("Copy karo:", text); }
 }
 
+
+// ---------- USER EMAIL NOTIFICATION ----------
+// Admin action ho jane ke baad user ke Gmail par khabar bhejo. Ye
+// fire-and-forget hai: email fail ho jaye to bhi action wapas nahi hota,
+// sirf ek chhota warning toast aata hai. Recipient ka email worker khud
+// Firestore se leta hai, yahan se sirf uid/action/details jaate hain
+// (delete mein email/name bhi, kyunki doc ud chuka hota hai).
+const NOTIFY_URL = "https://clickearn-postback.dookai79.workers.dev/notify-user-action";
+async function notifyUser(payload) {
+  try {
+    const idToken = await auth.currentUser.getIdToken();
+    const r = await fetch(NOTIFY_URL, {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ ...payload, idToken }), keepalive: true });
+    const data = await r.json().catch(() => null);
+    if (!r.ok || (data && data.ok === false)) throw new Error("notify failed");
+    return data;
+  } catch (e) {
+    toast("⚠️ Kaam ho gaya, par user ko email nahi gaya");
+    return null;
+  }
+}
+
 // ---------- ADMIN AUTH ----------
 const IDLE_MS = 30 * 60 * 1000;
 let started = false, idleT;
@@ -421,6 +444,7 @@ $("userList").onclick = async e => {
       await updateDoc(doc(db, "users", id), n > 0 ? { points: increment(n), earned: increment(n) } : { points: increment(n) });
       audit("points_adjust", id, who + " " + (n > 0 ? "+" : "") + n + " pts");
       toast("Ho gaya: " + (n > 0 ? "+" : "") + n + " points");
+      notifyUser({ action: "points_adjust", uid: id, delta: n });
     }
     if (act === "setpts") {
       const v = prompt(who + " ka balance kitne points karna hai? (abhi " + num(u.points) + " hai)", String(num(u.points)));
@@ -431,12 +455,14 @@ $("userList").onclick = async e => {
       await updateDoc(doc(db, "users", id), { points: n });
       audit("points_set", id, who + " balance " + num(u.points) + " -> " + n);
       toast("Balance set ho gaya");
+      notifyUser({ action: "points_set", uid: id });
     }
     if (act === "zero") {
       if (!confirm(who + " ke saare points (" + num(u.points) + ") zero kar dein?")) return;
       await updateDoc(doc(db, "users", id), { points: 0 });
       audit("points_zero", id, who + " ke " + num(u.points) + " pts zero");
       toast("Points zero ho gaye");
+      notifyUser({ action: "points_zero", uid: id });
     }
     if (act === "rename") {
       const v = prompt(who + " ka naya naam likho:", u.name || "");
@@ -447,6 +473,7 @@ $("userList").onclick = async e => {
       await updateDoc(doc(db, "users", id), { name });
       audit("rename", id, (u.name || "-") + " -> " + name);
       toast("Naam badal gaya");
+      notifyUser({ action: "rename", uid: id, newName: name });
     }
     if (act === "note") {
       const v = prompt(who + " ke liye apna note likho (ye sirf tumhe dikhega):", u.adminNote || "");
@@ -474,12 +501,14 @@ $("userList").onclick = async e => {
       await updateDoc(doc(db, "users", id), { banned: true, banReason: reason.trim().slice(0, 200), bannedAt: serverTimestamp() });
       audit("ban", id, who + ": " + reason.trim());
       toast("User ban ho gaya");
+      notifyUser({ action: "ban", uid: id, reason: reason.trim() });
     }
     if (act === "unban") {
       if (!confirm(who + " ka ban hata dein?")) return;
       await updateDoc(doc(db, "users", id), { banned: false, banReason: "", bannedAt: null });
       audit("unban", id, who);
       toast("Ban hat gaya");
+      notifyUser({ action: "unban", uid: id });
     }
     if (act === "viewact") {
       $("actUid").value = id;
@@ -495,10 +524,12 @@ $("userList").onclick = async e => {
       if (!confirm("⚠️ " + who + " ko hamesha ke liye DELETE kar dein?\nUska balance (" + num(u.points) + " pts) aur saara data chala jayega. Ye wapas nahi aayega.")) return;
       const typed = prompt("Pakka karne ke liye user ka naam type karo:\n" + (u.name || ""), "");
       if (typed === null || typed.trim() !== (u.name || "").trim()) return toast("Naam match nahi hua, delete cancel");
+      const delEmail = u.email || "", delName = u.name || "", delBalance = num(u.points);
       await deleteDoc(doc(db, "users", id));
       try { await deleteDoc(doc(db, "leaderboard", id)); } catch (e2) {}
-      audit("delete_user", id, who + " (" + (u.email || "") + ") balance " + num(u.points));
+      audit("delete_user", id, who + " (" + delEmail + ") balance " + delBalance);
       toast("User delete ho gaya. Dhyaan do: uska login account ab bhi hai, woh phir join kar sakta hai.");
+      notifyUser({ action: "delete_user", uid: id, email: delEmail, name: delName, balance: delBalance });
     }
   } catch (err) {
     toast("Error: " + (err.code || err.message) + " (naye rules publish kiye hain?)");
@@ -522,6 +553,11 @@ $("bulkBonus").onclick = async () => {
     }
     audit("bulk_bonus", "all", users.length + " users ko " + n + " pts each");
     toast("Sab ko " + n + " bonus points mil gaye 🎁");
+    notifyUser({ action: "bulk_bonus", points: n }).then(data => {
+      if (data && (data.failed > 0 || data.truncated))
+        toast("📧 Email: " + data.sent + " gaye, " + data.failed + " fail" +
+          (data.truncated ? " (250 se zyada users the, baaki ko nahi gaya)" : ""));
+    });
   } catch (err) {
     toast("Error: " + (err.code || err.message));
   }
@@ -587,6 +623,7 @@ $("wList").onclick = async e => {
       if (!done) return toast("Ye request pehle hi ho chuki hai");
       audit("withdraw_paid", w.uid || id, (w.name || "") + " ₹" + w.amount);
       toast("Paid ho gaya + homepage list mein jud gaya");
+      if (w.uid) notifyUser({ action: "withdraw_paid", uid: w.uid, amount: num(w.amount) });
     }
     if (act === "rej") {
       if (!confirm((w.name || "") + " ki ₹" + w.amount + " request REJECT kar dein?\n" + num(w.points) + " points user ko wapas mil jayenge.")) return;
@@ -607,6 +644,7 @@ $("wList").onclick = async e => {
       if (!done) return toast("Ye request pehle hi ho chuki hai, points dobara wapas nahi gaye");
       audit("withdraw_rejected", w.uid || id, (w.name || "") + " ₹" + w.amount + " refund " + num(w.points) + " pts");
       toast("Reject ho gaya, points wapas mil gaye");
+      if (w.uid) notifyUser({ action: "withdraw_rejected", uid: w.uid, amount: num(w.amount), refundPoints: num(w.points) });
     }
     if (act === "del") {
       if (!confirm("Ye withdrawal request delete kar dein?\nDhyaan do: points wapas NAHI milenge. Points wapas dene hain to pehle Reject karo.")) return;

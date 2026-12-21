@@ -69,10 +69,24 @@ $("form").onsubmit = async e => {
   if (pts > (d.points || 0)) return toast(tx("w_lowbal"));
   try {
     const b = writeBatch(db);
-    b.set(doc(collection(db, "withdrawals")), { uid, name: d.name, email: d.email, upi, amount: amt, points: pts, status: "Pending", createdAt: serverTimestamp() });
+    const wRef = doc(collection(db, "withdrawals"));
+    b.set(wRef, { uid, name: d.name, email: d.email, upi, amount: amt, points: pts, status: "Pending", createdAt: serverTimestamp() });
     b.update(doc(db, "users", uid), { points: increment(-pts) });
     await b.commit();
     e.target.reset(); toast(tx("w_sent"));
+    // Gmail alert to admin — fire-and-forget, kabhi withdrawal ko roke nahi.
+    // Fail ho to ek baar phir try; duplicate mail worker khud rok deta hai.
+    (async () => {
+      for (let i = 0; i < 2; i++) {
+        try {
+          const r = await fetch("https://clickearn-postback.dookai79.workers.dev/notify-withdrawal", {
+            method: "POST", headers: { "content-type": "application/json" },
+            body: JSON.stringify({ id: wRef.id }), keepalive: true });
+          if (r.ok) return;
+        } catch (err) { /* chup-chaap retry */ }
+        await new Promise(r => setTimeout(r, 3000));
+      }
+    })();
   } catch (err) { toast("Error: " + err.code); }
 };
 </script></body></html>
