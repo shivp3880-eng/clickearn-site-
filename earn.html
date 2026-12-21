@@ -48,6 +48,7 @@
 </section>
 
 <section class="pane on card" id="sv">
+ <button id="owClose" type="button" aria-label="Band karo">✕</button>
  <div class="ow-wall" id="owWall">
   <div class="slot ow-loading" id="owLoading">Offers load ho rahe hain…</div>
   <iframe id="owFrame" title="Watch &amp; Earn offers" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe>
@@ -162,8 +163,11 @@ async function credit(pts, extra = {}, act = null) {
 function show(t) {
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
   document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === t));
+  document.body.classList.toggle("owfs", t === "sv");
   if (t === "sv") openOfferwall();
 }
+document.body.classList.add("owfs");
+$("owClose").onclick = () => show("ads");
 $("tabs").onclick = e => { const t = e.target.closest("button")?.dataset.t; if (t) { show(t); history.replaceState(null, "", "#" + t); } };
 if (document.getElementById(location.hash.slice(1))?.classList.contains("pane")) show(location.hash.slice(1));
 

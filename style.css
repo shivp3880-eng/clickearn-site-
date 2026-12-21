@@ -21,3 +21,11 @@
 #sv{padding:0;background:none;border:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 #sv .ow-wall{margin:0;border-radius:18px}
 #sv .ow-wall iframe{height:max(600px,calc(100dvh - 235px))}
+
+/* watch true fullscreen: profile se neeche tak */
+body.owfs .hd,body.owfs .cap,body.owfs h2,body.owfs .tabs,body.owfs #bannerAd{display:none!important}
+body.owfs #sv{position:fixed;inset:0;z-index:40;padding:0;margin:0}
+body.owfs #sv .ow-wall{border:none;border-radius:0;height:100%}
+body.owfs #sv .ow-wall iframe{height:calc(100dvh - 92px);width:100%}
+#owClose{display:none}
+body.owfs #owClose{display:flex;position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:70;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(20,16,45,.75);color:#fff;font-size:17px;align-items:center;justify-content:center;backdrop-filter:blur(10px)}
