@@ -12,8 +12,6 @@
 <link rel="dns-prefetch" href="https://bauval.org">
 <link rel="dns-prefetch" href="https://araplhn.org">
 <style>iframe:not([data-src]){background:transparent!important;border-radius:0!important;box-shadow:none!important}</style>
-<link rel="preconnect" href="https://js.onclckmn.com" crossorigin>
-<link rel="preload" as="script" href="https://js.onclckmn.com/static/onclicka.js">
 <style>.ovspin{width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#FFB300;animation:ovrot .8s linear infinite;margin:0 auto 14px}@keyframes ovrot{to{transform:rotate(360deg)}}#ovLoad{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#eee;z-index:4;pointer-events:none}#ovCancel{position:absolute;top:64px;right:12px;z-index:7;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 16px;font:600 .9rem inherit;cursor:pointer}@media (prefers-reduced-motion:reduce){.ovspin{animation:none}}</style>
 <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined&display=swap" rel="stylesheet"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=6"><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="preconnect" href="https://offerwall.gg" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"><link rel="prefetch" href="dashboard.html"><link rel="prefetch" href="withdraw.html"><link rel="prefetch" href="settings.html"></head>
 <body class="app earnpage"><div class="wrap">
@@ -233,33 +231,19 @@ function show(t) {
 $("tabs").onclick = e => { const t = e.target.closest("button")?.dataset.t; if (t) { show(t); history.replaceState(null, "", "#" + t); } };
 if (document.getElementById(location.hash.slice(1))?.classList.contains("pane")) show(location.hash.slice(1));
 
-// ===== Ads: OnClickA out-stream ad overlay mein =====
-// Points tabhi milte hain jab asli ad (video/iframe) dikhe, kam se kam AD_MIN_VIEW second chale, aur ad ke apne Close se band ho.
-const AD_SRC = "https://js.onclckmn.com/static/onclicka.js";
-const AD_ID = "476012";
+// ===== Ads: Adsterra Smartlink (alag tab mein khulta hai) =====
 const AD_COOLDOWN = 12;     // ads ke beech second
 const AD_DAILY = 100;       // roz max ads
-const AD_MIN_VIEW = 3;      // itne second dekhna zaroori
-const AD_FIND_MAX = 10000;  // ad na aaye to itne ms baad band
-const AD_AUTO_PAY = 60000;  // ad itni der khula rahe aur band na ho to points de kar band
 const SPIN_AD_EVERY = 2;
-let adBusy = false, adWatch, adObs = null, adMode = "reward", pendingSpin = null;
+let adBusy = false, adWatch, adMode = "reward", pendingSpin = null;
 const adKey = () => "ce_ad_" + uid;
 const spinKey = () => "ce_spin_" + uid;
 const adState = () => { try { const s = JSON.parse(localStorage.getItem(adKey())); return s && s.d === today() ? s : { d: today(), n: 0, t: 0 }; } catch (e) { return { d: today(), n: 0, t: 0 }; } };
 const spinState = () => { try { const s = JSON.parse(localStorage.getItem(spinKey())); return s && s.d === today() ? s : { d: today(), n: 0 }; } catch (e) { return { d: today(), n: 0 }; } };
 const saveSpin = (n, need) => localStorage.setItem(spinKey(), JSON.stringify({ d: today(), n, need: !!need }));
 const spinNeedsAd = st => (st.need !== undefined ? st.need : (st.n > 0 && st.n % SPIN_AD_EVERY === 0));
-// Asli ad element: iframe/video/canvas/img jo sach mein dikh raha ho. Khaali wrapper se points nahi milenge.
-const findAd = () => {
-  for (const el of $("ovSlot").querySelectorAll("iframe,video,canvas,img")) {
-    const r = el.getBoundingClientRect();
-    if (r.width > 100 && r.height > 60) return el;
-  }
-  return null;
-};
 function closeOverlay(msg) {
-  clearInterval(adWatch); if (adObs) { adObs.disconnect(); adObs = null; }
+  clearInterval(adWatch);
   $("ovCancel").hidden = true;
   $("adov").hidden = true; $("ovSlot").innerHTML = "";
   adBusy = false; $("adStart").disabled = false; $("spinBtn").disabled = busy;
@@ -279,13 +263,6 @@ function finishAdSpin() {
   const s = adState(); localStorage.setItem(adKey(), JSON.stringify({ d: today(), n: s.n + 1, t: Date.now() }));
   closeOverlay();
   if (typeof pendingSpin === "function") { const fn = pendingSpin; pendingSpin = null; fn(); }
-}
-function injectAd() {
-  const sc = document.createElement("script");
-  sc.async = true; sc.fetchPriority = "high"; sc.src = AD_SRC; sc.dataset.admpid = AD_ID;
-  sc.onload = () => { if (adBusy && !findAd()) $("ovMsg").textContent = tx("e_adfind"); };
-  sc.onerror = () => { if (adBusy) closeOverlay(tx("e_adblock")); };
-  $("ovSlot").appendChild(sc);
 }
 const SMARTLINK = "https://araplhn.org/4/df8f68b891dcb917084b7e53fa75b811";
 function startAdCountdown() {
@@ -376,11 +353,6 @@ async function checkAdBlock() {
 setTimeout(checkAdBlock, 1500);
 
 $("ovCancel").onclick = () => { pendingSpin = null; closeOverlay(tx("e_adnone")); };
-// Warm-up: sirf script download pehle se (preload cache), ad tabhi chalega jab user Start/Spin dabayega — koi impression nahi banta.
-let adWarmed = false;
-const warmAd = () => { if (adWarmed) return; adWarmed = true; const l = document.createElement("link"); l.rel = "preload"; l.as = "script"; l.href = AD_SRC; document.head.appendChild(l); };
-["pointerdown", "touchstart", "mouseenter"].forEach(ev => { $("adStart").addEventListener(ev, warmAd, { passive: true }); $("spinBtn").addEventListener(ev, warmAd, { passive: true }); });
-if ("requestIdleCallback" in window) requestIdleCallback(warmAd, { timeout: 3000 }); else setTimeout(warmAd, 2500);
 
 // Spin — UNLIMITED, ad every 2 spins
 const BASE = [2, 3, 5, 8, 2, 3, 12, 5], N = BASE.length, A = 360 / N, cv = $("wheel"), cx = cv.getContext("2d");
