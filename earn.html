@@ -414,7 +414,7 @@ $("spinBtn").onclick = () => {
   // Logic: if n > 0 && n % 2 === 0 → need ad before this spin
   if (spinNeedsAd(st)) {
     pendingSpin = doSpin;
-    openAd("spin");
+    openAd("spin", true); // ad apne aap khulega, button nahi dabana padega
     return;
   }
   doSpin();
