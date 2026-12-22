@@ -356,7 +356,7 @@ setTimeout(checkAdBlock, 1500);
 $("ovCancel").onclick = () => { pendingSpin = null; closeOverlay(tx("e_adnone")); };
 
 // Spin — UNLIMITED, ad every 2 spins
-const BASE = [500, 3, 5, 8, 2, 3, 12, 5], N = BASE.length, A = 360 / N, cv = $("wheel"), cx = cv.getContext("2d");
+const BASE = [500, 8, 12, 20, 5, 8, 30, 12], N = BASE.length, A = 360 / N, cv = $("wheel"), cx = cv.getContext("2d");
 let SEG = BASE.slice();
 function setWheel() {
   SEG = BASE.map(v => v >= 500 ? 500 : Math.max(1, Math.round(v * RATE.spinScale)));
