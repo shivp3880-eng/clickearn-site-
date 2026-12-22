@@ -15,9 +15,9 @@
 <link rel="preconnect" href="https://js.onclckmn.com" crossorigin>
 <link rel="preload" as="script" href="https://js.onclckmn.com/static/onclicka.js">
 <style>.ovspin{width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#FFB300;animation:ovrot .8s linear infinite;margin:0 auto 14px}@keyframes ovrot{to{transform:rotate(360deg)}}#ovLoad{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#eee;z-index:4;pointer-events:none}#ovCancel{position:absolute;top:64px;right:12px;z-index:7;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 16px;font:600 .9rem inherit;cursor:pointer}@media (prefers-reduced-motion:reduce){.ovspin{animation:none}}</style>
-<link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined&display=swap" rel="stylesheet"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="preconnect" href="https://offerwall.gg" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"><link rel="prefetch" href="dashboard.html"><link rel="prefetch" href="withdraw.html"><link rel="prefetch" href="settings.html"></head>
+<link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined&display=swap" rel="stylesheet"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=4"><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="preconnect" href="https://offerwall.gg" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"><link rel="prefetch" href="dashboard.html"><link rel="prefetch" href="withdraw.html"><link rel="prefetch" href="settings.html"></head>
 <body class="app earnpage"><div class="wrap">
-<div class="hd"><div class="lg"><img src="logo.png" fetchpriority="high" alt="CE" width="42" height="42" decoding="async" onerror="this.style.display='none'"></div><div class="t"><b>ClickEarn<span style="color:var(--y)">India</span></b><small data-i18n="nav_earn">Earn</small></div><span class="chip"><span class="mi">monetization_on</span><span id="pts">0 pts</span></span><a class="av" id="av" href="settings.html" title="Settings"></a></div>
+<div class="hd"><div class="lg"><img src="logo.png?v=4" fetchpriority="high" alt="CE" width="42" height="42" decoding="async" onerror="this.style.display='none'"></div><div class="t"><b>ClickEarn<span style="color:var(--y)">India</span></b><small data-i18n="nav_earn">Earn</small></div><span class="chip"><span class="mi">monetization_on</span><span id="pts">0 pts</span></span><a class="av" id="av" href="settings.html" title="Settings"></a></div>
 <div class="cap" data-i18n="e_hub">Earning hub</div><h2 style="margin:2px 0 14px;font-size:1.5rem" data-i18n="e_title">Task Chuno aur Kamao</h2>
 
 <div class="tabs" id="tabs">
@@ -92,8 +92,8 @@
 
 <script type="module">
 import { db, SETTINGS as S } from "./firebase-config.js";
-import { requireUser, logout, today, toast, paintAvatar } from "./common.js";
-import { tx, applyLang } from "./i18n.js";
+import { requireUser, logout, today, toast, paintAvatar } from "./common.js?v=4";
+import { tx, applyLang } from "./i18n.js?v=4";
 import { doc, onSnapshot, updateDoc, setDoc, increment, arrayUnion, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const $ = id => document.getElementById(id);
 applyLang();
@@ -413,6 +413,4 @@ async function answer(k) {
 (function(){var done=false;function load(){if(done)return;done=true;var s=document.createElement('script');s.async=true;s.setAttribute('data-cfasync','false');s.src='https://bauval.org/14/7a680242d35138f77051c01f6d6053be';document.body.appendChild(s);}
 if('requestIdleCallback' in window){requestIdleCallback(load,{timeout:4000});}else{setTimeout(load,3500);}
 window.addEventListener('pointerdown',function(){setTimeout(load,1200);},{once:true,passive:true});})();</script>
-<script>/* Purana browser: module na chale to saaf message dikhao */
-setTimeout(function(){if(!window.__ceReady){var d=document.createElement('div');d.style.cssText='position:fixed;left:12px;right:12px;bottom:110px;z-index:999;background:#3b1478;color:#fff;padding:14px 16px;border-radius:16px;font:600 14px sans-serif;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.5)';d.textContent='Browser purana lag raha hai. Play Store se Chrome update karke phir kholo, website chal jayegi.';document.body.appendChild(d);}},6000);</script>
 </body></html>
