@@ -171,7 +171,6 @@ function startRates() { onSnapshot(doc(db, "config", "rates"), s => {
 let uid, d = {}, busy = false, quizRunning = false;
 requireUser(u => {
   uid = u.uid; paintAvatar($("av"), u); startRates();
-  setTimeout(() => { try { resumePendingAd(); } catch (err) {} }, 800);
   if ($("sv").classList.contains("on")) openOfferwall();
   document.querySelectorAll("iframe[data-src]").forEach(f => {
     if (f.dataset.src) { f.src = f.dataset.src.replace("{uid}", uid); f.hidden = false; f.nextElementSibling?.remove(); }
@@ -269,15 +268,16 @@ function injectAd() {
 }
 const SMARTLINK = "https://araplhn.org/4/df8f68b891dcb917084b7e53fa75b811";
 function startAdCountdown() {
-  let left = 10;
-  $("ovMsg").textContent = "Ad khul gaya hai — " + left + " second dekho, phir wapas aao, points mil jayenge";
-  clearInterval(adWatch);
-  adWatch = setInterval(() => {
-    left--;
-    if (left > 0) { $("ovMsg").textContent = "Ad khul gaya hai — " + left + " second dekho, phir wapas aao, points mil jayenge"; return; }
+  const endAt = Date.now() + 10000;
+  const tick = () => {
+    const left = Math.ceil((endAt - Date.now()) / 1000);
+    if (left > 0) { $("ovMsg").textContent = "Ad dusre tab mein khula hai — " + left + " second dekho, phir tab band karke wapas aao"; return; }
     clearInterval(adWatch);
     if (adMode === "spin") finishAdSpin(); else finishAdReward();
-  }, 1000);
+  };
+  tick();
+  clearInterval(adWatch);
+  adWatch = setInterval(tick, 300);
 }
 // Kuch phones par browser ad wali nayi window rok deta hai. Tab user ko
 // bada button dikhao — uske tap se ad pakka khulta hai, timer tabhi chalta hai.
@@ -320,17 +320,19 @@ function openAd(mode, auto) {
   $("adStart").disabled = true; $("spinBtn").disabled = true;
   $("ovSlot").innerHTML = ""; $("adov").hidden = false;
   $("ovLoad").style.display = "none"; $("ovCancel").hidden = false;
-  // Auto ad (spin ke baad): bina click ke nayi window phone rok deta hai,
-  // isliye ad apne aap usi tab mein khulta hai. Wapas aane par (10 second
-  // baad) spin unlock ho jayega — pending state save kar do.
-  if (auto) {
-    try { localStorage.setItem("ce_pending_ad", JSON.stringify({ mode: adMode, uid, t: Date.now() })); } catch (err) {}
-    $("ovMsg").textContent = "Ad khul raha hai… 10 second dekhkar wapas aao";
-    setTimeout(() => { location.href = SMARTLINK; }, 600);
-    return;
+  // Ad alag tab mein kholo (purana wala tareeka). Anchor click phone par
+  // window.open se zyada pakka chalta hai.
+  let opened = false;
+  try {
+    const a = document.createElement("a");
+    a.href = SMARTLINK; a.target = "_blank"; a.rel = "noopener sponsored";
+    document.body.appendChild(a); a.click(); a.remove();
+    opened = true;
+  } catch (err) {}
+  if (!opened) {
+    const w = window.open(SMARTLINK, "_blank");
+    if (!w) { showAdButton(); return; }
   }
-  const w = window.open(SMARTLINK, "_blank");
-  if (!w || w.closed) { showAdButton(); return; }
   startAdCountdown();
 }
 $("adStart").onclick = () => openAd("reward");
@@ -403,7 +405,7 @@ function doSpin() {
       toast(tx("e_spinwin", { n: SEG[i] })); winSound();
     } catch (e) { toast("Error: " + (e.code || e.message || String(e))); }
     busy = false; render(); updateSpinHint();
-    if (needAd) setTimeout(() => openAd("spin", true), 700); // 2 spin ke baad ad button aayega (phone popup na roke)
+    if (needAd) setTimeout(() => { updateSpinHint(); toast("Agle spin ke liye Spin dabao, ad alag tab mein khulega"); }, 700);
   }, 4200);
 }
 $("spinBtn").onclick = () => {
@@ -414,7 +416,7 @@ $("spinBtn").onclick = () => {
   // Logic: if n > 0 && n % 2 === 0 → need ad before this spin
   if (spinNeedsAd(st)) {
     pendingSpin = doSpin;
-    openAd("spin", true); // ad apne aap khulega, button nahi dabana padega
+    openAd("spin"); // ad alag tab mein khulega
     return;
   }
   doSpin();
