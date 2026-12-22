@@ -31,13 +31,34 @@
  <div class="rw" style="align-items:flex-start"><div class="ico" style="background:#4B1DA8"><span class="mi">videocam</span></div><h3 style="flex:1;margin:0 10px" data-i18n="e_adt">Ad dekho, points kamao</h3><span class="chip g" id="adRw">+0 pts</span></div>
  <div class="info" style="margin-top:14px" data-i18n="e_adi">Start Ad dabao aur ad dekho.</div>
  <div style="height:14px"></div>
- <div style="display:flex;gap:10px"><button class="btn v" id="adStart" style="flex:1"><span class="mi">play_arrow</span><span data-i18n="e_start">Start Ad</span></button></div>
+ <div id="adBlockWarn" class="info" hidden style="margin-top:12px;border-color:rgba(255,180,0,.55);color:var(--ink);text-align:left">
+  <b>⚠️ Is phone par ad-blocker / Private DNS laga lagta hai, isliye ad nahi khul raha.</b>
+  <div style="margin-top:8px;line-height:1.65">Ad dekhne ke liye ye karo:<br>
+  1) Phone ki <b>Settings</b> kholo<br>
+  2) Search mein <b>Private DNS</b> likho<br>
+  3) Use <b>Automatic</b> ya <b>Off</b> kar do<br>
+  4) Agar ad-blocker app hai to use band karo, ya Chrome ki site settings mein is website ke liye ads/pop-up <b>Allow</b> karo<br>
+  5) Phir page refresh karke ad chalao</div>
+  <div style="margin-top:8px">Tab tak <b>Watch &amp; Earn</b> mein survey/game karke points kama sakte ho.</div>
+ </div>
+ <div style="display:flex;gap:10px;margin-top:12px"><button class="btn v" id="adStart" style="flex:1"><span class="mi">play_arrow</span><span data-i18n="e_start">Start Ad</span></button></div>
 </section>
 
 <section class="pane card" id="spin" style="text-align:center">
  <h3 data-i18n="q_spin">Lucky Spin</h3>
  <p class="mut" id="spinInfo"></p>
  <p class="mut" style="font-size:.85rem;margin-top:4px" id="spinAdHint">Every 2 spins, a short ad unlocks the next ones</p>
+ <div id="adBlockWarn2" class="info" hidden style="margin-top:12px;border-color:rgba(255,180,0,.55);color:var(--ink);text-align:left">
+  <b>⚠️ Is phone par ad-blocker / Private DNS laga lagta hai, isliye ad nahi khul raha.</b>
+  <div style="margin-top:8px;line-height:1.65">Ad dekhne ke liye ye karo:<br>
+  1) Phone ki <b>Settings</b> kholo<br>
+  2) Search mein <b>Private DNS</b> likho<br>
+  3) Use <b>Automatic</b> ya <b>Off</b> kar do<br>
+  4) Agar ad-blocker app hai to use band karo, ya Chrome ki site settings mein is website ke liye ads/pop-up <b>Allow</b> karo<br>
+  5) Phir page refresh karke ad chalao</div>
+  <div style="margin-top:8px">Tab tak <b>Watch &amp; Earn</b> mein survey/game karke points kama sakte ho.</div>
+ </div>
+
  <div class="wheelbox"><div class="ptr"></div><canvas id="wheel" width="300" height="300"></canvas></div>
  <button class="btn y" id="spinBtn" style="width:100%"><span class="mi">casino</span> <span data-i18n="e_spinbtn">Spin karo</span></button>
 </section>
@@ -336,6 +357,24 @@ function openAd(mode, auto) {
   startAdCountdown();
 }
 $("adStart").onclick = () => openAd("reward");
+
+// Ad-blocker / Private DNS check: ad wali site tak pahunch banti hai ya nahi.
+// Ruki hui ho to user ko saaf steps dikhao (zabardasti bypass nahi).
+async function checkAdBlock() {
+  if (!navigator.onLine) return;
+  const test = url => Promise.race([
+    fetch(url, { mode: "no-cors", cache: "no-store" }).then(() => true).catch(() => false),
+    new Promise(r => setTimeout(() => r(false), 4000))
+  ]);
+  const ok = await test("https://araplhn.org/favicon.ico?v=" + Date.now());
+  if (!ok) {
+    const w1 = $("adBlockWarn"), w2 = $("adBlockWarn2");
+    if (w1) w1.hidden = false;
+    if (w2) w2.hidden = false;
+  }
+}
+setTimeout(checkAdBlock, 1500);
+
 $("ovCancel").onclick = () => { pendingSpin = null; closeOverlay(tx("e_adnone")); };
 // Warm-up: sirf script download pehle se (preload cache), ad tabhi chalega jab user Start/Spin dabayega — koi impression nahi banta.
 let adWarmed = false;
