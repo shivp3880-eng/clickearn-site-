@@ -13,7 +13,7 @@
 <div class="hd"><div class="lg"><img src="logo.png" fetchpriority="high" alt="CE" width="42" height="42" decoding="async" onerror="this.style.display='none'"></div><div class="t"><b>ClickEarn<span style="color:var(--y)">India</span></b><small data-i18n="nav_home">Home</small></div><span class="chip"><span class="mi">monetization_on</span><span id="hp">0</span> pts</span><a class="av" id="av" href="settings.html" title="Settings"></a></div>
 <div class="hi" id="hi" style="font-size:1.6rem;margin-bottom:2px">Namaste 👋</div><p class="mut" style="margin-bottom:14px" data-i18n="d_sub">Aaj ka task poora karo, cash nikalo!</p>
 
-<div class="card bal"><a class="btn y sm cash" href="withdraw.html"><span class="mi" style="font-size:16px">account_balance</span> <span data-i18n="d_cash">Paise Nikalo</span></a>
+<div class="card bal">
 <div class="cap" data-i18n="d_bal">Available wallet balance</div><div class="big" id="pts">0 pts</div>
 <span class="chip" style="background:rgba(0,0,0,.3)" id="inr">≈ ₹0.00</span>
 <div class="sub"><div class="rw"><b><span data-i18n="d_min">Min. Payout</span> ₹150</b><b id="pct" style="color:var(--y)">0%</b></div><div class="bar"><i id="bar"></i></div><div class="rw"><small id="cur">Current: ₹0.00</small><b id="left" style="color:var(--y)"></b></div></div>
@@ -27,7 +27,7 @@
 <div class="sec"><span class="mi" style="color:var(--y)">bolt</span> <span data-i18n="d_start">Kamaana shuru karo</span></div>
 <div class="row2" style="margin-top:0">
  <a class="card qa act" href="earn.html#ads"><span class="badge" id="bAd"></span><div class="ico"><span class="mi">smart_display</span></div><span data-i18n="q_ad">Ad dekho</span><small data-i18n="q_ad2">Ad dekho, points lo</small></a>
- <a class="card qa act" href="earn.html#spin"><span class="badge ok" id="bSp"></span><div class="ico"><span class="mi">casino</span></div><span data-i18n="q_spin">Lucky Spin</span><small data-i18n="q_spin2">Roz 2 baar ghumao</small></a>
+ <a class="card qa act" href="earn.html#spin"><div class="ico"><span class="mi">casino</span></div><span data-i18n="q_spin">Lucky Spin</span><small>Har 2 spin ke baad ek ad</small></a>
  <a class="card qa act" href="earn.html#quiz"><span class="badge" id="bQz"></span><div class="ico"><span class="mi">quiz</span></div><span data-i18n="q_quiz">Daily Quiz</span><small data-i18n="q_quiz2">5 aasan sawal</small></a>
  <a class="card qa act" href="earn.html#sv"><div class="ico"><span class="mi">fact_check</span></div><span data-i18n="q_sv">Surveys</span><small data-i18n="q_sv2">Zyada points kamao</small></a>
 </div>
@@ -66,7 +66,6 @@ function render() {
   $("cur").textContent = tx("d_cur", { v: toINR(p) }); $("left").textContent = tx("d_more", { v: Math.max(0, S.minWithdraw - p / S.pointsPerRupee).toFixed(2) });
   $("today").textContent = (tp || 0) + " pts"; $("todayInr").textContent = tx("d_todayinr", { v: toINR(tp || 0) });
   $("bAd").textContent = "+" + S.adReward + " pts"; $("bQz").textContent = tx("d_perok", { n: S.quizPerCorrect });
-  $("bSp").textContent = tx("d_left", { n: S.spinsPerDay - (d.spinDate === today() ? d.spinCount : 0) });
   const link = d.refCode ? location.origin + location.pathname.replace("dashboard.html", "register.html") + "?ref=" + d.refCode : "";
   $("ref").value = link; $("wa").href = "https://wa.me/?text=" + encodeURIComponent(tx("d_wamsg") + link);
   $("chkPts").textContent = S.dailyBonus;
@@ -92,4 +91,6 @@ $("chkBtn").onclick = async () => {
 };
 $("copy").onclick = () => { navigator.clipboard.writeText($("ref").value); toast(tx("d_copied")); };
 
-</script></body></html>
+</script><script>/* Purana browser: module na chale to saaf message dikhao */
+setTimeout(function(){if(!window.__ceReady){var d=document.createElement('div');d.style.cssText='position:fixed;left:12px;right:12px;bottom:110px;z-index:999;background:#3b1478;color:#fff;padding:14px 16px;border-radius:16px;font:600 14px sans-serif;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.5)';d.textContent='Browser purana lag raha hai. Play Store se Chrome update karke phir kholo, website chal jayegi.';document.body.appendChild(d);}},6000);</script>
+</body></html>

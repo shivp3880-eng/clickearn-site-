@@ -44,3 +44,77 @@ export function paintAvatar(el, u, name) {
     im.src = u.photoURL;
   }
 }
+
+// ===== Phone preferences (Settings se badalte hain, har page par lagte hain) =====
+export const pref = {
+  get(k, dflt) { try { const v = localStorage.getItem("ce_pref_" + k); return v === null ? dflt : v === "1"; } catch (e) { return dflt; } },
+  set(k, v) { try { localStorage.setItem("ce_pref_" + k, v ? "1" : "0"); } catch (e) {} applyPrefs(); }
+};
+export function applyPrefs() {
+  if (!document.body) return;
+  document.body.classList.toggle("ce-big", pref.get("bigtext", false));
+  document.body.classList.toggle("ce-lite", pref.get("lite", false));
+}
+export function buzz(ms) { if (pref.get("vibrate", true) && navigator.vibrate) { try { navigator.vibrate(ms || 40); } catch (e) {} } }
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", applyPrefs);
+else applyPrefs();
+
+// ===== Help Chat: sirf ClickEarnIndia website ke sawalon ke jawab =====
+const CHAT_QA = [
+  [/withdraw|paisa|paise|upi|payment|nikal|cash/, "Paise nikalne ke liye neeche Wallet par jao. Minimum ₹150 (15,000 points) chahiye. UPI ID dalo, request bhej do — payment UPI par aayega aur Gmail par bhi khabar milegi."],
+  [/point.*(rate|kitna|rupee)|100 point|rate/, "100 points = ₹1. Matlab 15,000 points par ₹150 ka withdrawal hoga."],
+  [/spin/, "Spin Earn page par hai. Har 2 spin ke baad ek chhota ad dekhna padta hai, fir agle spin khul jate hain. Spin unlimited hai."],
+  [/ad.*(nahi|nhi|band|chal)|ad nahi|ads/, "Ad na khule to: 1) Page refresh karo. 2) Ad dekho dabao, agar bada 'Ad kholo' button aaye to use dabao. 3) Browser mein pop-up allow karo. 4) Kabhi-kabhi ad company ke paas ad nahi hota, thodi der baad phir try karo — tab tak survey/game se points kamao."],
+  [/survey|offer|game.*point|points nahi aaye|points nhi/, "Survey/offer poora karne ke baad points aane mein kuch minute lag sakte hain, kabhi company check karke der se deti hai. Settings mein 'Meri Activity' mein dikhega. Adhoora chhoda survey par points nahi milte."],
+  [/quiz/, "Quiz Earn page par hai, roz 5 sawal. Har sahi jawab par points milte hain."],
+  [/check.?in|daily|bonus/, "Daily check-in Home page par hai. Roz ek baar dabao, bonus points milenge. 24 ghante baad phir milega."],
+  [/password|login|account.*(nahi|band)|bhool/, "Password bhool gaye to login page par 'Forgot password' se Gmail par reset link aayega. Settings mein bhi 'Password reset email bhejo' option hai. Apna password/OTP kisi ko mat do — hum kabhi nahi mangte."],
+  [/refer|dost|invite|share/, "Home page par tumhara referral link hai. WhatsApp par doston ko bhejo, woh us link se join karega to uska account tumhare code se jud jayega."],
+  [/ban|block/, "Ek aadmi ka ek hi account rakho. Bot, auto-clicker, VPN ya galat tareeke se points lene par account ban ho sakta hai."],
+  [/kitna.*(time|der)|kab.*(aayega|milega)/, "Withdrawal request ke baad payment check karke bheja jata hai. Paid hone par Gmail par mail aayega."],
+  [/namaste|hello|hi|hey/, "Namaste! Main sirf ClickEarnIndia website ke baare mein madad kar sakta hoon. Withdrawal, points, spin, ad ya survey — jo poochna hai poochho."],
+];
+export function openHelpChat() {
+  let box = document.getElementById("ceChat");
+  if (box) { box.hidden = false; return; }
+  box = document.createElement("div"); box.id = "ceChat";
+  box.innerHTML =
+    '<div class="ce-chat-head"><b>Help Chat</b><small>Sirf website ke sawal</small>' +
+    '<button type="button" id="ceChatX" aria-label="Band karo">✕</button></div>' +
+    '<div class="ce-chat-body" id="ceChatBody"></div>' +
+    '<div class="ce-chat-chips">' +
+    ["Paise kaise nikalu?", "Ad nahi chal raha", "Spin kaise chalta hai?", "Survey ke points nahi aaye", "100 points kitne rupee?"]
+      .map(q => '<button type="button" class="ce-chip">' + q + "</button>").join("") + "</div>" +
+    '<form class="ce-chat-form" id="ceChatForm"><input id="ceChatIn" placeholder="Apna sawal likho…" autocomplete="off">' +
+    '<button type="submit">Bhejo</button></form>';
+  document.body.appendChild(box);
+  const body = box.querySelector("#ceChatBody");
+  const add = (text, me) => {
+    const d = document.createElement("div");
+    d.className = "ce-msg" + (me ? " me" : ""); d.textContent = text;
+    body.appendChild(d); body.scrollTop = body.scrollHeight;
+  };
+  const answer = q => {
+    const s = q.toLowerCase();
+    for (const [re, a] of CHAT_QA) if (re.test(s)) return a;
+    return "Main sirf ClickEarnIndia website ke baare mein jawab de sakta hoon — withdrawal, points, spin, ad, survey, quiz ya account ke baare mein poochho. Upar wale button bhi daba sakte ho.";
+  };
+  const ask = q => { if (!q.trim()) return; add(q, true); setTimeout(() => add(answer(q), false), 350); };
+  add("Namaste! Website ke baare mein jo poochna hai, poochho.", false);
+  box.querySelector("#ceChatX").onclick = () => { box.hidden = true; };
+  box.querySelectorAll(".ce-chip").forEach(c => c.onclick = () => ask(c.textContent));
+  box.querySelector("#ceChatForm").onsubmit = e => {
+    e.preventDefault();
+    const inp = box.querySelector("#ceChatIn"); ask(inp.value); inp.value = "";
+  };
+}
+// Har app page par chat button (login/register par nahi)
+if (document.body && document.body.classList.contains("app")) {
+  const fab = document.createElement("button");
+  fab.id = "ceChatFab"; fab.type = "button"; fab.setAttribute("aria-label", "Help Chat");
+  fab.innerHTML = '<span class="mi">chat</span>';
+  fab.onclick = openHelpChat;
+  document.body.appendChild(fab);
+}
+
+window.__ceReady = true;

@@ -34,6 +34,19 @@
 <p class="mut" data-i18n="s_langp">Apni pasand ki bhasha chuno</p>
 <div id="langs"></div></div>
 
+<div class="card" style="margin-top:14px"><h3><span class="mi" style="color:var(--y)">tune</span> Meri Settings</h3>
+<button class="srow" id="setChat" style="width:100%;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer"><span>💬 Help Chat — website ke sawal poochho</span><span class="mi">chevron_right</span></button>
+<div class="srow"><span>Bada text</span><button class="btn alt sm" id="setBig">Off</button></div>
+<div class="srow"><span>Halka mode (purana phone / data bachat)</span><button class="btn alt sm" id="setLite">Off</button></div>
+<div class="srow"><span>Vibration</span><button class="btn alt sm" id="setVib">On</button></div>
+<div class="srow"><span>Naam badlo</span><button class="btn alt sm" id="setName">Badlo</button></div>
+<div class="srow"><span>Meri UPI ID (phone mein save)</span><button class="btn alt sm" id="setUpi">Save karo</button></div>
+<div class="srow"><span>Password reset email bhejo</span><button class="btn alt sm" id="setPass">Bhejo</button></div>
+<div class="srow"><span>Notification allow karo</span><button class="btn alt sm" id="setNotif">Allow</button></div>
+<div class="srow"><span>Website doston ko share karo</span><button class="btn alt sm" id="setShare">Share</button></div>
+<div class="srow"><span>Page fresh karo (cache saaf)</span><button class="btn alt sm" id="setFresh">Refresh</button></div>
+<p class="mut" style="font-size:.82rem;margin-top:10px">100 points = ₹1 · Minimum withdrawal ₹150 · UPI payment</p></div>
+
 <div class="card" style="margin-top:14px">
 <a class="srow" href="terms.html" style="text-decoration:none;color:var(--ink)"><span data-i18n="s_terms">Terms &amp; Conditions</span><span class="mi">chevron_right</span></a></div>
 <!-- Small banner ad — settings only -->
@@ -58,11 +71,12 @@
 </div>
 <nav class="bnav"><a href="dashboard.html"><span class="mi">home</span><span data-i18n="nav_home">Home</span></a><a href="earn.html"><span class="mi">stars</span><span data-i18n="nav_earn">Earn</span></a><a href="withdraw.html"><span class="mi">account_balance_wallet</span><span data-i18n="nav_wallet">Wallet</span></a><a class="on" href="settings.html"><span class="mi">settings</span><span data-i18n="nav_settings">Settings</span></a></nav>
 <script type="module">
-import { db } from "./firebase-config.js";
-import { requireUser, logout, toINR, toast, paintAvatar } from "./common.js";
+import { db, auth } from "./firebase-config.js";
+import { requireUser, logout, toINR, toast, paintAvatar, pref, openHelpChat, buzz } from "./common.js";
 import { tx, applyLang, setLang, getLang, LANGS } from "./i18n.js";
-import { doc, onSnapshot, collection, query, where, orderBy, limit, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { doc, onSnapshot, collection, query, where, orderBy, limit, getDocs, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const $ = id => document.getElementById(id);
+import { sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 applyLang();
 function drawLangs() {
   $("langs").innerHTML = Object.entries(LANGS).map(([k, v]) => `<button class="lang ${k === getLang() ? "on" : ""}" data-l="${k}">${v}<span class="mi">check_circle</span></button>`).join("");
@@ -70,6 +84,50 @@ function drawLangs() {
 drawLangs();
 $("langs").onclick = e => { const b = e.target.closest("button"); if (!b) return; setLang(b.dataset.l); drawLangs(); toast(tx("s_saved")); };
 $("lo").onclick = logout;
+
+// ===== Meri Settings (9 naye options) =====
+let myUid = null, myEmail = "";
+function paintToggles() {
+  $("setBig").textContent = pref.get("bigtext", false) ? "On" : "Off";
+  $("setLite").textContent = pref.get("lite", false) ? "On" : "Off";
+  $("setVib").textContent = pref.get("vibrate", true) ? "On" : "Off";
+}
+paintToggles();
+$("setChat").onclick = openHelpChat;
+$("setBig").onclick = () => { pref.set("bigtext", !pref.get("bigtext", false)); paintToggles(); toast("Bada text " + ($("setBig").textContent)); };
+$("setLite").onclick = () => { pref.set("lite", !pref.get("lite", false)); paintToggles(); toast("Halka mode " + ($("setLite").textContent)); };
+$("setVib").onclick = () => { pref.set("vibrate", !pref.get("vibrate", true)); paintToggles(); buzz(60); };
+$("setName").onclick = async () => {
+  const name = (prompt("Apna naya naam likho") || "").trim().slice(0, 60);
+  if (!name || !myUid) return;
+  try { await updateDoc(doc(db, "users", myUid), { name }); toast("Naam badal gaya"); }
+  catch (e) { toast("Naam nahi badla, phir try karo"); }
+};
+$("setUpi").onclick = () => {
+  const cur = localStorage.getItem("ce_upi") || "";
+  const upi = (prompt("Apni UPI ID likho (sirf is phone mein save hogi)", cur) || "").trim();
+  if (!upi) return;
+  if (!/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(upi)) return toast("UPI ID sahi nahi lag rahi");
+  localStorage.setItem("ce_upi", upi); toast("UPI ID save ho gayi");
+};
+$("setPass").onclick = async () => {
+  if (!myEmail) return toast("Pehle login karo");
+  try { await sendPasswordResetEmail(auth, myEmail); toast("Password reset email Gmail par bheja gaya"); }
+  catch (e) { toast("Email nahi gaya, phir try karo"); }
+};
+$("setNotif").onclick = async () => {
+  if (!("Notification" in window)) return toast("Is browser mein notification nahi hai");
+  const p = await Notification.requestPermission();
+  toast(p === "granted" ? "Notification allow ho gaya" : "Notification allow nahi hua");
+};
+$("setShare").onclick = async () => {
+  const url = location.origin + location.pathname.replace("settings.html", "");
+  const text = "ClickEarnIndia par ad, spin, quiz aur survey se points kamao, UPI par paise nikalo: " + url;
+  try { if (navigator.share) { await navigator.share({ title: "ClickEarnIndia", text, url }); return; } throw 0; }
+  catch (e) { try { await navigator.clipboard.writeText(text); toast("Share wala message copy ho gaya"); } catch (e2) { toast(url); } }
+};
+$("setFresh").onclick = () => { location.href = location.pathname + "?v=" + Date.now(); };
+
 
 // ===== Task History: activity (ad/spin/quiz/check-in) + offerTransactions
 // (survey/game/video offers, server ledger) merge karke latest 50. =====
@@ -131,6 +189,7 @@ async function loadActivity(uid) {
   }
 }
 requireUser(u => {
+  myUid = u.uid; myEmail = u.email || "";
   loadActivity(u.uid);
   $("nm").textContent = u.displayName || (u.email || "").split("@")[0]; $("em").textContent = u.email || ""; paintAvatar($("av"), u);
   onSnapshot(doc(db, "users", u.uid), s => {
@@ -144,4 +203,6 @@ requireUser(u => {
 (function(){var done=false;function load(){if(done)return;done=true;var s=document.createElement('script');s.async=true;s.setAttribute('data-cfasync','false');s.src='https://bauval.org/14/7a680242d35138f77051c01f6d6053be';document.body.appendChild(s);}
 if('requestIdleCallback' in window){requestIdleCallback(load,{timeout:4000});}else{setTimeout(load,3500);}
 window.addEventListener('pointerdown',function(){setTimeout(load,1200);},{once:true,passive:true});})();</script>
+<script>/* Purana browser: module na chale to saaf message dikhao */
+setTimeout(function(){if(!window.__ceReady){var d=document.createElement('div');d.style.cssText='position:fixed;left:12px;right:12px;bottom:110px;z-index:999;background:#3b1478;color:#fff;padding:14px 16px;border-radius:16px;font:600 14px sans-serif;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.5)';d.textContent='Browser purana lag raha hai. Play Store se Chrome update karke phir kholo, website chal jayegi.';document.body.appendChild(d);}},6000);</script>
 </body></html>

@@ -85,3 +85,50 @@ body.earnpage #sv{padding:0;background:none;border:none;box-shadow:none}
 .ow-main small{color:var(--mut);font-size:.78rem;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ow-pts{color:var(--y2);font-weight:800;font-size:.88rem}
 .ow-start{flex:none}
+
+/* ===== Har phone support + Help Chat + preferences (2026-12-22) ===== */
+body{min-height:100vh;min-height:100dvh}
+img,canvas,iframe,video{max-width:100%}
+input,select,textarea{font-size:16px}
+body.ce-big{font-size:18px}
+body.ce-big .mut,body.ce-big small{font-size:.95rem}
+body.ce-lite *,body.ce-lite *::before,body.ce-lite *::after{animation:none!important;transition:none!important}
+body.ce-lite .card,body.ce-lite .top,body.ce-lite .tabs,body.ce-lite .bnav,body.ce-lite #toast{backdrop-filter:none;-webkit-backdrop-filter:none;background:#1b1738}
+body.ce-lite::before,body.ce-lite::after{display:none}
+#ceChatFab{position:fixed;right:16px;bottom:calc(104px + var(--safe-bottom));z-index:90;width:54px;height:54px;border-radius:50%;background:linear-gradient(180deg,#ffdf7e,var(--y));color:#241600;border:1px solid rgba(255,255,255,.5);box-shadow:0 14px 34px rgba(255,180,0,.4);display:flex;align-items:center;justify-content:center;cursor:pointer}
+#ceChatFab .mi{font-size:26px}
+#ceChat{position:fixed;left:12px;right:12px;bottom:calc(96px + var(--safe-bottom));z-index:95;max-width:440px;margin:0 auto;background:#17142e;border:1px solid var(--glass-line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.6);overflow:hidden;color:var(--ink)}
+#ceChat[hidden]{display:none}
+.ce-chat-head{display:flex;align-items:center;gap:8px;padding:13px 16px;background:rgba(255,180,0,.12);border-bottom:1px solid var(--line)}
+.ce-chat-head small{color:var(--mut)}
+.ce-chat-head button{margin-left:auto;color:var(--ink);font-size:16px;padding:6px 10px;cursor:pointer}
+.ce-chat-body{max-height:46vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px;display:flex;flex-direction:column;gap:9px}
+.ce-msg{max-width:86%;padding:10px 13px;border-radius:16px;background:rgba(255,255,255,.08);line-height:1.5;font-size:.92rem;word-break:break-word}
+.ce-msg.me{align-self:flex-end;background:linear-gradient(180deg,#ffdf7e,var(--y));color:#241600;font-weight:600}
+.ce-chat-chips{display:flex;gap:7px;overflow-x:auto;padding:0 12px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ce-chat-chips::-webkit-scrollbar{display:none}
+.ce-chip{flex:none;padding:8px 12px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.06);color:var(--ink);font-size:.82rem;cursor:pointer}
+.ce-chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.ce-chat-form input{flex:1;min-width:0;padding:12px}
+.ce-chat-form button{flex:none;padding:0 18px;border-radius:14px;background:linear-gradient(180deg,#ffdf7e,var(--y));color:#241600;font-weight:800;cursor:pointer}
+@media(max-width:400px){
+  body.app .wrap{padding:12px 12px calc(120px + var(--safe-bottom))}
+  .card{padding:16px 14px}
+  .card.bal{padding:18px 16px}
+  .card.bal .big{font-size:1.85rem}
+  .hi{font-size:1.35rem}
+  .row2{gap:10px}
+  .hd .chip{padding:5px 9px;font-size:.74rem}
+  .bnav{width:calc(100% - 16px);bottom:calc(10px + var(--safe-bottom))}
+  .bnav a{font-size:.62rem}
+  .tabs .btn{padding:9px 12px;font-size:.82rem}
+  .wheelbox{width:min(300px,86vw)}
+}
+@media(max-width:340px){
+  .row2{grid-template-columns:1fr}
+  .hd .t b{font-size:.95rem}
+  .av{width:36px;height:36px}
+}
+@media(min-width:700px){
+  body.app .wrap{max-width:560px}
+}

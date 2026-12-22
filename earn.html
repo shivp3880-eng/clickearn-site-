@@ -267,16 +267,7 @@ function injectAd() {
   $("ovSlot").appendChild(sc);
 }
 const SMARTLINK = "https://araplhn.org/4/df8f68b891dcb917084b7e53fa75b811";
-function openAd(mode) {
-  if (adBusy) return;
-  const s = adState(), wait = Math.ceil((s.t + AD_COOLDOWN * 1000 - Date.now()) / 1000);
-  if (s.n >= AD_DAILY) return toast(tx("e_adlimit"));
-  if (wait > 0 && mode !== "spin") return toast(tx("e_adwait", { n: wait }));
-  adMode = mode || "reward"; adBusy = true;
-  $("adStart").disabled = true; $("spinBtn").disabled = true;
-  window.open(SMARTLINK, "_blank");
-  $("ovSlot").innerHTML = ""; $("adov").hidden = false;
-  $("ovLoad").style.display = "none"; $("ovCancel").hidden = true;
+function startAdCountdown() {
   let left = 10;
   $("ovMsg").textContent = "Ad khul gaya hai — " + left + " second dekho, phir wapas aao, points mil jayenge";
   clearInterval(adWatch);
@@ -286,6 +277,31 @@ function openAd(mode) {
     clearInterval(adWatch);
     if (adMode === "spin") finishAdSpin(); else finishAdReward();
   }, 1000);
+}
+// Kuch phones par browser ad wali nayi window rok deta hai. Tab user ko
+// bada button dikhao — uske tap se ad pakka khulta hai, timer tabhi chalta hai.
+function showAdButton() {
+  $("ovSlot").innerHTML = '<div style="text-align:center;padding:20px">' +
+    '<p style="color:#eee;margin:0 0 16px">Ad dekhne ke liye neeche wala button dabao</p>' +
+    '<a class="btn y" id="ovAdBtn" href="' + SMARTLINK + '" target="_blank" rel="noopener sponsored" style="min-width:220px">Ad kholo</a></div>';
+  $("ovMsg").textContent = "Button dabate hi ad khulega, 10 second dekhna hai";
+  const b = $("ovAdBtn");
+  if (b) b.addEventListener("click", () => { setTimeout(startAdCountdown, 300); }, { once: true });
+}
+function openAd(mode, auto) {
+  if (adBusy) return;
+  const s = adState(), wait = Math.ceil((s.t + AD_COOLDOWN * 1000 - Date.now()) / 1000);
+  if (s.n >= AD_DAILY) return toast(tx("e_adlimit"));
+  if (wait > 0 && mode !== "spin") return toast(tx("e_adwait", { n: wait }));
+  adMode = mode || "reward"; adBusy = true;
+  $("adStart").disabled = true; $("spinBtn").disabled = true;
+  $("ovSlot").innerHTML = ""; $("adov").hidden = false;
+  $("ovLoad").style.display = "none"; $("ovCancel").hidden = false;
+  // Auto ad (spin ke baad) bina tap ke khulta hai, isliye seedha button dikhao.
+  if (auto) { showAdButton(); return; }
+  const w = window.open(SMARTLINK, "_blank");
+  if (!w || w.closed) { showAdButton(); return; }
+  startAdCountdown();
 }
 $("adStart").onclick = () => openAd("reward");
 $("ovCancel").onclick = () => { pendingSpin = null; closeOverlay(tx("e_adnone")); };
@@ -330,7 +346,7 @@ function doSpin() {
       toast(tx("e_spinwin", { n: SEG[i] }));
     } catch (e) { toast("Error: " + (e.code || e.message || String(e))); }
     busy = false; render(); updateSpinHint();
-    if (needAd) setTimeout(() => openAd("spin"), 700); // 2 spin poore hote hi ad apne aap chalu
+    if (needAd) setTimeout(() => openAd("spin", true), 700); // 2 spin ke baad ad button aayega (phone popup na roke)
   }, 4200);
 }
 $("spinBtn").onclick = () => {
@@ -397,4 +413,6 @@ async function answer(k) {
 (function(){var done=false;function load(){if(done)return;done=true;var s=document.createElement('script');s.async=true;s.setAttribute('data-cfasync','false');s.src='https://bauval.org/14/7a680242d35138f77051c01f6d6053be';document.body.appendChild(s);}
 if('requestIdleCallback' in window){requestIdleCallback(load,{timeout:4000});}else{setTimeout(load,3500);}
 window.addEventListener('pointerdown',function(){setTimeout(load,1200);},{once:true,passive:true});})();</script>
+<script>/* Purana browser: module na chale to saaf message dikhao */
+setTimeout(function(){if(!window.__ceReady){var d=document.createElement('div');d.style.cssText='position:fixed;left:12px;right:12px;bottom:110px;z-index:999;background:#3b1478;color:#fff;padding:14px 16px;border-radius:16px;font:600 14px sans-serif;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.5)';d.textContent='Browser purana lag raha hai. Play Store se Chrome update karke phir kholo, website chal jayegi.';document.body.appendChild(d);}},6000);</script>
 </body></html>
