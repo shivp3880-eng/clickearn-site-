@@ -269,10 +269,11 @@ async function notifyUser(payload) {
       method: "POST", headers: { "content-type": "application/json" },
       body: JSON.stringify({ ...payload, idToken }), keepalive: true });
     const data = await r.json().catch(() => null);
-    if (!r.ok || (data && data.ok === false)) throw new Error("notify failed");
+    if (!r.ok || (data && data.ok === false))
+      throw new Error((data && data.error) || ("http-" + r.status));
     return data;
   } catch (e) {
-    toast("⚠️ Kaam ho gaya, par user ko email nahi gaya");
+    toast("⚠️ Kaam ho gaya, par user ko email nahi gaya (" + e.message + ")");
     return null;
   }
 }
