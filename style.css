@@ -160,3 +160,7 @@ a.qa:nth-child(4) .ico{animation-delay:1.2s}
   .lg img,.card.bal::before,a.qa .ico,.badge,.chip,.bnav a.on .mi,#ceChatFab,#ceChat,.ce-msg,.ow-item,.act-row,.rk,.tabs .btn.on,#toast,.wheelbox.idle .ptr{animation:none!important}
 }
 body.ce-lite .lg img,body.ce-lite a.qa .ico,body.ce-lite #ceChatFab{animation:none!important}
+
+/* Points wala notification hamesha beech mein */
+@keyframes ceToastPop{0%{transform:translateX(-50%) scale(.85);opacity:0}60%{transform:translateX(-50%) scale(1.05)}100%{transform:translateX(-50%) scale(1);opacity:1}}
+#toast{left:50%;right:auto;transform:translateX(-50%);animation:ceToastPop .3s ease both;text-align:center}

@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://js.onclckmn.com" crossorigin>
 <link rel="preload" as="script" href="https://js.onclckmn.com/static/onclicka.js">
 <style>.ovspin{width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#FFB300;animation:ovrot .8s linear infinite;margin:0 auto 14px}@keyframes ovrot{to{transform:rotate(360deg)}}#ovLoad{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#eee;z-index:4;pointer-events:none}#ovCancel{position:absolute;top:64px;right:12px;z-index:7;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 16px;font:600 .9rem inherit;cursor:pointer}@media (prefers-reduced-motion:reduce){.ovspin{animation:none}}</style>
-<link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined&display=swap" rel="stylesheet"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=5"><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="preconnect" href="https://offerwall.gg" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"><link rel="prefetch" href="dashboard.html"><link rel="prefetch" href="withdraw.html"><link rel="prefetch" href="settings.html"></head>
+<link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined&display=swap" rel="stylesheet"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=6"><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="preconnect" href="https://offerwall.gg" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"><link rel="prefetch" href="dashboard.html"><link rel="prefetch" href="withdraw.html"><link rel="prefetch" href="settings.html"></head>
 <body class="app earnpage"><div class="wrap">
 <div class="hd"><div class="lg"><img src="logo.png?v=4" fetchpriority="high" alt="CE" width="42" height="42" decoding="async" onerror="this.style.display='none'"></div><div class="t"><b>ClickEarn<span style="color:var(--y)">India</span></b><small data-i18n="nav_earn">Earn</small></div><span class="chip"><span class="mi">monetization_on</span><span id="pts">0 pts</span></span><a class="av" id="av" href="settings.html" title="Settings"></a></div>
 <div class="cap" data-i18n="e_hub">Earning hub</div><h2 style="margin:2px 0 14px;font-size:1.5rem" data-i18n="e_title">Task Chuno aur Kamao</h2>
@@ -171,6 +171,7 @@ function startRates() { onSnapshot(doc(db, "config", "rates"), s => {
 let uid, d = {}, busy = false, quizRunning = false;
 requireUser(u => {
   uid = u.uid; paintAvatar($("av"), u); startRates();
+  setTimeout(() => { try { resumePendingAd(); } catch (err) {} }, 800);
   if ($("sv").classList.contains("on")) openOfferwall();
   document.querySelectorAll("iframe[data-src]").forEach(f => {
     if (f.dataset.src) { f.src = f.dataset.src.replace("{uid}", uid); f.hidden = false; f.nextElementSibling?.remove(); }
@@ -288,6 +289,28 @@ function showAdButton() {
   const b = $("ovAdBtn");
   if (b) b.addEventListener("click", () => { setTimeout(startAdCountdown, 300); }, { once: true });
 }
+
+// Ad dekhkar wapas aaye ho to pending spin-unlock poora karo
+function resumePendingAd() {
+  let p = null;
+  try { p = JSON.parse(localStorage.getItem("ce_pending_ad")); } catch (err) {}
+  if (!p || p.uid !== uid) return;
+  localStorage.removeItem("ce_pending_ad");
+  const left = Math.ceil((p.t + 10000 - Date.now()) / 1000);
+  adMode = p.mode || "spin";
+  if (left <= 0) { finishAdSpin(); toast("Spin unlock ho gaya 🎉"); return; }
+  adBusy = true; $("adov").hidden = false; $("ovLoad").style.display = "none"; $("ovCancel").hidden = true;
+  $("ovSlot").innerHTML = "";
+  let l = left;
+  $("ovMsg").textContent = "Bas " + l + " second aur ruko, spin unlock ho jayega";
+  clearInterval(adWatch);
+  adWatch = setInterval(() => {
+    l--;
+    if (l > 0) { $("ovMsg").textContent = "Bas " + l + " second aur ruko, spin unlock ho jayega"; return; }
+    clearInterval(adWatch); finishAdSpin(); toast("Spin unlock ho gaya 🎉");
+  }, 1000);
+}
+
 function openAd(mode, auto) {
   if (adBusy) return;
   const s = adState(), wait = Math.ceil((s.t + AD_COOLDOWN * 1000 - Date.now()) / 1000);
@@ -297,8 +320,15 @@ function openAd(mode, auto) {
   $("adStart").disabled = true; $("spinBtn").disabled = true;
   $("ovSlot").innerHTML = ""; $("adov").hidden = false;
   $("ovLoad").style.display = "none"; $("ovCancel").hidden = false;
-  // Auto ad (spin ke baad) bina tap ke khulta hai, isliye seedha button dikhao.
-  if (auto) { showAdButton(); return; }
+  // Auto ad (spin ke baad): bina click ke nayi window phone rok deta hai,
+  // isliye ad apne aap usi tab mein khulta hai. Wapas aane par (10 second
+  // baad) spin unlock ho jayega — pending state save kar do.
+  if (auto) {
+    try { localStorage.setItem("ce_pending_ad", JSON.stringify({ mode: adMode, uid, t: Date.now() })); } catch (err) {}
+    $("ovMsg").textContent = "Ad khul raha hai… 10 second dekhkar wapas aao";
+    setTimeout(() => { location.href = SMARTLINK; }, 600);
+    return;
+  }
   const w = window.open(SMARTLINK, "_blank");
   if (!w || w.closed) { showAdButton(); return; }
   startAdCountdown();
