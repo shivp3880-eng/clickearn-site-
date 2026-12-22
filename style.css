@@ -132,3 +132,31 @@ body.ce-lite::before,body.ce-lite::after{display:none}
 @media(min-width:700px){
   body.app .wrap{max-width:560px}
 }
+
+/* ===== Chhote animations (2026-12-22) ===== */
+@keyframes ceFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes cePop{0%{transform:scale(.85);opacity:0}60%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+@keyframes ceShine{0%{transform:translateX(-120%) skewX(-18deg)}100%{transform:translateX(240%) skewX(-18deg)}}
+@keyframes ceBounceSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes ceSlideIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.lg img{animation:ceFloat 3.2s ease-in-out infinite}
+.card.bal::before{animation:ceShine 4.5s ease-in-out infinite}
+a.qa .ico{animation:ceFloat 2.8s ease-in-out infinite}
+a.qa:nth-child(2) .ico{animation-delay:.4s}
+a.qa:nth-child(3) .ico{animation-delay:.8s}
+a.qa:nth-child(4) .ico{animation-delay:1.2s}
+.badge{animation:cePop .45s ease both}
+.chip{animation:cePop .4s ease both}
+.bnav a.on .mi{animation:ceBounceSoft 1.6s ease-in-out infinite}
+#ceChatFab{animation:ceBounceSoft 2.4s ease-in-out infinite}
+#ceChat{animation:ceSlideIn .3s ease both}
+.ce-msg{animation:cePop .25s ease both}
+.ow-item,.act-row,.rk{animation:ceSlideIn .35s ease both}
+.btn:active{transform:scale(.96)}
+.tabs .btn.on{animation:cePop .3s ease both}
+#toast{animation:cePop .3s ease both}
+.wheelbox.idle .ptr{animation:ceBounceSoft 1.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){
+  .lg img,.card.bal::before,a.qa .ico,.badge,.chip,.bnav a.on .mi,#ceChatFab,#ceChat,.ce-msg,.ow-item,.act-row,.rk,.tabs .btn.on,#toast,.wheelbox.idle .ptr{animation:none!important}
+}
+body.ce-lite .lg img,body.ce-lite a.qa .ico,body.ce-lite #ceChatFab{animation:none!important}

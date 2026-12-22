@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://js.onclckmn.com" crossorigin>
 <link rel="preload" as="script" href="https://js.onclckmn.com/static/onclicka.js">
 <style>.ovspin{width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#FFB300;animation:ovrot .8s linear infinite;margin:0 auto 14px}@keyframes ovrot{to{transform:rotate(360deg)}}#ovLoad{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#eee;z-index:4;pointer-events:none}#ovCancel{position:absolute;top:64px;right:12px;z-index:7;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 16px;font:600 .9rem inherit;cursor:pointer}@media (prefers-reduced-motion:reduce){.ovspin{animation:none}}</style>
-<link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined&display=swap" rel="stylesheet"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=4"><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="preconnect" href="https://offerwall.gg" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"><link rel="prefetch" href="dashboard.html"><link rel="prefetch" href="withdraw.html"><link rel="prefetch" href="settings.html"></head>
+<link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined&display=swap" rel="stylesheet"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=5"><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="preconnect" href="https://offerwall.gg" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"><link rel="prefetch" href="dashboard.html"><link rel="prefetch" href="withdraw.html"><link rel="prefetch" href="settings.html"></head>
 <body class="app earnpage"><div class="wrap">
 <div class="hd"><div class="lg"><img src="logo.png?v=4" fetchpriority="high" alt="CE" width="42" height="42" decoding="async" onerror="this.style.display='none'"></div><div class="t"><b>ClickEarn<span style="color:var(--y)">India</span></b><small data-i18n="nav_earn">Earn</small></div><span class="chip"><span class="mi">monetization_on</span><span id="pts">0 pts</span></span><a class="av" id="av" href="settings.html" title="Settings"></a></div>
 <div class="cap" data-i18n="e_hub">Earning hub</div><h2 style="margin:2px 0 14px;font-size:1.5rem" data-i18n="e_title">Task Chuno aur Kamao</h2>
@@ -331,11 +331,38 @@ function updateSpinHint() {
   const next = SPIN_AD_EVERY - (st.n % SPIN_AD_EVERY);
   el.textContent = spinNeedsAd(st) ? tx("e_spinadreq") : (next === SPIN_AD_EVERY ? tx("e_spinfree2") : tx("e_spinleft", { n: next }));
 }
+
+// Spin sound: browser ke andar hi banta hai, koi audio file nahi.
+// Settings mein Sound Off ho to band rahega.
+let ceAudio = null;
+const soundOn = () => { try { return localStorage.getItem("ce_pref_sound") !== "0"; } catch (err) { return true; } };
+function ceTone(freq, dur, delay, vol) {
+  if (!soundOn()) return;
+  try {
+    ceAudio = ceAudio || new (window.AudioContext || window.webkitAudioContext)();
+    if (ceAudio.state === "suspended") ceAudio.resume();
+    const t = ceAudio.currentTime + (delay || 0);
+    const o = ceAudio.createOscillator(), g = ceAudio.createGain();
+    o.type = "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol || 0.12, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g); g.connect(ceAudio.destination);
+    o.start(t); o.stop(t + dur + 0.02);
+  } catch (err) {}
+}
+function spinSound() {
+  // Wheel ghumte hue tick-tick, dheere-dheere slow
+  let delay = 0, gap = 90;
+  while (delay < 4000) { ceTone(880, 0.05, delay / 1000, 0.06); delay += gap; gap = Math.min(420, gap * 1.12); }
+}
+function winSound() { [660, 880, 1100, 1320].forEach((f, i) => ceTone(f, 0.22, i * 0.11, 0.14)); }
+
 function doSpin() {
   busy = true; $("spinBtn").disabled = true;
   const i = Math.floor(Math.random() * N);
   rot = rot - (rot % 360) + 360 * 5 + ((360 - (i * A + A / 2)) % 360);
   cv.style.transform = `rotate(${rot}deg)`;
+  spinSound(); if (navigator.vibrate) { try { navigator.vibrate(60); } catch (err) {} }
   setTimeout(async () => {
     let needAd = false;
     try {
@@ -343,7 +370,7 @@ function doSpin() {
       await credit(SEG[i], { spinDate: today(), spinCount: used + 1, tasks: increment(1) }, { type: "spin", label: "Lucky Spin" });
       setDoc(doc(db, "stats", "global"), { totalTasks: increment(1) }, { merge: true }).catch(() => {});
       const st = spinState(), nn = st.n + 1; needAd = nn % SPIN_AD_EVERY === 0; saveSpin(nn, needAd);
-      toast(tx("e_spinwin", { n: SEG[i] }));
+      toast(tx("e_spinwin", { n: SEG[i] })); winSound();
     } catch (e) { toast("Error: " + (e.code || e.message || String(e))); }
     busy = false; render(); updateSpinHint();
     if (needAd) setTimeout(() => openAd("spin", true), 700); // 2 spin ke baad ad button aayega (phone popup na roke)

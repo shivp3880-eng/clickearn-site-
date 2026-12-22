@@ -12,7 +12,7 @@
 <link rel="dns-prefetch" href="https://bauval.org">
 <link rel="dns-prefetch" href="https://araplhn.org">
 <style>iframe:not([data-src]){background:transparent!important;border-radius:0!important;box-shadow:none!important}</style>
-<link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined&display=swap" rel="stylesheet"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=4"><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"><link rel="prefetch" href="dashboard.html"><link rel="prefetch" href="earn.html"><link rel="prefetch" href="withdraw.html"></head>
+<link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined&display=swap" rel="stylesheet"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=5"><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"><link rel="prefetch" href="dashboard.html"><link rel="prefetch" href="earn.html"><link rel="prefetch" href="withdraw.html"></head>
 <body class="app"><div class="wrap">
 <div class="hd"><div class="lg"><img src="logo.png?v=4" fetchpriority="high" alt="CE" width="42" height="42" decoding="async" onerror="this.style.display='none'"></div><div class="t"><b>ClickEarn<span style="color:var(--y)">India</span></b><small data-i18n="nav_settings">Settings</small></div><span class="chip"><span class="mi">monetization_on</span><span id="hp">0</span> pts</span></div>
 
@@ -39,6 +39,7 @@
 <div class="srow"><span>Bada text</span><button class="btn alt sm" id="setBig">Off</button></div>
 <div class="srow"><span>Halka mode (purana phone / data bachat)</span><button class="btn alt sm" id="setLite">Off</button></div>
 <div class="srow"><span>Vibration</span><button class="btn alt sm" id="setVib">On</button></div>
+<div class="srow"><span>Spin sound</span><button class="btn alt sm" id="setSound">On</button></div>
 <div class="srow"><span>Naam badlo</span><button class="btn alt sm" id="setName">Badlo</button></div>
 <div class="srow"><span>Meri UPI ID (phone mein save)</span><button class="btn alt sm" id="setUpi">Save karo</button></div>
 <div class="srow"><span>Password reset email bhejo</span><button class="btn alt sm" id="setPass">Bhejo</button></div>
@@ -91,12 +92,14 @@ function paintToggles() {
   $("setBig").textContent = pref.get("bigtext", false) ? "On" : "Off";
   $("setLite").textContent = pref.get("lite", false) ? "On" : "Off";
   $("setVib").textContent = pref.get("vibrate", true) ? "On" : "Off";
+  $("setSound").textContent = pref.get("sound", true) ? "On" : "Off";
 }
 paintToggles();
 $("setChat").onclick = openHelpChat;
 $("setBig").onclick = () => { pref.set("bigtext", !pref.get("bigtext", false)); paintToggles(); toast("Bada text " + ($("setBig").textContent)); };
 $("setLite").onclick = () => { pref.set("lite", !pref.get("lite", false)); paintToggles(); toast("Halka mode " + ($("setLite").textContent)); };
 $("setVib").onclick = () => { pref.set("vibrate", !pref.get("vibrate", true)); paintToggles(); buzz(60); };
+$("setSound").onclick = () => { pref.set("sound", !pref.get("sound", true)); paintToggles(); toast("Spin sound " + $("setSound").textContent); };
 $("setName").onclick = async () => {
   const name = (prompt("Apna naya naam likho") || "").trim().slice(0, 60);
   if (!name || !myUid) return;
