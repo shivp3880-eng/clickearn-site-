@@ -19,12 +19,20 @@
 <div class="cap" data-i18n="e_hub">Earning hub</div><h2 style="margin:2px 0 14px;font-size:1.5rem" data-i18n="e_title">Task Chuno aur Kamao</h2>
 
 <div class="tabs" id="tabs">
+ <button class="btn" data-t="offers"><span class="mi">sports_esports</span><span>App/Game</span></button>
  <button class="btn on" data-t="ads"><span class="mi">smart_display</span><span data-i18n="e_t_ads">Ads</span></button>
  <button class="btn" data-t="spin"><span class="mi">casino</span><span data-i18n="e_t_spin">Spin</span></button>
  <button class="btn" data-t="quiz"><span class="mi">quiz</span><span data-i18n="e_t_quiz">Quiz</span></button>
  <button class="btn" data-t="scratch"><span class="mi">redeem</span><span>Scratch</span></button>
  <button class="btn" data-t="lucky"><span class="mi">casino</span><span>Lucky No.</span></button>
 </div>
+
+<section class="pane card" id="offers" style="padding:0;overflow:hidden">
+ <div style="padding:14px 14px 8px"><h3 style="margin:0">📱 App Download + Game Offers</h3>
+ <p class="mut" style="margin:6px 0 0">App download karo, game mein level poora karo — points apne aap jud jayenge. Survey pasand na ho to use chhod do.</p></div>
+ <div id="moonLoad" class="info" style="margin:10px 14px">Offers load ho rahe hain…</div>
+ <iframe id="moonFrame" title="App aur Game Offers" style="width:100%;height:78dvh;border:0;display:none;background:#fff" allow="clipboard-write"></iframe>
+</section>
 
 <section class="pane on card" id="ads">
  <div class="rw" style="align-items:flex-start"><div class="ico" style="background:#4B1DA8"><span class="mi">videocam</span></div><h3 style="flex:1;margin:0 10px" data-i18n="e_adt">Ad dekho, points kamao</h3><span class="chip g" id="adRw">+0 pts</span></div>
@@ -139,9 +147,9 @@ function startRates() { onSnapshot(doc(db, "config", "rates"), s => {
   try { setWheel(); } catch (e) {}
   try { render(); } catch (e) {}
 }, () => {}); }
-let uid, d = {}, busy = false, quizRunning = false;
+let uid, d = {}, busy = false, quizRunning = false, curUser = null, moonLoaded = false;
 requireUser(u => {
-  uid = u.uid; paintAvatar($("av"), u); startRates();
+  uid = u.uid; curUser = u; paintAvatar($("av"), u); startRates(); if (location.hash === "#offers") loadMoonetix();
   document.querySelectorAll("iframe[data-src]").forEach(f => {
     if (f.dataset.src) { f.src = f.dataset.src.replace("{uid}", uid); f.hidden = false; f.nextElementSibling?.remove(); }
   });
@@ -178,7 +186,17 @@ function show(t) {
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
   document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === t));
 }
-$("tabs").onclick = e => { const t = e.target.closest("button")?.dataset.t; if (t) { show(t); history.replaceState(null, "", "#" + t); } };
+$("tabs").onclick = e => { const t = e.target.closest("button")?.dataset.t; if (t) { show(t); history.replaceState(null, "", "#" + t); if (t === "offers") loadMoonetix(); } };
+async function loadMoonetix() {
+  if (moonLoaded || !curUser) return; moonLoaded = true;
+  try {
+    const idToken = await curUser.getIdToken();
+    const r = await fetch("https://clickearn-postback.dookai79.workers.dev/moonetix-link", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ idToken }) });
+    const j = await r.json();
+    if (!j.ok || !j.url) throw new Error(j.error || "fail");
+    const f = $("moonFrame"); f.src = j.url; f.style.display = "block"; $("moonLoad").hidden = true;
+  } catch (e) { moonLoaded = false; $("moonLoad").textContent = "Offers load nahi hue. Internet check karke tab dobara kholo."; }
+}
 if (document.getElementById(location.hash.slice(1))?.classList.contains("pane")) show(location.hash.slice(1));
 
 // ===== Ads: Adsterra Smartlink (alag tab mein khulta hai) =====
