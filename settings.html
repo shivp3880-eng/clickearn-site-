@@ -74,7 +74,7 @@
 <nav class="bnav"><a href="dashboard.html"><span class="mi">home</span><span data-i18n="nav_home">Home</span></a><a href="earn.html"><span class="mi">stars</span><span data-i18n="nav_earn">Earn</span></a><a href="withdraw.html"><span class="mi">account_balance_wallet</span><span data-i18n="nav_wallet">Wallet</span></a><a class="on" href="settings.html"><span class="mi">settings</span><span data-i18n="nav_settings">Settings</span></a></nav>
 <script type="module">
 import { db, auth } from "./firebase-config.js";
-import { requireUser, logout, toINR, toast, paintAvatar, pref, openHelpChat, buzz } from "./common.js?v=9";
+import { requireUser, logout, toINR, toast, paintAvatar, pref, openHelpChat, buzz } from "./common.js?v=10";
 import { tx, applyLang, setLang, getLang, LANGS } from "./i18n.js?v=4";
 import { doc, onSnapshot, collection, query, where, orderBy, limit, getDocs, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const $ = id => document.getElementById(id);

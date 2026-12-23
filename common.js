@@ -223,3 +223,30 @@ window.__ceReady = true;
     setTimeout(() => rip.remove(), 650);
   }, { passive: true });
 })();
+
+// ===== Bottom bar hamesha screen par fix rakho =====
+(function () {
+  const nav = document.querySelector(".bnav");
+  if (!nav) return;
+  function fix() {
+    nav.style.position = "fixed";
+    nav.style.left = "50%";
+    nav.style.transform = "translateX(-50%)";
+    nav.style.zIndex = "9999";
+    const vv = window.visualViewport;
+    if (vv) {
+      const hidden = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+      nav.style.bottom = (14 + hidden) + "px";
+    } else {
+      nav.style.bottom = "14px";
+    }
+  }
+  fix();
+  addEventListener("scroll", fix, { passive: true });
+  addEventListener("resize", fix);
+  if (window.visualViewport) {
+    visualViewport.addEventListener("resize", fix);
+    visualViewport.addEventListener("scroll", fix);
+  }
+  setInterval(fix, 800);
+})();
