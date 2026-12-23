@@ -134,11 +134,20 @@ function owFallback() {
   frame.onload = () => { loading.hidden = true; };
   frame.src = "https://offerwall.gg/wall/" + encodeURIComponent(OFFERWALL_PUBLIC_KEY) + "?userId=" + encodeURIComponent(uid);
 }
+function owMinutes(o){const m=String(o.name+" "+(o.description||"")).match(/(\d+)\s*min/i);return m?Number(m[1]):null;}
+function owEasy(o){const c=o.categories||[];const mins=owMinutes(o);
+  if(c.includes("ptc")||c.includes("oneclick")||c.includes("traffic"))return 0;
+  if(c.includes("survey"))return mins===null?50:mins;
+  if(c.includes("quiz")||c.includes("video"))return 5;
+  if(c.includes("signup"))return 20;
+  if(c.includes("game")||c.includes("mobilegame")||c.includes("app"))return 30;
+  return 60;}
 function owCard(o) {
   const pts = o.rewardIsVariable ? "Points badalte rehte hain"
     : (o.rewardUpTo ? "up to " : "") + Math.round(o.reward).toLocaleString("en-IN") + " Points" + (o.rewardPer ? " / " + esc(o.rewardPer) : "");
   const img = o.image ? '<img class="ow-img" src="' + esc(o.image) + '" alt="" loading="lazy" onerror="this.remove()">' : '<div class="ow-img ow-noimg"><span class="mi">redeem</span></div>';
   return '<div class="ow-item">' + img + '<div class="ow-main"><b>' + esc(o.name) + '</b>' +
+    (owMinutes(o)!==null ? '<small>⏱️ Lagbhag ' + owMinutes(o) + ' minute lagega' + (owMinutes(o)<=5 ? ' · Asaan wala' : '') + '</small>' : '') +
     (o.requirements ? '<small>' + esc(o.requirements) + '</small>' : '') +
     '<span class="ow-pts">' + pts + '</span></div>' +
     (o.clickUrl ? '<a class="btn y sm ow-start" href="' + esc(o.clickUrl) + '" target="_blank" rel="noopener">Start</a>' : '') + '</div>';
@@ -152,10 +161,10 @@ async function owFetch(append) {
     if (!r.ok) throw new Error(r.status);
     const data = await r.json();
     if (data.categories) owRenderCats(data.categories);
-    const offers = data.offers || [];
+    const offers = (data.offers || []).slice().sort((a,b)=>owEasy(a)-owEasy(b));
     owPages = data.pagination?.pages || 1;
     if (!offers.length && !append) list.innerHTML = '<div class="slot">Is category mein abhi koi offer nahi hai. Upar se dusri category chuno.</div>';
-    else list.innerHTML = (append ? list.innerHTML : "") + offers.map(owCard).join("");
+    else list.innerHTML = (append ? list.innerHTML : '<div class="slot">💡 Pehle upar wale asaan aur chhote wale karo. Survey pura khatm karke Thank You page tak jao, tabhi points milenge. Beech mein band ho jaye to points nahi milte.</div>') + offers.map(owCard).join("");
     $("owMore").hidden = owPage >= owPages;
   } catch (e) {
     if (!append) owFallback(); else toast("Aur offers load nahi hue, phir try karo");
