@@ -125,15 +125,16 @@ window.__ceReady = true;
   const cur = location.pathname.split("/").pop();
   const idx = pages.indexOf(cur);
   if (idx < 0) return;
-  let sx = 0, sy = 0, st = 0;
-  addEventListener("touchstart", e => {
-    const t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; st = Date.now();
+  let sx = 0, sy = 0, st = 0, tracking = false;
+  document.addEventListener("touchstart", e => {
+    const t = e.touches[0]; sx = t.clientX; sy = t.clientY; st = Date.now(); tracking = true;
   }, { passive: true });
-  addEventListener("touchend", e => {
-    if (window.__ceNoSwipe) return;
+  document.addEventListener("touchend", e => {
+    if (!tracking || window.__ceNoSwipe) return;
+    tracking = false;
     const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-    if (Date.now() - st > 600 || Math.abs(dx) < 90 || Math.abs(dy) > 60) return;
-    if (e.target.closest("input,textarea,select,canvas,.tabs,#helpPanel")) return;
+    if (Date.now() - st > 800 || Math.abs(dx) < 60 || Math.abs(dy) > 80) return;
+    if (e.target.closest && e.target.closest("input,textarea,select,canvas,#helpPanel")) return;
     const next = dx < 0 ? idx + 1 : idx - 1;
     if (next < 0 || next >= pages.length) return;
     document.body.style.transition = "transform .18s ease,opacity .18s ease";
