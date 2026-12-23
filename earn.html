@@ -22,6 +22,8 @@
  <button class="btn on" data-t="ads"><span class="mi">smart_display</span><span data-i18n="e_t_ads">Ads</span></button>
  <button class="btn" data-t="spin"><span class="mi">casino</span><span data-i18n="e_t_spin">Spin</span></button>
  <button class="btn" data-t="quiz"><span class="mi">quiz</span><span data-i18n="e_t_quiz">Quiz</span></button>
+ <button class="btn" data-t="scratch"><span class="mi">redeem</span><span>Scratch</span></button>
+ <button class="btn" data-t="lucky"><span class="mi">casino</span><span>Lucky No.</span></button>
 </div>
 
 <section class="pane on card" id="ads">
@@ -59,6 +61,23 @@
 
  <div class="wheelbox"><div class="ptr"></div><canvas id="wheel" width="300" height="300"></canvas></div>
  <button class="btn y" id="spinBtn" style="width:100%"><span class="mi">casino</span> <span data-i18n="e_spinbtn">Spin karo</span></button>
+</section>
+
+<section class="pane card" id="scratch" style="text-align:center">
+ <h3>🎁 Scratch Card</h3>
+ <p class="mut" id="scratchInfo">Ad dekho, card scratch karo, points jeeto!</p>
+ <div style="position:relative;width:260px;height:160px;margin:14px auto;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#7C3AED,#FFB300)">
+  <div id="scratchPrize" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800;color:#fff">?</div>
+  <canvas id="scratchCv" width="260" height="160" style="position:absolute;inset:0;touch-action:none"></canvas>
+ </div>
+ <button class="btn y" id="scratchBtn" style="width:100%">Ad dekho aur Scratch karo</button>
+</section>
+
+<section class="pane card" id="lucky" style="text-align:center">
+ <h3>🍀 Lucky Number</h3>
+ <p class="mut" id="luckyInfo">1 se 9 mein ek number chuno. Sahi nikla to 50 points!</p>
+ <div id="luckyGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:14px auto"></div>
+ <button class="btn y" id="luckyBtn" style="width:100%">Ad dekho aur Number kholo</button>
 </section>
 
 <section class="pane card" id="quiz">
@@ -284,6 +303,67 @@ async function checkAdBlock() {
 setTimeout(checkAdBlock, 1500);
 
 $("ovCancel").onclick = () => { pendingSpin = null; closeOverlay(tx("e_adnone")); };
+
+
+// ===== Scratch Card + Lucky Number (ad ke baad points) =====
+const gameState=(k)=>{try{const s=JSON.parse(localStorage.getItem(k+"_"+uid));return s&&s.d===today()?s:{d:today(),n:0};}catch(e){return{d:today(),n:0};}};
+const saveGame=(k,s)=>localStorage.setItem(k+"_"+uid,JSON.stringify(s));
+let scratchPrize=0, scratchReady=false;
+function paintScratch(){
+  const c=$("scratchCv"),x=c.getContext("2d");
+  x.globalCompositeOperation="source-over";x.fillStyle="#9ca3af";x.fillRect(0,0,260,160);
+  x.fillStyle="#374151";x.font="800 20px Plus Jakarta Sans,sans-serif";x.textAlign="center";
+  x.fillText("YAHAN SCRATCH KARO",130,85);
+  $("scratchPrize").textContent="?";
+}
+paintScratch();
+function scratchInfo(){const s=gameState("ce_scratch");$("scratchInfo").textContent="Aaj "+s.n+"/10 scratch ho gaye. Ad dekho, card scratch karo, points jeeto!";}
+scratchInfo();
+$("scratchBtn").onclick=()=>{
+  const s=gameState("ce_scratch");
+  if(s.n>=10)return toast("Aaj ke 10 scratch ho gaye, kal phir aana!");
+  pendingSpin=()=>{
+    const W=[[5,300],[10,250],[15,180],[25,120],[50,40],[100,10]];
+    let r=Math.random()*900;scratchPrize=5;
+    for(const[v,w]of W){if(r<w){scratchPrize=v;break;}r-=w;}
+    scratchReady=true;paintScratch();
+    $("scratchPrize").textContent="+"+scratchPrize+" pts";
+    toast("Card taiyaar hai, ungli se scratch karo! 🎁");
+  };
+  openAd("spin");
+};
+(()=>{const c=$("scratchCv"),x=c.getContext("2d");let down=false,cleared=false;
+  const pos=e=>{const r=c.getBoundingClientRect();const t=e.touches?e.touches[0]:e;return[(t.clientX-r.left)*260/r.width,(t.clientY-r.top)*160/r.height];};
+  const rub=e=>{if(!down||!scratchReady)return;const[a,b]=pos(e);x.globalCompositeOperation="destination-out";x.beginPath();x.arc(a,b,26,0,7);x.fill();
+    if(!cleared){const img=x.getImageData(0,0,260,160).data;let clear=0;for(let i=3;i<img.length;i+=40)if(img[i]===0)clear++;
+      if(clear/(img.length/40)>0.45){cleared=true;scratchReady=false;
+        const s=gameState("ce_scratch");s.n++;saveGame("ce_scratch",s);scratchInfo();
+        credit(scratchPrize,{tasks:increment(1)},{type:"scratch",label:"Scratch Card"}).then(()=>{toast("🎉 +"+scratchPrize+" points jud gaye!");winSound();}).catch(()=>toast("Points nahi jude, phir try karo"));
+        setTimeout(()=>{cleared=false;paintScratch();},2500);
+      }}};
+  c.addEventListener("pointerdown",e=>{down=true;rub(e);});
+  c.addEventListener("pointermove",rub);
+  addEventListener("pointerup",()=>down=false);
+})();
+let luckyPick=0;
+function luckyInfo(){const s=gameState("ce_lucky");$("luckyInfo").textContent="Aaj "+s.n+"/10 baar khela. 1 se 9 mein number chuno, sahi nikla to 50 points!";}
+luckyInfo();
+$("luckyGrid").innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>'<button class="btn alt" data-n="'+n+'" style="font-size:1.3rem;padding:16px 0">'+n+'</button>').join("");
+$("luckyGrid").onclick=e=>{const b=e.target.closest("button");if(!b)return;luckyPick=+b.dataset.n;
+  document.querySelectorAll("#luckyGrid button").forEach(x=>x.classList.toggle("y",+x.dataset.n===luckyPick));};
+$("luckyBtn").onclick=()=>{
+  if(!luckyPick)return toast("Pehle ek number chuno!");
+  const s=gameState("ce_lucky");
+  if(s.n>=10)return toast("Aaj ke 10 chance ho gaye, kal phir aana!");
+  pendingSpin=()=>{
+    const win=1+Math.floor(Math.random()*9);
+    s.n++;saveGame("ce_lucky",s);luckyInfo();
+    document.querySelectorAll("#luckyGrid button").forEach(x=>{x.classList.toggle("y",+x.dataset.n===win);});
+    const pts=win===luckyPick?50:(Math.abs(win-luckyPick)===1?10:2);
+    credit(pts,{tasks:increment(1)},{type:"lucky",label:"Lucky Number"}).then(()=>{toast(win===luckyPick?"🎉 Sahi number! +50 points!":"Lucky number "+win+" tha, +"+pts+" points mile");if(pts>=50)winSound();}).catch(()=>toast("Points nahi jude, phir try karo"));
+  };
+  openAd("spin");
+};
 
 // Spin — UNLIMITED, ad every 2 spins
 const BASE = [500, 8, 12, 20, 5, 8, 30, 12], N = BASE.length, A = 360 / N, cv = $("wheel"), cx = cv.getContext("2d");
