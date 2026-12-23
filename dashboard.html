@@ -24,12 +24,15 @@
  <div class="card"><span class="cap" data-i18n="d_chk">Daily check-in</span><div class="big" style="margin:8px 0 10px">+<span id="chkPts">50</span> pts</div><button class="btn alt sm" id="chkBtn" style="width:100%">Check-in karo</button></div>
 </div>
 
+<div class="card" style="margin-top:14px"><h3>🗳️ Aaj ka Poll</h3><p class="mut" id="pollQ" style="margin:6px 0 12px"></p><div id="pollOpts" style="display:grid;gap:8px"></div></div>
+
 <div class="sec"><span class="mi" style="color:var(--y)">bolt</span> <span data-i18n="d_start">Kamaana shuru karo</span></div>
 <div class="row2" style="margin-top:0">
  <a class="card qa act" href="earn.html#ads"><span class="badge" id="bAd"></span><div class="ico"><span class="mi">smart_display</span></div><span data-i18n="q_ad">Ad dekho</span><small data-i18n="q_ad2">Ad dekho, points lo</small></a>
  <a class="card qa act" href="earn.html#spin"><div class="ico"><span class="mi">casino</span></div><span data-i18n="q_spin">Lucky Spin</span><small>Har 2 spin ke baad ek ad</small></a>
  <a class="card qa act" href="earn.html#quiz"><span class="badge" id="bQz"></span><div class="ico"><span class="mi">quiz</span></div><span data-i18n="q_quiz">Daily Quiz</span><small data-i18n="q_quiz2">5 aasan sawal</small></a>
- <a class="card qa act" href="earn.html#quiz"><div class="ico"><span class="mi">quiz</span></div><span>Quiz</span><small>Roz points kamao</small></a>
+ <a class="card qa act" href="earn.html#scratch"><div class="ico"><span class="mi">redeem</span></div><span>Scratch Card</span><small>100 pts tak jeeto</small></a>
+ <a class="card qa act" href="earn.html#lucky"><div class="ico"><span class="mi">casino</span></div><span>Lucky Number</span><small>Sahi number = 50 pts</small></a>
 </div>
 
 <div class="card" style="margin-top:14px"><div class="ico"><span class="mi">group_add</span></div><h3 data-i18n="d_inv">Dost bulao</h3><p class="mut" style="margin:6px 0 12px" data-i18n="d_invp">Apna link share karo. Dost us link se join kare to aapka referral code uske account se jud jaata hai.</p>
@@ -68,7 +71,8 @@ function render() {
   $("bAd").textContent = "+" + S.adReward + " pts"; $("bQz").textContent = tx("d_perok", { n: S.quizPerCorrect });
   const link = d.refCode ? location.origin + location.pathname.replace("dashboard.html", "register.html") + "?ref=" + d.refCode : "";
   $("ref").value = link; $("wa").href = "https://wa.me/?text=" + encodeURIComponent(tx("d_wamsg") + link);
-  $("chkPts").textContent = S.dailyBonus;
+  $("chkPts").textContent = STREAK[streakDay()-1];
+  renderPoll();
   if (ready()) { $("chkBtn").disabled = false; $("chkBtn").className = "btn y sm"; $("chkBtn").textContent = tx("d_chkbtn"); }
   else { const m = Math.ceil((864e5 - (Date.now() - d.lastCheckin)) / 6e4); $("chkBtn").disabled = true; $("chkBtn").textContent = tx("d_chkin", { h: Math.floor(m / 60), m: m % 60 }); }
 }
@@ -85,10 +89,33 @@ async function credit(pts, extra = {}, act = null) {
   setDoc(doc(db, "leaderboard", uid), { name: (d.name || "User").split(" ")[0], earned }).catch(() => {});
   if (act) logActivity(act.type, act.label, pts);
 }
+const STREAK=[10,15,20,30,40,60,100];
+function streakDay(){const last=d.lastCheckin||0,now=Date.now();
+  if(now-last<864e5)return d.streak||1;
+  if(now-last<1728e5)return Math.min(7,(d.streak||0)+1);
+  return 1;}
 $("chkBtn").onclick = async () => {
   if (!ready()) return;
-  try { await credit(S.dailyBonus, { lastCheckin: Date.now() }, { type: "checkin", label: "Daily check-in" }); toast(tx("d_chkok", { p: S.dailyBonus })); } catch (e) { toast("Error: " + e.code); }
+  const day=streakDay(),pts=STREAK[day-1];
+  try { await credit(pts, { lastCheckin: Date.now(), streak: day }, { type: "checkin", label: "Daily check-in streak day "+day }); toast("🔥 Streak day "+day+"! +"+pts+" points"); } catch (e) { toast("Error: " + e.code); }
 };
+const POLLS=[
+ ["Tum points sabse zyada kahan se kamaana chahte ho?",["Ad dekhkar","Game khelkar","Spin karke","Quiz khelkar"]],
+ ["Phone mein sabse zyada kya chalate ho?",["YouTube","Instagram","Game","WhatsApp"]],
+ ["Paise nikalne ke liye kaunsi app best hai?",["Google Pay","PhonePe","Paytm","Koi bhi"]],
+ ["Roz kitna time phone chalate ho?",["1 ghanta","2-3 ghante","4-5 ghante","5 se zyada"]],
+ ["Kaunsa game sabse pasand hai?",["Cricket game","Car racing","Puzzle","Ludo"]],
+ ["Website par aur kya hona chahiye?",["Aur game","Aur quiz","Video task","Daily bonus"]],
+ ["Tum kis sheher se ho?",["Delhi","UP","Bihar","Dusra sheher"]]];
+function renderPoll(){
+  const idx=Math.floor(Date.now()/864e5)%POLLS.length,[q,opts]=POLLS[idx];
+  $("pollQ").textContent=q;
+  if(d.pollDate===today()){$("pollOpts").innerHTML='<p class="mut">✅ Aaj ka poll ho gaya, +2 points mil gaye. Kal naya sawal aayega!</p>';return;}
+  $("pollOpts").innerHTML=opts.map(o=>'<button class="btn alt" data-o="'+o+'">'+o+'</button>').join("");
+}
+$("pollOpts").onclick=async e=>{const b=e.target.closest("button");if(!b||d.pollDate===today())return;
+  try{await credit(2,{pollDate:today()},{type:"poll",label:"Daily poll"});toast("🗳️ +2 points! Dhanyavaad");renderPoll();}catch(err){toast("Error: "+err.code);}};
+
 $("copy").onclick = () => { navigator.clipboard.writeText($("ref").value); toast(tx("d_copied")); };
 
 </script></body></html>
