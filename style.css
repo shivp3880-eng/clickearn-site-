@@ -174,3 +174,6 @@ body.ce-lite .lg img,body.ce-lite a.qa .ico,body.ce-lite #ceChatFab{animation:no
 .tabs .btn{transition:background .22s ease,color .22s ease,transform .15s ease}
 html{scroll-behavior:smooth}
 body.app .wrap{will-change:transform,opacity}
+/* hold-slide selection */
+.bnav a.drag-on,.tabs .btn.drag-on{background:linear-gradient(180deg,#ffdf7e,var(--y))!important;color:#241600!important;transform:scale(1.06);box-shadow:0 8px 22px rgba(255,180,0,.45)}
+.bnav,.tabs{touch-action:none}

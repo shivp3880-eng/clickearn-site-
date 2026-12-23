@@ -143,3 +143,33 @@ window.__ceReady = true;
     setTimeout(() => location.href = pages[next], 170);
   }, { passive: true });
 })();
+
+// ===== Hold karke slide: selection ungli ke saath chalta hai (iOS jaisa) =====
+(function () {
+  function dragBar(bar, items, onPick) {
+    if (!bar || !items.length) return;
+    let down = false, last = -1;
+    const pick = x => {
+      let best = 0, bd = 1e9;
+      items.forEach((el, i) => { const r = el.getBoundingClientRect(), c = r.left + r.width / 2, d = Math.abs(x - c); if (d < bd) { bd = d; best = i; } });
+      return best;
+    };
+    const show = i => items.forEach((el, j) => el.classList.toggle("drag-on", i === j));
+    bar.addEventListener("touchstart", e => { down = true; last = pick(e.touches[0].clientX); show(last); }, { passive: true });
+    bar.addEventListener("touchmove", e => {
+      if (!down) return;
+      e.preventDefault();
+      const i = pick(e.touches[0].clientX);
+      if (i !== last) { last = i; show(i); if (navigator.vibrate) navigator.vibrate(8); }
+    }, { passive: false });
+    const end = () => { if (!down) return; down = false; items.forEach(el => el.classList.remove("drag-on")); if (last >= 0) onPick(last); };
+    bar.addEventListener("touchend", end, { passive: true });
+    bar.addEventListener("touchcancel", end, { passive: true });
+  }
+  window.__ceDragBar = dragBar;
+  const nav = document.querySelector(".bnav");
+  if (nav) {
+    const links = [...nav.querySelectorAll("a")];
+    dragBar(nav, links, i => { const href = links[i].getAttribute("href"); if (href && !location.pathname.endsWith(href)) location.href = href; });
+  }
+})();
