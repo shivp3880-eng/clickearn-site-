@@ -210,3 +210,6 @@ img{content-visibility:visible}
 #offers{margin-left:-8px;margin-right:-8px;padding:14px 10px}
 #moonCats{display:grid!important;grid-template-columns:1fr 1fr}
 #moonCats .btn{width:100%}
+body.app .wrap{padding-left:8px;padding-right:8px}
+body.app .card{padding:16px 12px}
+#offers{margin-left:0;margin-right:0}
