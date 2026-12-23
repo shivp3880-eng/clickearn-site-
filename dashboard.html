@@ -89,15 +89,16 @@ async function credit(pts, extra = {}, act = null) {
   setDoc(doc(db, "leaderboard", uid), { name: (d.name || "User").split(" ")[0], earned }).catch(() => {});
   if (act) logActivity(act.type, act.label, pts);
 }
-const STREAK=[10,15,20,30,40,60,100];
-function streakDay(){const last=d.lastCheckin||0,now=Date.now();
-  if(now-last<864e5)return d.streak||1;
-  if(now-last<1728e5)return Math.min(7,(d.streak||0)+1);
+const STREAK=[10,15,20,30,40,50,50];
+function streakDay(){const last=d.lastCheckin||0,now=Date.now();let st=1;
+  try{st=JSON.parse(localStorage.getItem("ce_streak_"+uid)||"{}").day||1;}catch(e){}
+  if(now-last<864e5)return st;
+  if(now-last<1728e5)return Math.min(7,st+1);
   return 1;}
 $("chkBtn").onclick = async () => {
   if (!ready()) return;
   const day=streakDay(),pts=STREAK[day-1];
-  try { await credit(pts, { lastCheckin: Date.now(), streak: day }, { type: "checkin", label: "Daily check-in streak day "+day }); toast("🔥 Streak day "+day+"! +"+pts+" points"); } catch (e) { toast("Error: " + e.code); }
+  try { localStorage.setItem("ce_streak_"+uid, JSON.stringify({day})); await credit(pts, { lastCheckin: Date.now() }, { type: "checkin", label: "Daily check-in streak day "+day }); toast("🔥 Streak day "+day+"! +"+pts+" points"); } catch (e) { toast("Error: " + e.code); }
 };
 const POLLS=[
  ["Tum points sabse zyada kahan se kamaana chahte ho?",["Ad dekhkar","Game khelkar","Spin karke","Quiz khelkar"]],
@@ -110,11 +111,11 @@ const POLLS=[
 function renderPoll(){
   const idx=Math.floor(Date.now()/864e5)%POLLS.length,[q,opts]=POLLS[idx];
   $("pollQ").textContent=q;
-  if(d.pollDate===today()){$("pollOpts").innerHTML='<p class="mut">✅ Aaj ka poll ho gaya, +2 points mil gaye. Kal naya sawal aayega!</p>';return;}
+  if(localStorage.getItem("ce_poll_"+uid)===today()){$("pollOpts").innerHTML='<p class="mut">✅ Aaj ka poll ho gaya, +2 points mil gaye. Kal naya sawal aayega!</p>';return;}
   $("pollOpts").innerHTML=opts.map(o=>'<button class="btn alt" data-o="'+o+'">'+o+'</button>').join("");
 }
-$("pollOpts").onclick=async e=>{const b=e.target.closest("button");if(!b||d.pollDate===today())return;
-  try{await credit(2,{pollDate:today()},{type:"poll",label:"Daily poll"});toast("🗳️ +2 points! Dhanyavaad");renderPoll();}catch(err){toast("Error: "+err.code);}};
+$("pollOpts").onclick=async e=>{const b=e.target.closest("button");if(!b||localStorage.getItem("ce_poll_"+uid)===today())return;
+  try{await credit(2,{},{type:"poll",label:"Daily poll"});localStorage.setItem("ce_poll_"+uid,today());toast("🗳️ +2 points! Dhanyavaad");renderPoll();}catch(err){toast("Error: "+err.code);}};
 
 $("copy").onclick = () => { navigator.clipboard.writeText($("ref").value); toast(tx("d_copied")); };
 
