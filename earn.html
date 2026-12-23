@@ -13,19 +13,18 @@
 <link rel="dns-prefetch" href="https://araplhn.org">
 <style>iframe:not([data-src]){background:transparent!important;border-radius:0!important;box-shadow:none!important}</style>
 <style>.ovspin{width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#FFB300;animation:ovrot .8s linear infinite;margin:0 auto 14px}@keyframes ovrot{to{transform:rotate(360deg)}}#ovLoad{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#eee;z-index:4;pointer-events:none}#ovCancel{position:absolute;top:64px;right:12px;z-index:7;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:8px 16px;font:600 .9rem inherit;cursor:pointer}@media (prefers-reduced-motion:reduce){.ovspin{animation:none}}</style>
-<link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined&display=swap" rel="stylesheet"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=6"><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="preconnect" href="https://offerwall.gg" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"><link rel="prefetch" href="dashboard.html"><link rel="prefetch" href="withdraw.html"><link rel="prefetch" href="settings.html"></head>
+<link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined&display=swap" rel="stylesheet"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=6"><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"><link rel="prefetch" href="dashboard.html"><link rel="prefetch" href="withdraw.html"><link rel="prefetch" href="settings.html"></head>
 <body class="app earnpage"><div class="wrap">
 <div class="hd"><div class="lg"><img src="logo.png?v=4" fetchpriority="high" alt="CE" width="42" height="42" decoding="async" onerror="this.style.display='none'"></div><div class="t"><b>ClickEarn<span style="color:var(--y)">India</span></b><small data-i18n="nav_earn">Earn</small></div><span class="chip"><span class="mi">monetization_on</span><span id="pts">0 pts</span></span><a class="av" id="av" href="settings.html" title="Settings"></a></div>
 <div class="cap" data-i18n="e_hub">Earning hub</div><h2 style="margin:2px 0 14px;font-size:1.5rem" data-i18n="e_title">Task Chuno aur Kamao</h2>
 
 <div class="tabs" id="tabs">
- <button class="btn on" data-t="sv"><span class="mi">smart_display</span><span>Watch &amp; Earn</span></button>
- <button class="btn" data-t="ads"><span class="mi">smart_display</span><span data-i18n="e_t_ads">Ads</span></button>
+ <button class="btn on" data-t="ads"><span class="mi">smart_display</span><span data-i18n="e_t_ads">Ads</span></button>
  <button class="btn" data-t="spin"><span class="mi">casino</span><span data-i18n="e_t_spin">Spin</span></button>
  <button class="btn" data-t="quiz"><span class="mi">quiz</span><span data-i18n="e_t_quiz">Quiz</span></button>
 </div>
 
-<section class="pane card" id="ads">
+<section class="pane on card" id="ads">
  <div class="rw" style="align-items:flex-start"><div class="ico" style="background:#4B1DA8"><span class="mi">videocam</span></div><h3 style="flex:1;margin:0 10px" data-i18n="e_adt">Ad dekho, points kamao</h3><span class="chip g" id="adRw">+0 pts</span></div>
  <div class="info" style="margin-top:14px" data-i18n="e_adi">Start Ad dabao aur ad dekho.</div>
  <div style="height:14px"></div>
@@ -37,7 +36,7 @@
   3) Use <b>Automatic</b> ya <b>Off</b> kar do<br>
   4) Agar ad-blocker app hai to use band karo, ya Chrome ki site settings mein is website ke liye ads/pop-up <b>Allow</b> karo<br>
   5) Phir page refresh karke ad chalao</div>
-  <div style="margin-top:8px">Tab tak <b>Watch &amp; Earn</b> mein survey/game karke points kama sakte ho.</div>
+  <div style="margin-top:8px">Tab tak <b>Quiz</b> khelkar points kama sakte ho.</div>
  </div>
  <div style="display:flex;gap:10px;margin-top:12px"><button class="btn v" id="adStart" style="flex:1"><span class="mi">play_arrow</span><span data-i18n="e_start">Start Ad</span></button></div>
 </section>
@@ -55,7 +54,7 @@
   3) Use <b>Automatic</b> ya <b>Off</b> kar do<br>
   4) Agar ad-blocker app hai to use band karo, ya Chrome ki site settings mein is website ke liye ads/pop-up <b>Allow</b> karo<br>
   5) Phir page refresh karke ad chalao</div>
-  <div style="margin-top:8px">Tab tak <b>Watch &amp; Earn</b> mein survey/game karke points kama sakte ho.</div>
+  <div style="margin-top:8px">Tab tak <b>Quiz</b> khelkar points kama sakte ho.</div>
  </div>
 
  <div class="wheelbox"><div class="ptr"></div><canvas id="wheel" width="300" height="300"></canvas></div>
@@ -67,15 +66,6 @@
  <div id="quizBox"></div>
 </section>
 
-<section class="pane on card" id="sv">
- <div class="ow-cats" id="owCats"></div>
- <div class="ow-list" id="owList"><div class="slot ow-loading">Offers load ho rahe hain…</div></div>
- <button class="btn alt" id="owMore" type="button" hidden style="width:100%;margin-top:12px">Aur offers dikhao</button>
- <div class="ow-wall" id="owWall" hidden>
-  <div class="slot ow-loading" id="owLoading">Offers load ho rahe hain…</div>
-  <iframe id="owFrame" title="Watch &amp; Earn offers" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe>
- </div>
-</section>
 
 <style>#bannerAd iframe{width:300px;max-width:100%;height:250px;margin:0 auto;display:block;border:0;background:transparent}</style>
 <div id="bannerAd" class="card" style="margin-top:14px;text-align:center;min-height:70px;overflow:hidden">
@@ -120,76 +110,6 @@ applyLang();
 const RATE = { adReward: S.adReward, spinScale: 1, quizPerCorrect: S.quizPerCorrect };
 const clampN = (v, a, b, f) => { v = Number(v); return isFinite(v) ? Math.min(b, Math.max(a, v)) : f; };
 $("adRw").textContent = "+" + RATE.adReward + " pts";
-// ===== Watch & Earn: Offerwall.GG wall (lazy load, sirf button dabane par) =====
-// TODO(Vikram/Muse): neeche wali jagah Offerwall.GG Integration page ki PUBLIC key paste karo.
-// Ye public key hai (website par lagne wali), secret key kabhi yahan mat likhna.
-const OFFERWALL_PUBLIC_KEY = "25cf3270c075b7648b2427db79cd9222";
-const OFFERS_API = "https://clickearn-postback.dookai79.workers.dev/offers";
-let owLoaded = false, owCat = "", owPage = 1, owPages = 1, owBusy = false;
-const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-function owFallback() {
-  $("owCats").hidden = true; $("owList").hidden = true; $("owMore").hidden = true;
-  const wall = $("owWall"), frame = $("owFrame"), loading = $("owLoading");
-  wall.hidden = false;
-  frame.onload = () => { loading.hidden = true; };
-  frame.src = "https://offerwall.gg/wall/" + encodeURIComponent(OFFERWALL_PUBLIC_KEY) + "?userId=" + encodeURIComponent(uid);
-}
-function owMinutes(o){const m=String(o.name+" "+(o.description||"")).match(/(\d+)\s*min/i);return m?Number(m[1]):null;}
-function owEasy(o){const c=o.categories||[];const mins=owMinutes(o);
-  if(c.includes("ptc")||c.includes("oneclick")||c.includes("traffic"))return 0;
-  if(c.includes("survey"))return mins===null?50:mins;
-  if(c.includes("quiz")||c.includes("video"))return 5;
-  if(c.includes("game")||c.includes("mobilegame"))return 8;
-  if(c.includes("app"))return 12;
-  if(c.includes("signup"))return 20;
-  return 60;}
-function owCard(o) {
-  const pts = o.rewardIsVariable ? "Points badalte rehte hain"
-    : (o.rewardUpTo ? "up to " : "") + Math.round(o.reward).toLocaleString("en-IN") + " Points" + (o.rewardPer ? " / " + esc(o.rewardPer) : "");
-  const img = o.image ? '<img class="ow-img" src="' + esc(o.image) + '" alt="" loading="lazy" onerror="this.remove()">' : '<div class="ow-img ow-noimg"><span class="mi">redeem</span></div>';
-  return '<div class="ow-item">' + img + '<div class="ow-main"><b>' + esc(o.name) + '</b>' +
-    (owMinutes(o)!==null ? '<small>⏱️ Lagbhag ' + owMinutes(o) + ' minute lagega' + (owMinutes(o)<=5 ? ' · Asaan wala' : '') + '</small>' : '') +
-    (o.requirements ? '<small>' + esc(o.requirements) + '</small>' : '') +
-    '<span class="ow-pts">' + pts + '</span></div>' +
-    (o.clickUrl ? '<a class="btn y sm ow-start" href="' + esc(o.clickUrl) + '" target="_blank" rel="noopener">Start</a>' : '') + '</div>';
-}
-async function owFetch(append) {
-  if (owBusy || !uid) return; owBusy = true;
-  const list = $("owList");
-  if (!append) list.innerHTML = '<div class="slot ow-loading">Offers load ho rahe hain…</div>';
-  try {
-    const r = await fetch(OFFERS_API + "?userId=" + encodeURIComponent(uid) + "&page=" + owPage + (owCat ? "&category=" + encodeURIComponent(owCat) : ""));
-    if (!r.ok) throw new Error(r.status);
-    const data = await r.json();
-    if (data.categories) owRenderCats(data.categories);
-    const offers = (data.offers || []).slice().sort((a,b)=>owEasy(a)-owEasy(b));
-    owPages = data.pagination?.pages || 1;
-    if (!offers.length && !append) list.innerHTML = '<div class="slot">Is category mein abhi koi offer nahi hai. Upar se dusri category chuno.</div>';
-    else list.innerHTML = (append ? list.innerHTML : '<div class="slot">💡 App download karke game khelo, level badhao — har step par points milenge. Survey pura khatm karke Survey pura khatm karke Thank You page tak jao, tabhi points milenge. Beech mein band ho jaye to points nahi milte.</div>') + offers.map(owCard).join("");
-    $("owMore").hidden = owPage >= owPages;
-  } catch (e) {
-    if (!append) owFallback(); else toast("Aur offers load nahi hue, phir try karo");
-  } finally { owBusy = false; }
-}
-function owRenderCats(cats) {
-  const total = cats.reduce((a, c) => a + (c.offers || 0), 0);
-  const btn = (key, label, n) => '<button type="button" data-cat="' + esc(key) + '" class="' + (owCat === key ? "on" : "") + '">' + esc(label) + (n ? ' <span>' + n + '</span>' : '') + '</button>';
-  const order = {mobilegame:1, game:2, app:3, survey:4, ptc:5, traffic:6, signup:7, video:8, quiz:9};
-  const label = {mobilegame:"📱 App Download + Game", game:"🎮 Game Khelo", app:"📲 App Download", survey:"📝 Survey", ptc:"👆 Click Task", traffic:"🌐 Website Task", signup:"✍️ Sign-up", video:"🎬 Video", quiz:"❓ Quiz"};
-  $("owCats").innerHTML = btn("", "⭐ Sabse Asaan", total) + cats.filter(c => c.offers > 0).sort((a,b)=>(order[a.key]||50)-(order[b.key]||50)).map(c => btn(c.key, label[c.key]||c.label, c.offers)).join("");
-}
-$("owCats").onclick = e => {
-  const b = e.target.closest("button"); if (!b || b.dataset.cat === owCat) return;
-  owCat = b.dataset.cat; owPage = 1;
-  document.querySelectorAll("#owCats button").forEach(x => x.classList.toggle("on", x.dataset.cat === owCat));
-  owFetch(false);
-};
-$("owMore").onclick = () => { owPage++; owFetch(true); };
-function openOfferwall() {
-  if (!uid || owLoaded) return;
-  owLoaded = true;
-  owFetch(false);
-}
 // Admin panel se set kiye gaye live rates (CPM ke hisaab se). Doc na ho to config ki default values chalti hain.
 function startRates() { onSnapshot(doc(db, "config", "rates"), s => {
   const r = s.data(); if (!r) return;
@@ -203,7 +123,6 @@ function startRates() { onSnapshot(doc(db, "config", "rates"), s => {
 let uid, d = {}, busy = false, quizRunning = false;
 requireUser(u => {
   uid = u.uid; paintAvatar($("av"), u); startRates();
-  if ($("sv").classList.contains("on")) openOfferwall();
   document.querySelectorAll("iframe[data-src]").forEach(f => {
     if (f.dataset.src) { f.src = f.dataset.src.replace("{uid}", uid); f.hidden = false; f.nextElementSibling?.remove(); }
   });
@@ -239,7 +158,6 @@ async function credit(pts, extra = {}, act = null) {
 function show(t) {
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
   document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === t));
-  if (t === "sv") openOfferwall();
 }
 $("tabs").onclick = e => { const t = e.target.closest("button")?.dataset.t; if (t) { show(t); history.replaceState(null, "", "#" + t); } };
 if (document.getElementById(location.hash.slice(1))?.classList.contains("pane")) show(location.hash.slice(1));
