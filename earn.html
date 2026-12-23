@@ -27,9 +27,12 @@
  <button class="btn" data-t="lucky"><span class="mi">casino</span><span>Lucky No.</span></button>
 </div>
 
-<section class="pane card" id="offers" style="padding:0;overflow:hidden">
- <div id="moonLoad" class="info" style="margin:10px 14px">Offers load ho rahe hain…</div>
- <iframe id="moonFrame" title="App aur Game Offers" style="width:100%;height:82dvh;border:0;display:none;background:#fff" allow="clipboard-write"></iframe>
+<section class="pane card" id="offers">
+ <h3 style="margin:0 0 4px">📱 App Download + Game</h3>
+ <p class="mut" style="margin:0 0 12px">App download karo, game mein level poora karo — points apne aap jud jayenge.</p>
+ <div id="moonLoad" class="info">Offers load ho rahe hain…</div>
+ <div id="moonList"></div>
+ <iframe id="moonFrame" title="Offers" style="width:100%;height:82dvh;border:0;display:none;background:#fff;border-radius:14px"></iframe>
 </section>
 
 <section class="pane on card" id="ads">
@@ -187,13 +190,35 @@ function show(t) {
 $("tabs").onclick = e => { const t = e.target.closest("button")?.dataset.t; if (t) { show(t); history.replaceState(null, "", "#" + t); if (t === "offers") loadMoonetix(); } };
 async function loadMoonetix() {
   if (moonLoaded || !curUser) return; moonLoaded = true;
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   try {
     const idToken = await curUser.getIdToken();
-    const r = await fetch("https://clickearn-postback.dookai79.workers.dev/moonetix-link", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ idToken }) });
+    const r = await fetch("https://clickearn-postback.dookai79.workers.dev/moonetix-offers", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ idToken }) });
     const j = await r.json();
-    if (!j.ok || !j.url) throw new Error(j.error || "fail");
-    const f = $("moonFrame"); f.src = j.url; f.style.display = "block"; $("moonLoad").hidden = true;
-  } catch (e) { moonLoaded = false; $("moonLoad").textContent = "Offers load nahi hue. Internet check karke tab dobara kholo."; }
+    if (!j.ok) throw new Error(j.error || "fail");
+    const offers = (j.offers || []).slice(0, 60);
+    if (!offers.length) { $("moonLoad").textContent = "Abhi offers nahi hain, thodi der baad dekho."; return; }
+    $("moonLoad").hidden = true;
+    $("moonList").innerHTML = offers.map(o => {
+      const pts = Math.round(Number(o.reward) || 0).toLocaleString("en-IN");
+      const steps = Array.isArray(o.steps) ? o.steps.length : 0;
+      const img = o.image_url || o.image || o.icon_url || "";
+      return '<div style="display:flex;gap:12px;align-items:center;padding:12px;border:1px solid rgba(255,255,255,.09);border-radius:16px;margin-bottom:10px;background:rgba(255,255,255,.03)">'
+        + (img ? '<img src="' + esc(img) + '" alt="" width="54" height="54" style="border-radius:14px;object-fit:cover" loading="lazy" onerror="this.style.display=\'none\'">' : '')
+        + '<div style="flex:1;min-width:0"><b style="display:block">' + esc(o.title || o.name || "Offer") + '</b>'
+        + '<small class="mut">' + esc(o.description || o.requirements || (steps ? steps + " steps" : "")) + '</small></div>'
+        + '<div style="text-align:right"><span class="chip g">' + pts + ' pts</span>'
+        + '<a class="btn y" style="display:block;margin-top:8px;padding:8px 14px;text-decoration:none" target="_blank" rel="noopener sponsored" href="' + esc(o.start_url || o.url || "#") + '">Start</a></div></div>';
+    }).join("");
+  } catch (e) {
+    try {
+      const idToken = await curUser.getIdToken();
+      const r = await fetch("https://clickearn-postback.dookai79.workers.dev/moonetix-link", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ idToken }) });
+      const j = await r.json();
+      if (!j.ok || !j.url) throw new Error("fail");
+      const f = $("moonFrame"); f.src = j.url; f.style.display = "block"; $("moonLoad").hidden = true;
+    } catch (e2) { moonLoaded = false; $("moonLoad").textContent = "Offers load nahi hue. Internet check karke tab dobara kholo."; }
+  }
 }
 if (document.getElementById(location.hash.slice(1))?.classList.contains("pane")) show(location.hash.slice(1));
 
