@@ -84,7 +84,7 @@ function logActivity(type, label, points) {
   } catch (e) {}
 }
 async function credit(pts, extra = {}, act = null) {
-  const t = today(), tp = (d.todayDate === t ? d.todayPoints : 0) + pts, earned = (d.earned || 0) + pts;
+  const t = today(), tp = (d.todayDate === t ? (d.todayPoints || 0) : 0) + pts, earned = (d.earned || 0) + pts;
   await updateDoc(doc(db, "users", uid), { points: increment(pts), todayPoints: tp, todayDate: t, earned: increment(pts), ...extra });
   setDoc(doc(db, "leaderboard", uid), { name: (d.name || "User").split(" ")[0], earned }).catch(() => {});
   if (act) logActivity(act.type, act.label, pts);
