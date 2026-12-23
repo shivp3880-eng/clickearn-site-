@@ -118,3 +118,27 @@ if (document.body && document.body.classList.contains("app")) {
 }
 
 window.__ceReady = true;
+
+// ===== Swipe se page badlo (YouTube jaisa slide) =====
+(function () {
+  const pages = ["dashboard.html", "earn.html", "withdraw.html", "settings.html"];
+  const cur = location.pathname.split("/").pop();
+  const idx = pages.indexOf(cur);
+  if (idx < 0) return;
+  let sx = 0, sy = 0, st = 0;
+  addEventListener("touchstart", e => {
+    const t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; st = Date.now();
+  }, { passive: true });
+  addEventListener("touchend", e => {
+    if (window.__ceNoSwipe) return;
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Date.now() - st > 600 || Math.abs(dx) < 90 || Math.abs(dy) > 60) return;
+    if (e.target.closest("input,textarea,select,canvas,.tabs,#helpPanel")) return;
+    const next = dx < 0 ? idx + 1 : idx - 1;
+    if (next < 0 || next >= pages.length) return;
+    document.body.style.transition = "transform .18s ease,opacity .18s ease";
+    document.body.style.transform = "translateX(" + (dx < 0 ? -36 : 36) + "px)";
+    document.body.style.opacity = ".35";
+    setTimeout(() => location.href = pages[next], 170);
+  }, { passive: true });
+})();
