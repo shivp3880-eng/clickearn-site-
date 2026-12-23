@@ -137,10 +137,7 @@ window.__ceReady = true;
     if (e.target.closest && e.target.closest("input,textarea,select,canvas,#helpPanel")) return;
     const next = dx < 0 ? idx + 1 : idx - 1;
     if (next < 0 || next >= pages.length) return;
-    document.body.style.transition = "transform .18s ease,opacity .18s ease";
-    document.body.style.transform = "translateX(" + (dx < 0 ? -36 : 36) + "px)";
-    document.body.style.opacity = ".35";
-    setTimeout(() => location.href = pages[next], 170);
+    location.href = pages[next];
   }, { passive: true });
 })();
 
@@ -206,4 +203,23 @@ window.__ceReady = true;
     const cur = Math.max(0, links.findIndex(a => a.classList.contains("on")));
     glassBar(nav, links, i => { const href = links[i].getAttribute("href"); if (href && !location.pathname.endsWith(href)) setTimeout(() => location.href = href, 180); }, cur);
   }
+})();
+
+// ===== Liquid glass click: paani jaisa ripple har jagah =====
+(function () {
+  document.addEventListener("touchstart", e => {
+    const el = e.target.closest(".btn,.card,.bnav a,.tabs .btn,.srow,.qa,.chip");
+    if (!el) return;
+    const t = e.touches[0], r = el.getBoundingClientRect();
+    const rip = document.createElement("span");
+    rip.className = "ce-ripple";
+    const size = Math.max(r.width, r.height) * 1.6;
+    rip.style.width = rip.style.height = size + "px";
+    rip.style.left = (t.clientX - r.left - size / 2) + "px";
+    rip.style.top = (t.clientY - r.top - size / 2) + "px";
+    if (getComputedStyle(el).position === "static") el.style.position = "relative";
+    el.style.overflow = "hidden";
+    el.appendChild(rip);
+    setTimeout(() => rip.remove(), 650);
+  }, { passive: true });
 })();

@@ -182,3 +182,11 @@ body.app .wrap{will-change:transform,opacity}
 .ce-pill.on{opacity:1}
 .bnav a,.tabs .btn{position:relative;z-index:1}
 .bnav a.drag-on,.tabs .btn.drag-on{background:transparent!important;box-shadow:none}
+/* bottom bar fix + liquid glass har jagah */
+.bnav{position:fixed!important;left:50%;transform:translateX(-50%);bottom:calc(14px + var(--safe-bottom));z-index:999}
+body{transform:none!important}
+.ce-ripple{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.55) 0%,rgba(255,255,255,.22) 42%,transparent 68%);transform:scale(0);animation:ceRip .62s cubic-bezier(.22,.8,.32,1) forwards;z-index:2}
+@keyframes ceRip{to{transform:scale(1);opacity:0}}
+.btn,.card,.qa,.srow,.chip,.tabs .btn,.bnav a{transition:transform .16s cubic-bezier(.34,1.56,.64,1),box-shadow .2s ease,background .2s ease}
+.btn:active,.qa:active,.card:active,.srow:active,.chip:active{transform:scale(.965)}
+.card{backdrop-filter:blur(14px) saturate(165%);-webkit-backdrop-filter:blur(14px) saturate(165%)}
