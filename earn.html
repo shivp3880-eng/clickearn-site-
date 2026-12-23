@@ -139,8 +139,9 @@ function owEasy(o){const c=o.categories||[];const mins=owMinutes(o);
   if(c.includes("ptc")||c.includes("oneclick")||c.includes("traffic"))return 0;
   if(c.includes("survey"))return mins===null?50:mins;
   if(c.includes("quiz")||c.includes("video"))return 5;
+  if(c.includes("game")||c.includes("mobilegame"))return 8;
+  if(c.includes("app"))return 12;
   if(c.includes("signup"))return 20;
-  if(c.includes("game")||c.includes("mobilegame")||c.includes("app"))return 30;
   return 60;}
 function owCard(o) {
   const pts = o.rewardIsVariable ? "Points badalte rehte hain"
@@ -164,7 +165,7 @@ async function owFetch(append) {
     const offers = (data.offers || []).slice().sort((a,b)=>owEasy(a)-owEasy(b));
     owPages = data.pagination?.pages || 1;
     if (!offers.length && !append) list.innerHTML = '<div class="slot">Is category mein abhi koi offer nahi hai. Upar se dusri category chuno.</div>';
-    else list.innerHTML = (append ? list.innerHTML : '<div class="slot">💡 Pehle upar wale asaan aur chhote wale karo. Survey pura khatm karke Thank You page tak jao, tabhi points milenge. Beech mein band ho jaye to points nahi milte.</div>') + offers.map(owCard).join("");
+    else list.innerHTML = (append ? list.innerHTML : '<div class="slot">💡 App download karke game khelo, level badhao — har step par points milenge. Survey pura khatm karke Survey pura khatm karke Thank You page tak jao, tabhi points milenge. Beech mein band ho jaye to points nahi milte.</div>') + offers.map(owCard).join("");
     $("owMore").hidden = owPage >= owPages;
   } catch (e) {
     if (!append) owFallback(); else toast("Aur offers load nahi hue, phir try karo");
@@ -173,7 +174,9 @@ async function owFetch(append) {
 function owRenderCats(cats) {
   const total = cats.reduce((a, c) => a + (c.offers || 0), 0);
   const btn = (key, label, n) => '<button type="button" data-cat="' + esc(key) + '" class="' + (owCat === key ? "on" : "") + '">' + esc(label) + (n ? ' <span>' + n + '</span>' : '') + '</button>';
-  $("owCats").innerHTML = btn("", "All", total) + cats.filter(c => c.offers > 0).map(c => btn(c.key, c.label, c.offers)).join("");
+  const order = {mobilegame:1, game:2, app:3, survey:4, ptc:5, traffic:6, signup:7, video:8, quiz:9};
+  const label = {mobilegame:"📱 App Download + Game", game:"🎮 Game Khelo", app:"📲 App Download", survey:"📝 Survey", ptc:"👆 Click Task", traffic:"🌐 Website Task", signup:"✍️ Sign-up", video:"🎬 Video", quiz:"❓ Quiz"};
+  $("owCats").innerHTML = btn("", "⭐ Sabse Asaan", total) + cats.filter(c => c.offers > 0).sort((a,b)=>(order[a.key]||50)-(order[b.key]||50)).map(c => btn(c.key, label[c.key]||c.label, c.offers)).join("");
 }
 $("owCats").onclick = e => {
   const b = e.target.closest("button"); if (!b || b.dataset.cat === owCat) return;
