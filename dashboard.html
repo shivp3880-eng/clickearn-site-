@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="ClickEarnIndia">
 
-<link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined&display=swap" rel="stylesheet"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=10"><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"><link rel="prefetch" href="earn.html"><link rel="prefetch" href="withdraw.html"><link rel="prefetch" href="settings.html"></head>
+<link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined&display=swap" rel="stylesheet"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=11"><link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"><link rel="prefetch" href="earn.html"><link rel="prefetch" href="withdraw.html"><link rel="prefetch" href="settings.html"></head>
 <body class="app"><div class="wrap">
 <div class="hd"><div class="lg"><img src="logo.png?v=4" fetchpriority="high" alt="CE" width="42" height="42" decoding="async" onerror="this.style.display='none'"></div><div class="t"><b>ClickEarn<span style="color:var(--y)">India</span></b><small data-i18n="nav_home">Home</small></div><span class="chip"><span class="mi">monetization_on</span><span id="hp">0</span> pts</span><a class="av" id="av" href="settings.html" title="Settings"></a></div>
 <div class="hi" id="hi" style="font-size:1.6rem;margin-bottom:2px">Namaste 👋</div><p class="mut" style="margin-bottom:14px" data-i18n="d_sub">Aaj ka task poora karo, cash nikalo!</p>
@@ -46,7 +46,7 @@
 
 <script type="module">
 import { db, SETTINGS as S } from "./firebase-config.js";
-import { requireUser, logout, toINR, today, toast, esc, paintAvatar } from "./common.js?v=7";
+import { requireUser, logout, toINR, today, toast, esc, paintAvatar } from "./common.js?v=8";
 import { tx, applyLang } from "./i18n.js?v=4";
 import { doc, onSnapshot, updateDoc, setDoc, increment, collection, query, orderBy, limit, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const $ = id => document.getElementById(id);

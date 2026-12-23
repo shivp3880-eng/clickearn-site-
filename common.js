@@ -144,32 +144,66 @@ window.__ceReady = true;
   }, { passive: true });
 })();
 
-// ===== Hold karke slide: selection ungli ke saath chalta hai (iOS jaisa) =====
+// ===== iOS 26 jaisa glass slide: golla ungli ke saath smoothly chalta hai =====
 (function () {
-  function dragBar(bar, items, onPick) {
+  function glassBar(bar, items, onPick, currentIdx) {
     if (!bar || !items.length) return;
-    let down = false, last = -1;
-    const pick = x => {
+    bar.style.position = "relative";
+    const pill = document.createElement("div");
+    pill.className = "ce-pill";
+    bar.appendChild(pill);
+    let down = false, targetX = 0, curX = 0, raf = 0, last = currentIdx;
+    const center = i => { const r = items[i].getBoundingClientRect(), b = bar.getBoundingClientRect(); return r.left - b.left + r.width / 2; };
+    const width = i => items[i].getBoundingClientRect().width;
+    function place(x, i, animate) {
+      pill.style.width = width(i) + "px";
+      pill.style.transform = "translateX(" + (x - width(i) / 2) + "px)" + (down ? " scale(1.12)" : "");
+      pill.style.opacity = "1";
+    }
+    function loop() {
+      curX += (targetX - curX) * 0.35;
+      if (Math.abs(targetX - curX) < 0.5) curX = targetX;
+      place(curX, last);
+      if (down || curX !== targetX) raf = requestAnimationFrame(loop);
+    }
+    function nearest(x) {
       let best = 0, bd = 1e9;
-      items.forEach((el, i) => { const r = el.getBoundingClientRect(), c = r.left + r.width / 2, d = Math.abs(x - c); if (d < bd) { bd = d; best = i; } });
+      items.forEach((el, i) => { const d = Math.abs(x - center(i)); if (d < bd) { bd = d; best = i; } });
       return best;
+    }
+    function move(clientX) {
+      const b = bar.getBoundingClientRect();
+      let x = clientX - b.left;
+      x = Math.max(center(0), Math.min(center(items.length - 1), x));
+      targetX = x;
+      const i = nearest(x);
+      if (i !== last) { last = i; if (navigator.vibrate) navigator.vibrate(6); }
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+    }
+    bar.addEventListener("touchstart", e => {
+      down = true; pill.classList.add("on");
+      curX = center(last); targetX = curX;
+      move(e.touches[0].clientX);
+    }, { passive: true });
+    bar.addEventListener("touchmove", e => { if (!down) return; e.preventDefault(); move(e.touches[0].clientX); }, { passive: false });
+    const end = () => {
+      if (!down) return; down = false;
+      targetX = center(last); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+      setTimeout(() => pill.classList.remove("on"), 260);
+      onPick(last);
     };
-    const show = i => items.forEach((el, j) => el.classList.toggle("drag-on", i === j));
-    bar.addEventListener("touchstart", e => { down = true; last = pick(e.touches[0].clientX); show(last); }, { passive: true });
-    bar.addEventListener("touchmove", e => {
-      if (!down) return;
-      e.preventDefault();
-      const i = pick(e.touches[0].clientX);
-      if (i !== last) { last = i; show(i); if (navigator.vibrate) navigator.vibrate(8); }
-    }, { passive: false });
-    const end = () => { if (!down) return; down = false; items.forEach(el => el.classList.remove("drag-on")); if (last >= 0) onPick(last); };
     bar.addEventListener("touchend", end, { passive: true });
     bar.addEventListener("touchcancel", end, { passive: true });
+    // mouse bhi (computer par test ke liye)
+    bar.addEventListener("mousedown", e => { down = true; pill.classList.add("on"); curX = center(last); move(e.clientX); });
+    addEventListener("mousemove", e => { if (down) move(e.clientX); });
+    addEventListener("mouseup", () => { if (down) end(); });
   }
-  window.__ceDragBar = dragBar;
+  window.__ceGlassBar = glassBar;
   const nav = document.querySelector(".bnav");
   if (nav) {
     const links = [...nav.querySelectorAll("a")];
-    dragBar(nav, links, i => { const href = links[i].getAttribute("href"); if (href && !location.pathname.endsWith(href)) location.href = href; });
+    const cur = Math.max(0, links.findIndex(a => a.classList.contains("on")));
+    glassBar(nav, links, i => { const href = links[i].getAttribute("href"); if (href && !location.pathname.endsWith(href)) setTimeout(() => location.href = href, 180); }, cur);
   }
 })();
