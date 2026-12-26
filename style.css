@@ -240,3 +240,9 @@ a{color:#1d4ed8}
 #toast{background:#0f172a!important;color:#fff!important}
 footer{color:#64748b;border-top:1px solid #e2e8f0}
 footer a{color:#475569}
+.card:not(.bal) h1,.card:not(.bal) h2,.card:not(.bal) h3,.card:not(.bal) h4,.card:not(.bal) .t,.card:not(.bal) .title,.tile .t,.tile h3,.tile b{color:#0f172a!important}
+.card:not(.bal) p,.card:not(.bal) span,.card:not(.bal) div{color:#334155}
+.card:not(.bal) .mut,.card:not(.bal) small{color:#64748b!important}
+.card .chip{color:#1d4ed8!important}
+.card .btn{color:#fff}
+.card .btn.alt{color:#1d4ed8!important}
