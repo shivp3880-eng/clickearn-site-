@@ -213,3 +213,30 @@ img{content-visibility:visible}
 body.app .wrap{padding-left:8px;padding-right:8px}
 body.app .card{padding:16px 12px}
 #offers{margin-left:0;margin-right:0}
+/* Light blue theme (2026-12-26, Vikram) */
+body{background:linear-gradient(180deg,#dbeafe 0%,#eff6ff 40%,#ffffff 100%)!important;color:#0f172a}
+body::before,body::after{display:none}
+.card,details{background:#ffffff!important;border:1px solid #dbeafe!important;box-shadow:0 10px 30px rgba(37,99,235,.10)!important;color:#0f172a}
+.card.bal{background:linear-gradient(160deg,#1e1b8f 0%,#1d4ed8 55%,#2563eb 100%)!important;color:#fff!important;border:none!important}
+.card.bal .cap,.card.bal .mut{color:#bfdbfe!important}
+.mut,.fine,small{color:#64748b}
+.hi,.sec,.logo,h1,h2,h3,b{color:#0f172a}
+.card.bal b,.card.bal .big{color:#fff}
+.top{background:rgba(255,255,255,.9)!important;border:1px solid #dbeafe!important}
+.tabs{background:#fff!important;border:1px solid #dbeafe!important}
+.tabs .btn{color:#475569}
+.tabs .btn.on{background:#0f172a!important;color:#fff!important}
+.btn.alt{background:#eff6ff!important;color:#1d4ed8!important;border:1px solid #bfdbfe!important}
+.btn.v{background:linear-gradient(180deg,#2563eb,#1d4ed8)!important}
+.chip{background:#eff6ff!important;color:#1d4ed8!important;border:1px solid #bfdbfe!important}
+.info{background:#eff6ff!important;color:#334155!important;border:1px solid #dbeafe!important}
+input,select,textarea{background:#fff!important;color:#0f172a!important;border:1.5px solid #cbd5e1!important}
+.bnav{background:rgba(255,255,255,.92)!important;border:1px solid #dbeafe!important}
+.bnav a{color:#475569!important}
+.bnav a.on{background:#0f172a!important;color:#fff!important}
+.srow{border-bottom:1px solid #e2e8f0}
+.rk .no{background:#eff6ff;color:#1d4ed8}
+a{color:#1d4ed8}
+#toast{background:#0f172a!important;color:#fff!important}
+footer{color:#64748b;border-top:1px solid #e2e8f0}
+footer a{color:#475569}
