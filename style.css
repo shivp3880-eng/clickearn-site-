@@ -396,3 +396,22 @@ footer{border-top-color:rgba(128,128,0,.4)!important}footer a{color:rgba(255,255
 .cat .leaf2{animation-name:leafFall2}.cat .leaf4{animation-name:leafFall2}
 @keyframes leafFall2{0%{opacity:0;transform:translate(268px,-6px) rotate(0)}8%{opacity:1}35%{transform:translate(232px,70px) rotate(-140deg)}60%{transform:translate(264px,132px) rotate(-260deg)}85%{opacity:1;transform:translate(228px,190px) rotate(-360deg)}100%{opacity:0;transform:translate(248px,226px) rotate(-440deg)}}
 @media(prefers-reduced-motion:reduce){.cat .leaf,.cat .tail,.cat .lid{animation:none}.cat .paw-one,.cat .pupil,.cat-head{transition:none}}
+
+/* Text visibility v31 — true dark black, high contrast */
+html,body{background:#050505!important;color:#fff!important}
+body{background:radial-gradient(900px 500px at 50% -10%,rgba(128,128,0,.22),transparent 60%),#050505!important}
+h1,h2,h3,h4,.sec-t,.card-t,.qa b,.rk b,.set-row b,.hd .t{color:#fff!important}
+.sec-t,.card-t{color:#f5c542!important}
+p,span,div,li,label,small,.muted,.sub,.card p,.qa span,.rk span,.set-row span,footer,footer a{color:#e8e6d9!important}
+.muted,small,.sub{color:#c9c7b4!important}
+a{color:#f5c542!important}
+.card,.qa,.rk,.set-row,.info,.login-card,.tabs,.bnav{background:#14140d!important;border:1px solid rgba(212,160,23,.28)!important;color:#fff!important;box-shadow:0 10px 28px rgba(0,0,0,.55)!important}
+.balance,.earn-hero{background:linear-gradient(145deg,#3a3a12,#808000 55%,#5c5c00)!important;color:#fff!important}
+.balance *, .earn-hero *{color:#fff!important}
+input,select,textarea{background:#0d0d09!important;color:#fff!important;border:1px solid rgba(212,160,23,.45)!important}
+input::placeholder,textarea::placeholder{color:#a9a78f!important}
+.btn,.tabs .btn.on,.bnav a.on{background:#d4a017!important;color:#050505!important}
+.btn *,.tabs .btn.on *,.bnav a.on *{color:#050505!important}
+.tabs .btn,.bnav a,.chip{background:#1a1a10!important;color:#fff!important}
+.chip.on{background:#808000!important;color:#fff!important}
+#toast{color:#fff!important}
