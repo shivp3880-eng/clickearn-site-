@@ -134,7 +134,7 @@ window.__ceReady = true;
     tracking = false;
     const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
     if (Date.now() - st > 800 || Math.abs(dx) < 60 || Math.abs(dy) > 80) return;
-    if (e.target.closest && e.target.closest("input,textarea,select,canvas,#helpPanel")) return;
+    if (e.target.closest && e.target.closest("input,textarea,select,canvas,#helpPanel,.bnav,.tabs")) return;
     const next = dx < 0 ? idx + 1 : idx - 1;
     if (next < 0 || next >= pages.length) return;
     location.href = pages[next];
@@ -149,6 +149,20 @@ window.__ceReady = true;
     const pill = document.createElement("div");
     pill.className = "ce-pill";
     bar.appendChild(pill);
+    bar.style.touchAction = "none";
+    if (!document.getElementById("ceDragCss")) {
+      const st = document.createElement("style"); st.id = "ceDragCss";
+      st.textContent = "html body:not(#_):not(#__):not(#___) :is(.bnav,.tabs).ce-drag :is(a,.btn){background:transparent!important}";
+      document.head.appendChild(st);
+    }
+    let hideT = 0;
+    function reset() {
+      down = false; clearTimeout(hideT); cancelAnimationFrame(raf);
+      pill.classList.remove("on"); pill.style.opacity = ""; bar.classList.remove("ce-drag");
+      const on = items.findIndex(el => el.classList.contains("on"));
+      last = on < 0 ? currentIdx : on;
+    }
+    addEventListener("pageshow", reset);
     let down = false, targetX = 0, curX = 0, raf = 0, last = currentIdx;
     const center = i => { const r = items[i].getBoundingClientRect(), b = bar.getBoundingClientRect(); return r.left - b.left + r.width / 2; };
     const width = i => items[i].getBoundingClientRect().width;
@@ -178,7 +192,7 @@ window.__ceReady = true;
       cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
     }
     bar.addEventListener("touchstart", e => {
-      down = true; pill.classList.add("on");
+      down = true; clearTimeout(hideT); pill.classList.add("on"); bar.classList.add("ce-drag");
       curX = center(last); targetX = curX;
       move(e.touches[0].clientX);
     }, { passive: true });
@@ -186,13 +200,13 @@ window.__ceReady = true;
     const end = () => {
       if (!down) return; down = false;
       targetX = center(last); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
-      setTimeout(() => pill.classList.remove("on"), 260);
       onPick(last);
+      hideT = setTimeout(reset, 400);
     };
     bar.addEventListener("touchend", end, { passive: true });
     bar.addEventListener("touchcancel", end, { passive: true });
     // mouse bhi (computer par test ke liye)
-    bar.addEventListener("mousedown", e => { down = true; pill.classList.add("on"); curX = center(last); move(e.clientX); });
+    bar.addEventListener("mousedown", e => { down = true; clearTimeout(hideT); pill.classList.add("on"); bar.classList.add("ce-drag"); curX = center(last); move(e.clientX); });
     addEventListener("mousemove", e => { if (down) move(e.clientX); });
     addEventListener("mouseup", () => { if (down) end(); });
   }

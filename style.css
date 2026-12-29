@@ -415,3 +415,83 @@ input::placeholder,textarea::placeholder{color:#a9a78f!important}
 .tabs .btn,.bnav a,.chip{background:#1a1a10!important;color:#fff!important}
 .chip.on{background:#808000!important;color:#fff!important}
 #toast{color:#fff!important}
+
+/* ===== CLEAN THEME v40 ===== */
+:root{--bg:#f6f7f9;--bg2:#fff;--card:#fff;--card2:#f0f2f7;--line:#e3e6ec;--line2:#cdd2dc;--ink:#17202e;--mut:#566073;--y:#3730a3;--y2:#3730a3;--p:#3730a3;--p2:#4f46b8;--ok:#0f7b55;--red:#b42335;--glass:#fff;--glass-line:#e3e6ec;--ce-blue:#3730a3;color-scheme:light}
+html body{background:var(--bg)!important;color:var(--ink)!important}
+html body::before,html body::after{display:none!important}
+html body :is(h1,h2,h3,b,.hi,.sec,.logo){color:var(--ink)!important;text-shadow:none}
+html body :is(p,small,.mut,.cap,.fine,.card span:not(.chip,.mi,.badge,.b),.card div){color:var(--mut)!important}
+html body a{color:var(--y)!important}
+html body .cap{text-transform:none;letter-spacing:0;font-size:.85rem}
+html body :is(.card,.pane.card,details,.info,.slot){background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:0 1px 2px rgba(23,32,46,.05)!important;border-radius:16px!important;backdrop-filter:none!important}
+html body .card.bal{background:#312e81!important;border:0!important}
+html body .card.bal :is(span,small,b,div,p,.big,.cap,.mut,.mi){color:#fff!important}
+html body .card.bal::before,html body .card.bal::after{display:none}
+html body .card.bal .bar{background:rgba(255,255,255,.22)}
+html body .bar{background:var(--card2);box-shadow:none}
+html body .bar i,html body .bar #bar{background:#34d399;box-shadow:none}
+html body .btn{background:var(--y)!important;color:#fff!important;border:1px solid var(--y)!important;box-shadow:none!important;border-radius:12px!important}
+html body .btn :is(span,b){color:inherit!important}
+html body .btn::after{display:none}
+html body .btn.g2{background:var(--ok)!important;border-color:var(--ok)!important}
+html body :is(.btn.alt,.btn.opt){background:#fff!important;color:var(--ink)!important;border-color:var(--line2)!important}
+html body .btn.opt.ok{background:#e5f6ee!important;border-color:var(--ok)!important}
+html body .btn.opt.no{background:#fdecee!important;border-color:var(--red)!important}
+html body .card.bal .btn{background:#fff!important;border-color:#fff!important}
+html body .card.bal .btn,html body .card.bal .btn *{color:#312e81!important}
+html body .chip{background:var(--card2)!important;color:var(--ink)!important;border-color:var(--line)!important;box-shadow:none}
+html body .card.bal .chip{background:rgba(255,255,255,.16)!important;color:#fff!important;border-color:transparent!important}
+html body .sec .mi,html body .ico,html body a.qa .ico{background:#eeedfb!important;border:0!important;box-shadow:none!important;color:var(--y)!important}
+html body .ico .mi,html body a.qa .ico .mi{color:var(--y)!important}
+html body a.qa,html body a.qa span{color:var(--ink)!important}
+html body .badge{background:#eeedfb!important;color:var(--y)!important;border:0}
+html body :is(.top,.tabs,.bnav,#toast){background:#fff!important;border:1px solid var(--line)!important;box-shadow:0 6px 20px rgba(23,32,46,.1)!important;backdrop-filter:none!important}
+html body .bnav::before,html body .bnav::after{display:none}
+html body .bnav a,html body .bnav a span{color:var(--mut)!important;text-shadow:none}
+html body :is(.bnav a.on,.tabs .btn.on),html body .bnav a.on span,html body .tabs .btn.on span{background:#eeedfb!important;color:var(--y)!important;border-color:transparent!important;box-shadow:none!important}
+html body .tabs .btn:not(.on){background:transparent!important;color:var(--mut)!important;border-color:transparent!important}
+html body #toast{color:var(--ink)!important}
+html body :is(input,select,textarea){background:#fff!important;color:var(--ink)!important;border:1px solid var(--line2)!important;box-shadow:none!important}
+html body .av{background:var(--y);color:#fff;border-color:#fff;box-shadow:none}
+html body .rk .pt,html body .act-pts{color:var(--ok)!important}
+html body .act-pts.neg{color:var(--red)!important}
+html body .lg::before{color:var(--y)}
+/* specificity fixes */
+html body:not(#_) :is(.logo,.hd .t b,.sec,.card h3){color:var(--ink)!important}
+html body:not(#_) .bnav a:not(.on){background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+html body:not(#_) a.qa .ico,html body:not(#_) .row2 a.qa .ico{background:#eeedfb!important;border:0!important;box-shadow:none!important}
+html body:not(#_) a.qa .ico .mi{color:var(--y)!important}
+html body:not(#_) .av{background:var(--y)!important;color:#fff!important;border-color:#fff!important;box-shadow:none!important}
+html body:not(#_) .card .btn.alt{color:var(--y)!important}
+html body:not(#_) .card .btn:not(.alt,.opt){color:#fff!important}
+html body:not(#_) .lg{background:#eeedfb!important;box-shadow:none!important}
+html body:not(#_):not(#__) :is(.sec,.sec span:not(.mi),.hd .chip,.hd .chip *){color:var(--ink)!important}
+html body:not(#_):not(#__) .bnav a .mi{text-shadow:none!important}
+/* ===== FLAT + LEFT v41 ===== */
+html body:not(#_):not(#__) :is(.card,.card.bal,.pane.card,details,.info,.slot,.login-card,.proof,.est,.pf,.s,.terms){background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;backdrop-filter:none!important;padding-left:0!important;padding-right:0!important}
+html body:not(#_):not(#__) :is(.card.bal,.card.bal *:not(.btn,.btn *,.bar,.bar i)){color:var(--ink,#17202e)!important;text-shadow:none!important}
+html body:not(#_):not(#__) .card.bal::before,html body:not(#_):not(#__) .card.bal::after{display:none!important}
+html body:not(#_):not(#__) .card.bal .bar{background:#e3e6ec!important}
+html body:not(#_):not(#__) .card.bal .btn{background:#3730a3!important;border-color:#3730a3!important}
+html body:not(#_):not(#__) .card.bal .btn,html body:not(#_):not(#__) .card.bal .btn *{color:#fff!important}
+html body:not(#_):not(#__) :is(.sub,.srow,.rk,.act-row,.ow-item,footer,.divider){border:0!important}
+html body:not(#_):not(#__) .divider::before,html body:not(#_):not(#__) .divider::after{display:none!important}
+html body:not(#_):not(#__) :is(h1,h2,h3,h4,p,small,li,summary,.card,.hero,.pf,.brand,.sub,.bottom-link,.forgot,.divider,.slot,.empty,.fine,.proof,.est,.s,.terms){text-align:left!important}
+html body:not(#_):not(#__) :is(.row,.pay-row,.logos,.hero,.brand,.brand a,.bottom-link,.divider,.forgot,footer){justify-content:flex-start!important;align-items:flex-start!important}
+html body:not(#_):not(#__) :is(.av.big,.brand-logo,.brand img){margin-left:0!important}
+html body:not(#_):not(#__) .hero p{margin-left:0!important;margin-right:0!important}
+html body:not(#_):not(#__) .grid>.card{margin:0!important}
+html body:not(#_):not(#__) .logo-pill{background:transparent!important;border:0!important;box-shadow:none!important;padding-left:0!important;color:var(--ink)!important}
+html body:not(#_):not(#__) .logos{justify-content:flex-start!important}
+html body:not(#_):not(#__):not(#___) .fade{opacity:1!important;transform:none!important}
+html body:not(#_):not(#__):not(#___) .btn:not(.alt,.opt,.g2){background:#3730a3!important;border-color:#3730a3!important;color:#fff!important;box-shadow:none!important}
+html body:not(#_):not(#__):not(#___) .btn.alt{background:#fff!important;color:#17202e!important}
+html body:not(#_):not(#__):not(#___) :is(input,select,textarea){background:#fff!important;color:#17202e!important;border:1px solid #cdd2dc!important}
+html body:not(#_):not(#__):not(#___) :is(label,h1,h2,h3,.logo,.logo b,.hero h1 .grad,.big){color:#17202e!important;-webkit-text-fill-color:#17202e!important}
+html body:not(#_):not(#__):not(#___) :is(p,li,.divider,.bottom-link,.hero-badge,.pay-row,.pay-row *,.proof small){color:#566073!important}
+html body:not(#_):not(#__):not(#___) a:not(.btn,.qa,.srow,.bnav a){color:#3730a3!important}
+html body:not(#_):not(#__):not(#___) :is(.top,.hero-badge,.cat,.cat-wrap,.cat-wrap svg,.pay-row,.pay-row *){border:0!important;box-shadow:none!important;background:transparent!important}
+html body:not(#_):not(#__):not(#___) :is(.hero-badge,.top){padding-left:0!important}
+html body:not(#_):not(#__):not(#___) :is(.brand a,.brand a span,.logo,.logo span){color:#17202e!important;-webkit-text-fill-color:#17202e!important}
+html body:not(#_):not(#__):not(#___) .pay-row>*{display:flex;justify-content:flex-start!important;gap:8px}
