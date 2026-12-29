@@ -263,3 +263,34 @@ button,.btn,.tab,.bnav a,.tile{transition:transform .15s ease,opacity .15s ease}
 button:active,.btn:active,.tab:active,.tile:active{transform:scale(.98)}
 :focus-visible{outline:2px solid var(--ce-blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Premium visible pass v26 — light blue-white, borders original */
+body{background:linear-gradient(180deg,#bfdbfe 0%,#dbeafe 22%,#eff6ff 55%,#ffffff 100%)!important}
+.card{border-radius:20px!important;box-shadow:0 12px 32px rgba(37,99,235,.13),0 2px 8px rgba(15,23,42,.05)!important;padding:18px 16px}
+.card.bal{background:radial-gradient(circle at 88% -10%,rgba(255,255,255,.35),transparent 42%),radial-gradient(circle at -8% 115%,rgba(56,189,248,.55),transparent 45%),linear-gradient(150deg,#1e1b8f 0%,#1d4ed8 52%,#0ea5e9 115%)!important;border-radius:24px!important;padding:24px 20px!important;box-shadow:0 18px 40px rgba(29,78,216,.38)!important}
+.card.bal .big{font-size:2.75rem!important;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.card.bal .cap{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.sec{font-size:1.18rem!important;font-weight:800;color:#0f172a;margin:28px 2px 12px;display:flex;align-items:center;gap:8px}
+.sec .mi{background:linear-gradient(145deg,#f59e0b,#f97316);color:#fff!important;border-radius:10px;padding:5px;font-size:20px;box-shadow:0 6px 14px rgba(249,115,22,.35)}
+a.qa{border-radius:20px!important}
+a.qa .ico{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 18px rgba(15,23,42,.18)}
+a.qa .ico .mi{font-size:28px;color:#fff}
+a.qa:nth-child(1) .ico{background:linear-gradient(145deg,#2563eb,#0ea5e9)}
+a.qa:nth-child(2) .ico{background:linear-gradient(145deg,#f59e0b,#ef4444)}
+a.qa:nth-child(3) .ico{background:linear-gradient(145deg,#8b5cf6,#ec4899)}
+a.qa:nth-child(4) .ico{background:linear-gradient(145deg,#10b981,#14b8a6)}
+a.qa:nth-child(5) .ico{background:linear-gradient(145deg,#f97316,#facc15)}
+.btn{border-radius:14px!important;font-weight:700;box-shadow:0 8px 20px rgba(37,99,235,.22)}
+.btn.alt{box-shadow:none}
+.tabs{border-radius:20px!important;padding:8px;box-shadow:0 10px 26px rgba(37,99,235,.12)}
+.tabs .btn{border-radius:14px!important}
+.bnav{border-radius:24px!important;box-shadow:0 16px 38px rgba(15,23,42,.18)!important}
+.chip{border-radius:999px!important;font-weight:700}
+.rk .no{border-radius:12px;font-weight:800}
+.btn,.qa,.tabs .btn,.bnav a,.chip{transition:transform .15s ease,box-shadow .15s ease!important}
+.btn:active,.qa:active,.tabs .btn:active{transform:scale(.97)!important}
+.ce-skel{display:flex;flex-direction:column;gap:12px}
+.ce-skel i{display:block;height:18px;border-radius:9px;background:linear-gradient(90deg,#dbeafe 25%,#eff6ff 50%,#dbeafe 75%);background-size:200% 100%;animation:ceShimmer 1.2s linear infinite}
+.ce-skel i:nth-child(2){width:78%}.ce-skel i:nth-child(3){width:58%}
+@keyframes ceShimmer{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.ce-skel i{animation:none}}
