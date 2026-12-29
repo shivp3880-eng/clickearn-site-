@@ -18,7 +18,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=27">
+  <link rel="stylesheet" href="style.css?v=28">
   <style>
     body {
       min-height: 100vh;
@@ -136,15 +136,30 @@
         <a href="index.html"><img src="logo.png" fetchpriority="high" alt="ClickEarnIndia" width="58" height="58" decoding="async" onerror="this.style.display='none'"><span>ClickEarn<b>India</b></span></a>
       </div>
 
-      <h1>Welcome back</h1>
+      <div class="cat-wrap" aria-hidden="true"><svg class="cat" id="cat" viewBox="0 0 160 130">
+<polygon points="28,42 42,8 66,30" fill="#f59e0b"/><polygon points="132,42 118,8 94,30" fill="#f59e0b"/>
+<polygon points="36,36 44,18 58,30" fill="#fbcfe8"/><polygon points="124,36 116,18 102,30" fill="#fbcfe8"/>
+<ellipse cx="80" cy="68" rx="56" ry="48" fill="#fbbf24"/>
+<ellipse cx="80" cy="84" rx="30" ry="22" fill="#fff7ed"/>
+<circle cx="58" cy="62" r="10" fill="#fff"/><circle cx="102" cy="62" r="10" fill="#fff"/>
+<circle class="pupil" cx="58" cy="63" r="5" fill="#1f2937"/><circle class="pupil" cx="102" cy="63" r="5" fill="#1f2937"/>
+<ellipse class="lid" cx="58" cy="62" rx="11" ry="10" fill="#f59e0b"/><ellipse class="lid" cx="102" cy="62" rx="11" ry="10" fill="#f59e0b"/>
+<polygon points="74,78 86,78 80,86" fill="#ec4899"/>
+<path d="M80 86 Q72 94 64 90 M80 86 Q88 94 96 90" stroke="#92400e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<path d="M18 72 H44 M22 86 L46 82 M142 72 H116 M138 86 L114 82" stroke="#d97706" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="42" cy="80" r="7" fill="#fda4af" opacity=".8"/><circle cx="118" cy="80" r="7" fill="#fda4af" opacity=".8"/>
+<g class="paw paw-l"><ellipse cx="34" cy="112" rx="17" ry="13" fill="#f59e0b"/><path d="M28 106 v8 M36 104 v9 M44 106 v8" stroke="#b45309" stroke-width="2" stroke-linecap="round"/></g>
+<g class="paw paw-r"><ellipse cx="126" cy="112" rx="17" ry="13" fill="#f59e0b"/><path d="M116 106 v8 M124 104 v9 M132 106 v8" stroke="#b45309" stroke-width="2" stroke-linecap="round"/></g>
+</svg></div>
+<h1>Welcome back</h1>
       <p class="sub">Log in to continue earning and withdraw to UPI.</p>
 
       <form id="form">
         <label>Email</label>
-        <input type="email" name="email" placeholder="you@email.com" required autocomplete="email">
+        <input id="emailIn" type="email" name="email" placeholder="you@email.com" required autocomplete="email">
 
         <label>Password</label>
-        <input type="password" name="password" placeholder="Your password" required autocomplete="current-password">
+        <input id="passIn" type="password" name="password" placeholder="Your password" required autocomplete="current-password">
 
         <p class="forgot"><a href="#" id="forgot">Forgot password?</a></p>
 
@@ -186,5 +201,13 @@
 (function(){var done=false;function load(){if(done)return;done=true;var s=document.createElement('script');s.async=true;s.setAttribute('data-cfasync','false');s.src='https://bauval.org/14/7a680242d35138f77051c01f6d6053be';document.body.appendChild(s);}
 if('requestIdleCallback' in window){requestIdleCallback(load,{timeout:4000});}else{setTimeout(load,3500);}
 window.addEventListener('pointerdown',function(){setTimeout(load,1200);},{once:true,passive:true});})();</script>
+<script>
+(function(){var cat=document.getElementById('cat'),e=document.getElementById('emailIn'),p=document.getElementById('passIn');
+function look(){cat.classList.add('cat-look');cat.classList.remove('cat-hide');}
+function hide(){cat.classList.add('cat-hide');cat.classList.remove('cat-look');}
+function reset(){cat.classList.remove('cat-look','cat-hide');}
+e.addEventListener('focus',look);e.addEventListener('input',look);e.addEventListener('blur',reset);
+p.addEventListener('focus',hide);p.addEventListener('input',hide);p.addEventListener('blur',reset);})();
+</script>
 </body>
 </html>
