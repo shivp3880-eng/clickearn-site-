@@ -246,17 +246,3 @@ footer a{color:#475569}
 .card .chip{color:#1d4ed8!important}
 .card .btn{color:#fff}
 .card .btn.alt{color:#1d4ed8!important}
-
-/* Borderless 2026-12-29: sab borders hata diye, soft shadow/spacing */
-*,*::before,*::after{border:none!important}
-.card,.tile,.chip,.btn,.tabs,.tabs .btn,.bnav,.bnav a,.info,.srow,.rk,details,.top,.slot,.ow-wall,.lang,.badge,.b,.login-card,.trust span{border:none!important}
-.card,.tile,details{box-shadow:0 10px 30px rgba(30,64,175,.08),0 2px 8px rgba(15,23,42,.05)!important}
-.btn{box-shadow:0 8px 20px rgba(37,99,235,.18)!important}
-.btn.alt,.chip,.info{background:#eff6ff!important;box-shadow:none!important}
-.tabs{background:#eaf2fe!important;box-shadow:none!important}
-.bnav{box-shadow:0 14px 36px rgba(15,23,42,.14)!important}
-input,select,textarea{border:none!important;background:#f1f5f9!important;box-shadow:inset 0 0 0 1px rgba(148,163,184,.0),0 2px 8px rgba(15,23,42,.05)!important}
-input:focus,select:focus,textarea:focus{background:#fff!important;box-shadow:0 0 0 3px rgba(37,99,235,.18)!important;outline:none!important}
-.srow,.rk{border-bottom:none!important}
-footer{border-top:none!important}
-hr{display:none!important}
