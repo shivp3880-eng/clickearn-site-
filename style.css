@@ -287,3 +287,67 @@ html{scroll-behavior:auto}
 *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 .btn:active,.chip:active,.qa:active,.tabs .btn:active,.bnav a:active{transform:none}
 }
+
+/* ===== Design pass 2 (2026-12-29): 10 rules, visible ===== */
+/* Rule 5: ONE accent (blue) ~4% screen. Yellow/pink/green decoration removed. */
+:root{--ce-accent:#1d4ed8;--ce-accent-soft:#eff6ff;--ce-ink:#0f172a;--ce-mut:#64748b}
+body{background:#f8fafc!important;color:var(--ce-ink)}
+a{color:var(--ce-accent)}
+.logo b,.sec .mi,.ico,.ico .mi,.ow-pts,.rk .pt,.fld.pre i,.lang .mi,details summary::after{color:var(--ce-accent)!important}
+.ico,.row2 .qa .ico,.rk .no{background:var(--ce-accent-soft)!important;border:1px solid #dbeafe!important;box-shadow:none!important}
+.chip,.chip.g,.chip.ok,.badge,.badge.ok{background:var(--ce-accent-soft)!important;color:var(--ce-accent)!important;border:1px solid #bfdbfe!important}
+.btn.y,.btn.v,.btn.g2{background:var(--ce-accent)!important;color:#fff!important;border:none!important;box-shadow:none!important}
+.btn.alt{background:#fff!important;color:var(--ce-accent)!important;border:1.5px solid #bfdbfe!important;box-shadow:none!important}
+.tabs .btn.on,.bnav a.on,.ow-cats button.on,.ow-tabs button.on,.lang.on{background:var(--ce-accent)!important;color:#fff!important;border-color:transparent!important;box-shadow:none!important}
+.ce-pill{background:var(--ce-accent)!important;box-shadow:none!important}
+#ceChatFab,.ce-chat-form button,.ce-msg.me{background:var(--ce-accent)!important;color:#fff!important;box-shadow:none!important}
+.bar i,.bar #bar{background:#fff!important;box-shadow:none!important}
+.dot{background:var(--ce-accent)!important;box-shadow:none!important;animation:none!important}
+.rk:nth-child(1) .no{background:var(--ce-accent)!important;color:#fff!important}
+.b.Pending,.b.Paid,.b.Rejected{background:var(--ce-accent-soft)!important;color:var(--ce-accent)!important;border-color:#bfdbfe!important}
+.btn.opt.ok{border-color:var(--ce-accent)!important;background:var(--ce-accent-soft)!important}
+.btn.opt.no{border-color:#cbd5e1!important;background:#f1f5f9!important;color:#64748b!important}
+/* Rule 1+7 squint: one hero per screen. Balance is THE thing. */
+.card.bal{background:var(--ce-accent)!important;border-radius:24px!important;padding:24px 20px!important;box-shadow:none!important}
+.card.bal::before,.card.bal::after{display:none!important}
+.card.bal .big{font-size:2.6rem!important;font-weight:800!important;letter-spacing:-.03em}
+.card.bal .cap{color:#bfdbfe!important}
+.hi{font-size:1.4rem;font-weight:800}
+/* Rule 4: text big OR bold, 3 levels only */
+.sec{font-size:1.15rem;font-weight:800;color:var(--ce-ink)}
+.card h3{font-size:1rem;font-weight:700;color:var(--ce-ink)}
+.big{font-size:1.5rem;font-weight:800}
+body,p,.mut{font-weight:400}
+.mut,small,.fine{color:var(--ce-mut)!important;font-size:.88rem}
+.cap{font-size:.7rem;font-weight:700;letter-spacing:.08em;color:var(--ce-mut)!important}
+.card.bal .cap{color:#bfdbfe!important}
+/* Rule 3: spacing groups 36 between, 10-16 inside */
+.sec{margin:36px 0 12px!important}
+body.app .card{padding:16px!important;margin-top:12px!important;border-radius:20px!important;border:1px solid #e2e8f0!important;box-shadow:none!important}
+.row2{gap:12px!important;margin-top:12px!important}
+.grid{gap:12px!important}
+.hd{padding:4px 0 16px!important}
+.tabs{margin-bottom:16px!important}
+/* Rule 2: merge redundant - flat cards, no nested decoration */
+.info{background:#f8fafc!important;border:1px solid #e2e8f0!important;color:#475569!important}
+details{box-shadow:none!important;border:1px solid #e2e8f0!important}
+.ow-item{box-shadow:none!important;border:1px solid #e2e8f0!important;background:#fff!important}
+/* Rule 6: tabs are places - clear selected place, others quiet */
+.tabs{background:#f1f5f9!important;border:none!important;padding:6px!important;border-radius:20px!important}
+.tabs .btn{background:transparent!important;border:none!important;color:#64748b!important;font-weight:600}
+.bnav{background:#fff!important;border:1px solid #e2e8f0!important;box-shadow:0 8px 24px rgba(15,23,42,.08)!important}
+.bnav a{color:#94a3b8!important}
+.bnav a.on{color:#fff!important}
+/* Rule 10: loading / success / failure states + skeleton */
+@keyframes ceSkel{0%{background-position:-200px 0}100%{background-position:200px 0}}
+.skel{border-radius:12px;background:linear-gradient(90deg,#e2e8f0 25%,#f1f5f9 50%,#e2e8f0 75%);background-size:400px 100%;animation:ceSkel 1.2s linear infinite}
+.skel-row{height:52px;margin-top:10px}
+.skel-row:first-child{margin-top:0}
+.btn:disabled{opacity:.5!important}
+.btn.loading{opacity:.7;pointer-events:none}
+#toast{background:var(--ce-ink)!important;color:#fff!important;border-radius:16px!important;box-shadow:none!important}
+.empty{padding:36px 16px!important}
+.empty .mi{color:#cbd5e1!important;font-size:40px}
+input,select,textarea{border:1.5px solid #e2e8f0!important;background:#fff!important}
+input:focus,select:focus,textarea:focus{border-color:var(--ce-accent)!important}
+@media(prefers-reduced-motion:reduce){.skel{animation:none}}
