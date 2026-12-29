@@ -8,7 +8,7 @@
 <link rel="dns-prefetch" href="https://bauval.org">
 <link rel="dns-prefetch" href="https://araplhn.org">
 <style>iframe:not([data-src]){background:transparent!important;border-radius:0!important;box-shadow:none!important}</style>
-  <meta name="theme-color" content="#f6f7f9">
+  <meta name="theme-color" content="#131412">
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
   <link rel="shortcut icon" href="logo.png">
@@ -16,9 +16,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="ClickEarnIndia">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=37">
+  <link rel="stylesheet" href="style.css?v=38">
   <style>
     body {
       min-height: 100vh;
@@ -257,5 +257,5 @@ function reset(){cat.classList.remove('cat-look','cat-hide');}
 e.addEventListener('focus',look);e.addEventListener('input',function(){look();var x=Math.max(-4,Math.min(4,(e.value.length%9)-4));cat.style.setProperty('--px',x+'px');});e.addEventListener('blur',reset);
 p.addEventListener('focus',hide);p.addEventListener('input',hide);p.addEventListener('blur',reset);})();
 </script>
-</body>
+<script>(function(){try{var t=localStorage.getItem("ce_ds_theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}var b=document.createElement("button");b.className="ds-theme";b.textContent=document.documentElement.dataset.theme==="light"?"🌙 Dark":"☀️ Light";b.onclick=function(){var n=document.documentElement.dataset.theme==="light"?"dark":"light";document.documentElement.dataset.theme=n;try{localStorage.setItem("ce_ds_theme",n)}catch(e){}b.textContent=n==="light"?"🌙 Dark":"☀️ Light";};document.body.appendChild(b);})();</script></body>
 </html>
