@@ -246,3 +246,20 @@ footer a{color:#475569}
 .card .chip{color:#1d4ed8!important}
 .card .btn{color:#fff}
 .card .btn.alt{color:#1d4ed8!important}
+
+/* 7 design items — look unchanged */
+:root{--ce-blue:#1d4ed8;--ce-ink:#0f172a;--ce-body:#334155;--ce-muted:#64748b;--ce-soft:#eff6ff;--ce-line:#dbeafe;--ce-s1:8px;--ce-s2:16px;--ce-s3:24px}
+html{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",sans-serif;-webkit-text-size-adjust:100%}
+body{line-height:1.5;color:var(--ce-body)}
+h1{font-size:1.5rem;line-height:1.25;font-weight:800;color:var(--ce-ink)}
+h2{font-size:1.25rem;line-height:1.3;font-weight:750;color:var(--ce-ink)}
+h3{font-size:1.05rem;line-height:1.35;font-weight:700;color:var(--ce-ink)}
+p,span,div,li{line-height:1.5}
+small,.mut{font-size:.85rem;color:var(--ce-muted)}
+.card{margin-bottom:var(--ce-s2)}
+input,select,textarea{font-size:16px;scroll-margin-top:80px;scroll-margin-bottom:120px}
+body{padding-bottom:env(safe-area-inset-bottom)}
+button,.btn,.tab,.bnav a,.tile{transition:transform .15s ease,opacity .15s ease}
+button:active,.btn:active,.tab:active,.tile:active{transform:scale(.98)}
+:focus-visible{outline:2px solid var(--ce-blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
