@@ -294,3 +294,18 @@ a.qa:nth-child(5) .ico{background:linear-gradient(145deg,#f97316,#facc15)}
 .ce-skel i:nth-child(2){width:78%}.ce-skel i:nth-child(3){width:58%}
 @keyframes ceShimmer{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){.ce-skel i{animation:none}}
+
+/* Contrast fix v27 — login dark card + dashboard */
+.login-card h1{color:#ffffff!important}
+.login-card .sub{color:#d9d4ff!important;margin-bottom:18px}
+.login-card label{color:#ffffff!important}
+.login-card .brand a{color:#ffffff!important}
+.login-card .forgot a,.login-card .bottom-link a{color:#ffd34d!important;font-weight:700}
+.login-card .bottom-link{color:#d9d4ff!important;margin-top:18px}
+.login-card .divider{color:#c9c2f2!important}
+.login-wrap{padding:18px 16px 12px!important}
+.login-card .brand{margin-bottom:18px}
+#bannerAd{margin:8px auto 16px!important;min-height:0!important}
+#bannerAd>div:first-child{display:inline-block;font-size:10px!important;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#475569!important;background:#e2e8f0;border-radius:999px;padding:2px 10px;margin-bottom:6px!important}
+.card.bal,.card.bal h1,.card.bal h2,.card.bal h3,.card.bal .big,.card.bal b{color:#ffffff!important}
+.card.bal .cap,.card.bal small,.card.bal .mut{color:#dbeafe!important}
