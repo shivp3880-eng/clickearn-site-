@@ -18,7 +18,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=32">
+  <link rel="stylesheet" href="style.css?v=33">
   <style>
     body {
       min-height: 100vh;
@@ -257,5 +257,5 @@ function reset(){cat.classList.remove('cat-look','cat-hide');}
 e.addEventListener('focus',look);e.addEventListener('input',function(){look();var x=Math.max(-4,Math.min(4,(e.value.length%9)-4));cat.style.setProperty('--px',x+'px');});e.addEventListener('blur',reset);
 p.addEventListener('focus',hide);p.addEventListener('input',hide);p.addEventListener('blur',reset);})();
 </script>
-</body>
+<script>(function(){var t=localStorage.getItem("ce_theme")||"dark";document.documentElement.dataset.theme=t;var b=document.createElement("button");b.id="ceThemeBtn";b.textContent=t==="dark"?"☀️ Light":"🌙 Dark";b.onclick=function(){var n=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=n;localStorage.setItem("ce_theme",n);b.textContent=n==="dark"?"☀️ Light":"🌙 Dark"};document.body.appendChild(b)})();</script></body>
 </html>
