@@ -247,107 +247,16 @@ footer a{color:#475569}
 .card .btn{color:#fff}
 .card .btn.alt{color:#1d4ed8!important}
 
-/* Design polish 2026-12-29: tokens, type, spacing, keyboard, microinteractions (CSS only) */
-:root{
---ce-ink:#0f172a;--ce-body:#334155;--ce-mut:#5b6b82;--ce-blue:#1d4ed8;--ce-blue2:#2563eb;
---ce-bg-soft:#eff6ff;--ce-line:#dbeafe;--ce-line2:#bfdbfe;--ce-card:#ffffff;
---ce-sp1:4px;--ce-sp2:8px;--ce-sp3:12px;--ce-sp4:16px;--ce-sp5:20px;--ce-sp6:24px;
---ce-r-sm:12px;--ce-r-md:16px;--ce-r-lg:20px;--ce-r-pill:999px;
---ce-shadow:0 8px 24px rgba(37,99,235,.10);
---ce-ease:cubic-bezier(.22,.8,.32,1);
-}
-body{font-size:16px;line-height:1.55;color:var(--ce-ink);text-rendering:optimizeLegibility}
-h1{font-size:clamp(1.7rem,6vw,2.6rem);line-height:1.12;font-weight:800;letter-spacing:-.02em}
-h2{font-size:1.25rem;line-height:1.25;font-weight:800;letter-spacing:-.01em}
-h3{font-size:1.02rem;line-height:1.3;font-weight:700}
-p{line-height:1.6}
-.mut,.fine,small{color:var(--ce-mut)}
-.cap{font-size:.72rem;font-weight:700;letter-spacing:.07em}
-body.app .wrap{padding-left:8px;padding-right:8px;padding-bottom:calc(128px + env(safe-area-inset-bottom,0px))}
-.card,details{border-radius:var(--ce-r-lg);box-shadow:var(--ce-shadow)}
-body.app .card{padding:var(--ce-sp4) var(--ce-sp3);margin-top:var(--ce-sp3)}
-.grid{gap:var(--ce-sp3)}
-.sec{margin-top:var(--ce-sp5);margin-bottom:var(--ce-sp2)}
-.btn{min-height:44px;border-radius:var(--ce-r-md);font-weight:700;line-height:1.2;padding:12px 16px}
-.chip{min-height:36px;border-radius:var(--ce-r-pill);font-weight:700}
-.tabs{gap:var(--ce-sp2);padding:var(--ce-sp2);border-radius:var(--ce-r-lg)}
-.tabs .btn{min-height:44px;border-radius:var(--ce-r-md);font-size:.88rem;font-weight:700}
-.bnav{bottom:calc(12px + env(safe-area-inset-bottom,0px));border-radius:var(--ce-r-pill)}
-.bnav a{min-height:48px;border-radius:var(--ce-r-pill);font-weight:700}
-.srow{min-height:52px;padding-top:var(--ce-sp3);padding-bottom:var(--ce-sp3)}
-input,select,textarea{font-size:16px;line-height:1.4;border-radius:var(--ce-r-md);padding:12px 14px;scroll-margin-top:96px;scroll-margin-bottom:140px}
-label{font-size:.9rem;font-weight:700;line-height:1.35}
-.btn,.chip,.tabs .btn,.bnav a,.srow,.qa{transition:transform .15s var(--ce-ease),background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}
-.btn:active,.chip:active,.qa:active{transform:scale(.98)}
-.tabs .btn:active,.bnav a:active{transform:scale(.97)}
-a:focus-visible,button:focus-visible,.btn:focus-visible,.chip:focus-visible,.bnav a:focus-visible,.srow:focus-visible{outline:3px solid rgba(37,99,235,.45);outline-offset:2px;box-shadow:none}
-input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(37,99,235,.35);outline-offset:1px;border-color:var(--ce-blue2)!important;box-shadow:none}
-@media(prefers-reduced-motion:reduce){
-html{scroll-behavior:auto}
-*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-.btn:active,.chip:active,.qa:active,.tabs .btn:active,.bnav a:active{transform:none}
-}
-
-/* ===== Design pass 2 (2026-12-29): 10 rules, visible ===== */
-/* Rule 5: ONE accent (blue) ~4% screen. Yellow/pink/green decoration removed. */
-:root{--ce-accent:#1d4ed8;--ce-accent-soft:#eff6ff;--ce-ink:#0f172a;--ce-mut:#64748b}
-body{background:#f8fafc!important;color:var(--ce-ink)}
-a{color:var(--ce-accent)}
-.logo b,.sec .mi,.ico,.ico .mi,.ow-pts,.rk .pt,.fld.pre i,.lang .mi,details summary::after{color:var(--ce-accent)!important}
-.ico,.row2 .qa .ico,.rk .no{background:var(--ce-accent-soft)!important;border:1px solid #dbeafe!important;box-shadow:none!important}
-.chip,.chip.g,.chip.ok,.badge,.badge.ok{background:var(--ce-accent-soft)!important;color:var(--ce-accent)!important;border:1px solid #bfdbfe!important}
-.btn.y,.btn.v,.btn.g2{background:var(--ce-accent)!important;color:#fff!important;border:none!important;box-shadow:none!important}
-.btn.alt{background:#fff!important;color:var(--ce-accent)!important;border:1.5px solid #bfdbfe!important;box-shadow:none!important}
-.tabs .btn.on,.bnav a.on,.ow-cats button.on,.ow-tabs button.on,.lang.on{background:var(--ce-accent)!important;color:#fff!important;border-color:transparent!important;box-shadow:none!important}
-.ce-pill{background:var(--ce-accent)!important;box-shadow:none!important}
-#ceChatFab,.ce-chat-form button,.ce-msg.me{background:var(--ce-accent)!important;color:#fff!important;box-shadow:none!important}
-.bar i,.bar #bar{background:#fff!important;box-shadow:none!important}
-.dot{background:var(--ce-accent)!important;box-shadow:none!important;animation:none!important}
-.rk:nth-child(1) .no{background:var(--ce-accent)!important;color:#fff!important}
-.b.Pending,.b.Paid,.b.Rejected{background:var(--ce-accent-soft)!important;color:var(--ce-accent)!important;border-color:#bfdbfe!important}
-.btn.opt.ok{border-color:var(--ce-accent)!important;background:var(--ce-accent-soft)!important}
-.btn.opt.no{border-color:#cbd5e1!important;background:#f1f5f9!important;color:#64748b!important}
-/* Rule 1+7 squint: one hero per screen. Balance is THE thing. */
-.card.bal{background:var(--ce-accent)!important;border-radius:24px!important;padding:24px 20px!important;box-shadow:none!important}
-.card.bal::before,.card.bal::after{display:none!important}
-.card.bal .big{font-size:2.6rem!important;font-weight:800!important;letter-spacing:-.03em}
-.card.bal .cap{color:#bfdbfe!important}
-.hi{font-size:1.4rem;font-weight:800}
-/* Rule 4: text big OR bold, 3 levels only */
-.sec{font-size:1.15rem;font-weight:800;color:var(--ce-ink)}
-.card h3{font-size:1rem;font-weight:700;color:var(--ce-ink)}
-.big{font-size:1.5rem;font-weight:800}
-body,p,.mut{font-weight:400}
-.mut,small,.fine{color:var(--ce-mut)!important;font-size:.88rem}
-.cap{font-size:.7rem;font-weight:700;letter-spacing:.08em;color:var(--ce-mut)!important}
-.card.bal .cap{color:#bfdbfe!important}
-/* Rule 3: spacing groups 36 between, 10-16 inside */
-.sec{margin:36px 0 12px!important}
-body.app .card{padding:16px!important;margin-top:12px!important;border-radius:20px!important;border:1px solid #e2e8f0!important;box-shadow:none!important}
-.row2{gap:12px!important;margin-top:12px!important}
-.grid{gap:12px!important}
-.hd{padding:4px 0 16px!important}
-.tabs{margin-bottom:16px!important}
-/* Rule 2: merge redundant - flat cards, no nested decoration */
-.info{background:#f8fafc!important;border:1px solid #e2e8f0!important;color:#475569!important}
-details{box-shadow:none!important;border:1px solid #e2e8f0!important}
-.ow-item{box-shadow:none!important;border:1px solid #e2e8f0!important;background:#fff!important}
-/* Rule 6: tabs are places - clear selected place, others quiet */
-.tabs{background:#f1f5f9!important;border:none!important;padding:6px!important;border-radius:20px!important}
-.tabs .btn{background:transparent!important;border:none!important;color:#64748b!important;font-weight:600}
-.bnav{background:#fff!important;border:1px solid #e2e8f0!important;box-shadow:0 8px 24px rgba(15,23,42,.08)!important}
-.bnav a{color:#94a3b8!important}
-.bnav a.on{color:#fff!important}
-/* Rule 10: loading / success / failure states + skeleton */
-@keyframes ceSkel{0%{background-position:-200px 0}100%{background-position:200px 0}}
-.skel{border-radius:12px;background:linear-gradient(90deg,#e2e8f0 25%,#f1f5f9 50%,#e2e8f0 75%);background-size:400px 100%;animation:ceSkel 1.2s linear infinite}
-.skel-row{height:52px;margin-top:10px}
-.skel-row:first-child{margin-top:0}
-.btn:disabled{opacity:.5!important}
-.btn.loading{opacity:.7;pointer-events:none}
-#toast{background:var(--ce-ink)!important;color:#fff!important;border-radius:16px!important;box-shadow:none!important}
-.empty{padding:36px 16px!important}
-.empty .mi{color:#cbd5e1!important;font-size:40px}
-input,select,textarea{border:1.5px solid #e2e8f0!important;background:#fff!important}
-input:focus,select:focus,textarea:focus{border-color:var(--ce-accent)!important}
-@media(prefers-reduced-motion:reduce){.skel{animation:none}}
+/* Borderless 2026-12-29: sab borders hata diye, soft shadow/spacing */
+*,*::before,*::after{border:none!important}
+.card,.tile,.chip,.btn,.tabs,.tabs .btn,.bnav,.bnav a,.info,.srow,.rk,details,.top,.slot,.ow-wall,.lang,.badge,.b,.login-card,.trust span{border:none!important}
+.card,.tile,details{box-shadow:0 10px 30px rgba(30,64,175,.08),0 2px 8px rgba(15,23,42,.05)!important}
+.btn{box-shadow:0 8px 20px rgba(37,99,235,.18)!important}
+.btn.alt,.chip,.info{background:#eff6ff!important;box-shadow:none!important}
+.tabs{background:#eaf2fe!important;box-shadow:none!important}
+.bnav{box-shadow:0 14px 36px rgba(15,23,42,.14)!important}
+input,select,textarea{border:none!important;background:#f1f5f9!important;box-shadow:inset 0 0 0 1px rgba(148,163,184,.0),0 2px 8px rgba(15,23,42,.05)!important}
+input:focus,select:focus,textarea:focus{background:#fff!important;box-shadow:0 0 0 3px rgba(37,99,235,.18)!important;outline:none!important}
+.srow,.rk{border-bottom:none!important}
+footer{border-top:none!important}
+hr{display:none!important}
