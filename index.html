@@ -1,22 +1,307 @@
-<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ClickEarnIndia - Watch Ads, Complete Tasks & Withdraw via UPI</title>
-<meta name="description" content="Join ClickEarnIndia. Watch ads, play quizzes, spin & check-in daily. Withdraw earnings directly to UPI once you reach ₹150.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="ClickEarnIndia"><meta property="og:title" content="ClickEarnIndia - Video Dekho, Points Kamao, UPI Withdrawal"><meta property="og:description" content="India ki free earning website. Games, video offers, spin aur quiz se points kamao. 100 points = ₹1, ₹150 par UPI withdrawal."><meta property="og:url" content="https://shivp3880-eng.github.io/clickearn-site-/"><meta name="twitter:card" content="summary"><link rel="canonical" href="https://shivp3880-eng.github.io/clickearn-site-/">
-<meta name="theme-color" content="#131412"><link rel="icon" type="image/png" href="logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=38">
-<style>body{margin:0;background:#131412;color:#e4e2de;font-family:Inter,sans-serif}.wrap{max-width:1100px;margin:auto;padding:16px}header{display:flex;justify-content:space-between;align-items:center;padding:12px 0}.logo{font:800 22px "Plus Jakarta Sans"}.logo b{color:#EAB308}.btn{display:inline-block;background:#EAB308;color:#0B0C0A;padding:14px 22px;border-radius:8px;font-weight:700;text-decoration:none}.btn.alt{background:#556B2F;color:#fff}.hero{text-align:center;padding:56px 12px}.hero h1{font:800 40px/1.15 "Plus Jakarta Sans"}.hero h1 span{color:#EAB308}.mut{color:#a3a89c}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.card{background:#161912;border:1px solid rgba(163,168,156,.14);border-radius:16px;padding:20px}h2{font:700 26px "Plus Jakarta Sans";margin:40px 0 16px}details{background:#161912;border:1px solid rgba(163,168,156,.14);border-radius:16px;padding:16px;margin:8px 0}footer{text-align:center;color:#a3a89c;padding:32px}</style></head>
-<body><div class="wrap"><header><div class="logo">ClickEarn<b>India</b></div><div><a class="btn alt" href="login.html">Login</a> <a class="btn" href="register.html">Join Free</a></div></header>
-<section class="hero"><h1>Phone chalate-chalate<br><span>points kamao</span></h1><p class="mut">Game khelo, app download karo, ad dekho, spin ghumao — points jama karo aur ₹150 par UPI withdrawal lo. Free join, koi investment nahi.</p><p><a class="btn" href="register.html">Free Join Karo</a></p><p class="mut">100 points = ₹1 • ₹150 se UPI withdrawal</p></section>
-<h2>Kaise kaam karta hai?</h2><div class="grid"><div class="card"><h3>1. Free join karo</h3><p class="mut">Email ya Google se account banao, 1 minute lagega.</p></div><div class="card"><h3>2. Tasks karo</h3><p class="mut">Game/app offers, ads, spin, quiz, scratch card se points kamao.</p></div><div class="card"><h3>3. UPI withdrawal</h3><p class="mut">₹150 hote hi Google Pay, PhonePe ya Paytm par paise lo.</p></div></div>
-<h2>Kamai ke tareeke</h2><div class="grid"><div class="card"><h3>🎮 App / Game</h3><p class="mut">Level by level points, sabse zyada kamai yahin se.</p></div><div class="card"><h3>🎰 Spin</h3><p class="mut">500 points ka jackpot jeetne ka chance.</p></div><div class="card"><h3>📺 Ad Dekho</h3><p class="mut">Chhota ad dekho, points lo.</p></div><div class="card"><h3>❓ Quiz + Scratch</h3><p class="mut">Roz quiz, scratch card, lucky number, daily streak.</p></div></div>
-<h2>Withdrawal</h2><div class="card"><p>Minimum <b>₹150</b> • UPI: Google Pay, PhonePe, Paytm • 100 points = ₹1</p><p class="mut">Sach baat: ye side earning hai, time lagega, koi guaranteed income ka vaada nahi.</p></div>
-<h2>FAQ</h2><details><summary>Join karna free hai?</summary><p class="mut">Haan, bilkul free. Koi investment nahi.</p></details><details><summary>Paise kaise milenge?</summary><p class="mut">₹150 points hone par UPI withdrawal kar sakte ho.</p></details><details><summary>Kitna kama sakte hain?</summary><p class="mut">Time aur tasks par depend karta hai. Game offers se zyada points milte hain.</p></details>
+<!DOCTYPE html>
 
-  <!-- Adsterra 300x250 banner (upar) -->
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ClickEarnIndia — Apne Free Time Mein Rewards Kamao</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "inverse-surface": "#e4e2de",
+            "on-tertiary-fixed": "#001e2e",
+            "on-primary-fixed-variant": "#5a4300",
+            "surface-bright": "#393937",
+            "surface-container-highest": "#343532",
+            "surface-container-high": "#292a28",
+            "on-secondary-container": "#a8c17b",
+            "on-primary-fixed": "#251a00",
+            "outline": "#9b8f79",
+            "inverse-on-surface": "#30312e",
+            "on-error": "#690005",
+            "tertiary": "#adddff",
+            "surface-dim": "#131412",
+            "surface-container-low": "#1b1c1a",
+            "on-secondary": "#233600",
+            "tertiary-fixed": "#c7e7ff",
+            "primary-fixed-dim": "#f7be1d",
+            "on-background": "#e4e2de",
+            "on-surface": "#e4e2de",
+            "on-tertiary-fixed-variant": "#004c6c",
+            "on-secondary-fixed": "#131f00",
+            "on-tertiary": "#00344c",
+            "primary": "#ffd165",
+            "secondary-container": "#3b4f16",
+            "outline-variant": "#4f4633",
+            "on-secondary-fixed-variant": "#394d14",
+            "surface": "#131412",
+            "on-primary": "#3f2e00",
+            "primary-container": "#eab308",
+            "primary-fixed": "#ffdf9a",
+            "error-container": "#93000a",
+            "background": "#131412",
+            "on-tertiary-container": "#005072",
+            "surface-tint": "#f7be1d",
+            "surface-variant": "#343532",
+            "on-surface-variant": "#d3c5ac",
+            "on-error-container": "#ffdad6",
+            "on-primary-container": "#604700",
+            "tertiary-fixed-dim": "#83cfff",
+            "tertiary-container": "#60c5ff",
+            "secondary": "#b6d088",
+            "surface-container-lowest": "#0d0e0c",
+            "surface-container": "#1f201e",
+            "secondary-fixed-dim": "#b6d088",
+            "secondary-fixed": "#d2eca2",
+            "error": "#ffb4ab",
+            "inverse-primary": "#785a00"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "margin": "1rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "gutter": "0.75rem"
+          },
+          "fontFamily": {
+            "headline-md": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "display-lg-mobile": [
+              "Plus Jakarta Sans"
+            ],
+            "numeric-md": [
+              "Inter"
+            ],
+            "label-lg": [
+              "Inter"
+            ],
+            "label-sm": [
+              "Inter"
+            ],
+            "numeric-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "label-md": [
+              "Inter"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "display-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-sm": [
+              "Plus Jakarta Sans"
+            ]
+          },
+          "fontSize": {
+            "headline-md": [
+              "20px",
+              {
+                "lineHeight": "28px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "headline-lg": [
+              "24px",
+              {
+                "lineHeight": "32px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "700"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "display-lg-mobile": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "numeric-md": [
+              "16px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "600"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "numeric-lg": [
+              "28px",
+              {
+                "lineHeight": "34px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-sm": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "fontWeight": "400"
+              }
+            ],
+            "display-lg": [
+              "36px",
+              {
+                "lineHeight": "44px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "600"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .subtle-top-highlight {
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    }
+    .hero-radial-glow {
+      background-image: radial-gradient(circle at 50% 0%, rgba(234, 179, 8, 0.1) 0%, rgba(19, 20, 18, 0) 68%);
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-entrance {
+      animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+    }
+    .delay-100 { animation-delay: 0.08s; }
+    .delay-200 { animation-delay: 0.16s; }
+    .delay-300 { animation-delay: 0.24s; }
+    .delay-400 { animation-delay: 0.32s; }
+
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s ease-out;
+    }
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+    .faq-chevron {
+      transition: transform 0.25s ease;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-container selection:text-on-primary-fixed min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 w-full bg-surface-container dark:bg-surface-container">
+<div class="flex justify-between items-center w-full px-4 py-3 max-w-7xl mx-auto">
+<a class="flex items-center gap-2 active:scale-95 transition-all duration-200" href="index.html">
+<span class="material-symbols-outlined text-primary dark:text-primary" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+<span class="text-headline-md font-headline-md text-primary dark:text-primary font-bold tracking-tight">ClickEarnIndia</span>
+</a>
+<div class="flex items-center gap-2">
+<button aria-label="Toggle theme" class="p-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200 flex items-center justify-center" id="theme-toggle" type="button">
+<span class="material-symbols-outlined" id="theme-icon">dark_mode</span>
+</button>
+<a class="px-4 py-2 rounded-lg bg-surface-container-high text-on-surface font-label-lg text-label-lg border border-outline-variant/40 hover:bg-surface-container-highest active:scale-95 transition-all duration-200" href="login.html">
+          Login
+        </a>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full max-w-5xl mx-auto px-4 pb-12">
+<!-- Hero Section -->
+<!-- Adsterra 300x250 banner (upar) -->
   <style>#homeBannerAd iframe{width:300px;max-width:100%;height:250px;margin:0 auto;display:block;border:0;background:transparent}</style>
-  <div id="homeBannerAd" class="card" style="margin-top:14px;text-align:center;min-height:70px;overflow:hidden">
-    <div style="font-size:11px;color:var(--mut);margin-bottom:8px">Sponsored</div>
+  <div id="homeBannerAd" class="rounded-xl"  style="margin-top:14px;text-align:center;min-height:70px;overflow:hidden">
+    <div style="font-size:11px;color:#9b8f79;margin-bottom:8px">Sponsored</div>
     <script>
       atOptions = {
         'key' : 'e08b89b83a8f346c5db06b783a0cd4c9',
@@ -29,6 +314,342 @@
     <script async data-cfasync="false" src="https://bauval.org/22/e08b89b83a8f346c5db06b783a0cd4c9"></script>
   </div>
   <script>setTimeout(function(){var b=document.getElementById('homeBannerAd');if(b&&!b.querySelector('iframe'))b.style.display='none'},20000)</script>
-<footer>ClickEarnIndia • <a href="https://www.instagram.com/clickearnindia/">Instagram @clickearnindia</a> • 18+ only</footer></div>
-<script>(function(){try{var t=localStorage.getItem("ce_ds_theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}var b=document.createElement("button");b.className="ds-theme";b.textContent="☀️ Light";b.onclick=function(){var n=document.documentElement.dataset.theme==="light"?"dark":"light";document.documentElement.dataset.theme=n;try{localStorage.setItem("ce_ds_theme",n)}catch(e){}};document.body.appendChild(b);})();</script>
+
+  <section class="hero-radial-glow pt-8 pb-10 md:pt-12 md:pb-14 animate-entrance">
+<div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-6 md:p-10 subtle-top-highlight">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-primary-container/15 text-primary font-label-md text-label-md mb-4">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span>100% Free to Join • 18+ Only</span>
+</div>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface max-w-2xl">
+          Apne Free Time Mein Rewards Kamao
+        </h1>
+<p class="mt-3 font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+          Free joining, zero investment. 100 Points = ₹1. 18+ only.
+        </p>
+<div class="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+<a class="inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-bold hover:brightness-105 active:scale-95 transition-all duration-200" href="register.html">
+<span>Join Free Now</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</a>
+<a class="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-lg bg-surface-container text-on-surface-variant border border-outline-variant/40 font-label-lg text-label-lg hover:bg-surface-container-high hover:text-on-surface active:scale-95 transition-all duration-200" href="#how-it-works">
+<span>How It Works</span>
+</a>
+</div>
+<!-- Quick Trust Strip -->
+<div class="mt-6 pt-5 border-t border-outline-variant/25 grid grid-cols-3 gap-3 text-center sm:text-left">
+<div>
+<p class="font-numeric-md text-numeric-md text-primary tabular-nums">₹0</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Joining Fee</p>
+</div>
+<div>
+<p class="font-numeric-md text-numeric-md text-on-surface tabular-nums">100 Pts = ₹1</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Clear Value</p>
+</div>
+<div>
+<p class="font-numeric-md text-numeric-md text-secondary tabular-nums">Min. ₹150</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">UPI Payout</p>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works (3 Simple Steps) -->
+<section class="py-6 animate-entrance delay-100" id="how-it-works">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-md text-headline-md md:font-headline-lg md:text-headline-lg text-on-surface">
+          How It Works
+        </h2>
+<span class="font-label-md text-label-md text-on-surface-variant">3 Simple Steps</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<!-- Step 1 -->
+<div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-5 subtle-top-highlight flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-primary-container/15 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">person_add</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-primary">STEP 01</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-0.5">Join Free</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+              Create your free account in seconds. No deposit or registration fee required.
+            </p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-5 subtle-top-highlight flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/40 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">stadia_controller</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-secondary">STEP 02</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-0.5">Complete Tasks &amp; Games</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+              Pick from daily quizzes, app offers, spin wheel, and more to collect points.
+            </p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-5 subtle-top-highlight flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-primary-container/15 text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-primary">STEP 03</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-0.5">Withdraw via UPI</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+              Reach ₹150 (15,000 points) and redeem directly to your UPI ID.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Earning Ways Grid -->
+<section class="py-6 animate-entrance delay-200" id="earning-ways">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-md text-headline-md md:font-headline-lg md:text-headline-lg text-on-surface">
+          Earning Ways
+        </h2>
+<span class="font-label-md text-label-md text-primary">8 Activities</span>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+<!-- 1. App/Game Offers -->
+<div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-4 hover:bg-surface-container transition-colors duration-200 flex flex-col justify-between gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container/15 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">apps</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface">App/Game Offers</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Try featured apps</p>
+</div>
+</div>
+<!-- 2. Watch Ads -->
+<div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-4 hover:bg-surface-container transition-colors duration-200 flex flex-col justify-between gap-3">
+<div class="w-9 h-9 rounded-lg bg-secondary-container/40 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">play_circle</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface">Watch Ads</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Short video clips</p>
+</div>
+</div>
+<!-- 3. Spin Wheel -->
+<div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-4 hover:bg-surface-container transition-colors duration-200 flex flex-col justify-between gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container/15 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">casino</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface">Spin Wheel</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Daily bonus spins</p>
+</div>
+</div>
+<!-- 4. Daily Quiz -->
+<div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-4 hover:bg-surface-container transition-colors duration-200 flex flex-col justify-between gap-3">
+<div class="w-9 h-9 rounded-lg bg-secondary-container/40 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">quiz</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface">Daily Quiz</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Answer &amp; earn</p>
+</div>
+</div>
+<!-- 5. Scratch Card -->
+<div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-4 hover:bg-surface-container transition-colors duration-200 flex flex-col justify-between gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container/15 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">confirmation_number</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface">Scratch Card</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Reveal instant pts</p>
+</div>
+</div>
+<!-- 6. Lucky Number -->
+<div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-4 hover:bg-surface-container transition-colors duration-200 flex flex-col justify-between gap-3">
+<div class="w-9 h-9 rounded-lg bg-secondary-container/40 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">pin</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface">Lucky Number</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Pick your number</p>
+</div>
+</div>
+<!-- 7. Daily Streak -->
+<div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-4 hover:bg-surface-container transition-colors duration-200 flex flex-col justify-between gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container/15 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">local_fire_department</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface">Daily Streak</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Check-in rewards</p>
+</div>
+</div>
+<!-- 8. Daily Poll -->
+<div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-4 hover:bg-surface-container transition-colors duration-200 flex flex-col justify-between gap-3">
+<div class="w-9 h-9 rounded-lg bg-secondary-container/40 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">poll</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface">Daily Poll</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Share your opinion</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Withdrawal Info Card -->
+<section class="py-6 animate-entrance delay-300" id="withdrawal-info">
+<div class="bg-surface-container border border-outline-variant/40 rounded-xl p-6 subtle-top-highlight">
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+<div class="space-y-2 max-w-xl">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-secondary-container/40 text-secondary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">payments</span>
+<span>Transparent Payouts</span>
+</div>
+<h2 class="font-headline-md text-headline-md md:font-headline-lg md:text-headline-lg text-on-surface">
+              Minimum ₹150 Withdrawal via UPI
+            </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Once you collect 15,000 Points (₹150), you can request a direct transfer to your verified UPI ID. Rewards depend on task availability and completion—no guaranteed income promises.
+            </p>
+</div>
+<div class="flex flex-col gap-3 shrink-0 bg-surface-container-low border border-outline-variant/30 rounded-xl p-4 min-w-[220px]">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Minimum</span>
+<span class="font-numeric-lg text-numeric-lg text-primary tabular-nums">₹150</span>
+</div>
+<div class="h-px bg-outline-variant/25"></div>
+<div class="flex flex-wrap gap-2">
+<span class="px-2.5 py-1 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md">Google Pay</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md">PhonePe</span>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md">Paytm</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive FAQ Accordion -->
+<section class="py-6 animate-entrance delay-400" id="faq">
+<div class="mb-4">
+<h2 class="font-headline-md text-headline-md md:font-headline-lg md:text-headline-lg text-on-surface">
+          Frequently Asked Questions
+        </h2>
+</div>
+<div class="space-y-2.5">
+<!-- FAQ 1 -->
+<div class="faq-item bg-surface-container-low border border-outline-variant/30 rounded-xl overflow-hidden" data-open="true">
+<button class="faq-trigger w-full flex items-center justify-between gap-4 p-4 text-left hover:bg-surface-container transition-colors" type="button">
+<span class="font-label-lg text-label-lg text-on-surface">Is ClickEarnIndia free to join?</span>
+<span class="material-symbols-outlined faq-chevron text-on-surface-variant">expand_more</span>
+</button>
+<div class="faq-content">
+<div class="faq-inner px-4 pb-4">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Yes, joining ClickEarnIndia is 100% free with zero investment. You never have to pay to create an account or participate in tasks.
+              </p>
+</div>
+</div>
+</div>
+<!-- FAQ 2 -->
+<div class="faq-item bg-surface-container-low border border-outline-variant/30 rounded-xl overflow-hidden" data-open="false">
+<button class="faq-trigger w-full flex items-center justify-between gap-4 p-4 text-left hover:bg-surface-container transition-colors" type="button">
+<span class="font-label-lg text-label-lg text-on-surface">How do Points convert to ₹?</span>
+<span class="material-symbols-outlined faq-chevron text-on-surface-variant">expand_more</span>
+</button>
+<div class="faq-content">
+<div class="faq-inner px-4 pb-4">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                100 Points equal ₹1. For example, 15,000 Points equal ₹150, which is the minimum threshold for UPI withdrawal.
+              </p>
+</div>
+</div>
+</div>
+<!-- FAQ 3 -->
+<div class="faq-item bg-surface-container-low border border-outline-variant/30 rounded-xl overflow-hidden" data-open="false">
+<button class="faq-trigger w-full flex items-center justify-between gap-4 p-4 text-left hover:bg-surface-container transition-colors" type="button">
+<span class="font-label-lg text-label-lg text-on-surface">Which UPI apps are supported for withdrawal?</span>
+<span class="material-symbols-outlined faq-chevron text-on-surface-variant">expand_more</span>
+</button>
+<div class="faq-content">
+<div class="faq-inner px-4 pb-4">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                You can withdraw your ₹150+ balance to any valid Indian UPI ID, including Google Pay, PhonePe, and Paytm.
+              </p>
+</div>
+</div>
+</div>
+<!-- FAQ 4 -->
+<div class="faq-item bg-surface-container-low border border-outline-variant/30 rounded-xl overflow-hidden" data-open="false">
+<button class="faq-trigger w-full flex items-center justify-between gap-4 p-4 text-left hover:bg-surface-container transition-colors" type="button">
+<span class="font-label-lg text-label-lg text-on-surface">Who can use ClickEarnIndia?</span>
+<span class="material-symbols-outlined faq-chevron text-on-surface-variant">expand_more</span>
+</button>
+<div class="faq-content">
+<div class="faq-inner px-4 pb-4">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                ClickEarnIndia is strictly for users aged 18+ residing in India.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- PRIVACY -->
+  <section class="py-6" id="privacy">
+    <h2>Privacy Policy</h2>
+    <div class="rounded-xl bg-surface-container p-4 space-y-2"><ul>
+      <li>We store your name, email, UPI ID and activity data (points, tasks) so the account and payments can work.</li>
+      <li>Data is stored securely on Google Firebase.</li>
+      <li>Ad networks and survey partners may use their own cookies or identifiers.</li>
+      <li>We do not sell your personal data.</li>
+      <li>To delete your account or data, contact us at the email below.</li>
+    </ul></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="py-6" id="contact">
+    <h2>Contact / Support</h2>
+    <div class="rounded-xl bg-surface-container p-4 space-y-2">
+      <p class="text-on-surface-variant">Have a question or facing an issue? Email us:</p>
+      <p style="margin-top:8px"><a href="mailto:dookai79@gmail.com">dookai79@gmail.com</a></p>
+    </div>
+  </section>
+
+  </main>
+<!-- Minimal Footer -->
+<footer class="w-full border-t border-outline-variant/25 bg-surface-container-lowest py-6 px-4">
+<div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+<span class="font-label-lg text-label-lg text-on-surface">ClickEarnIndia</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">• 18+ Only</span>
+</div>
+<div class="flex items-center gap-4 font-body-sm text-body-sm text-on-surface-variant">
+<a class="hover:text-on-surface transition-colors" href="terms.html">Terms</a>
+<a class="hover:text-on-surface transition-colors" href="#privacy">Privacy</a>
+</div>
+</div>
+</footer>
+<script>
+    // Theme Toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const htmlEl = document.documentElement;
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = htmlEl.classList.toggle('dark');
+      themeIcon.textContent = isDark ? 'dark_mode' : 'light_mode';
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        const isOpen = item.getAttribute('data-open') === 'true';
+
+        document.querySelectorAll('.faq-item').forEach((other) => {
+          other.setAttribute('data-open', 'false');
+        });
+
+        item.setAttribute('data-open', isOpen ? 'false' : 'true');
+      });
+    });
+  </script>
 </body></html>
